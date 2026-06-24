@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Детальная страница товара - Дивайн</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Шапка сайта -->
+    <header class="header">
+        <div class="container">
+            <div class="header__inner">
+                <div class="logo">
+                    <a href="index.html" style="text-decoration: none; color: inherit;">
+                        <h1>ДИВАЙН</h1>
+                        <span class="logo__subtitle">магазин мебели</span>
+                    </a>
+                </div>
+                <nav class="nav">
+                    <a href="index.html" class="nav__link">Главная</a>
+                    <a href="catalog.html" class="nav__link">Каталог</a>
+                    <a href="index.html#about" class="nav__link">О нас</a>
+                    <a href="index.html#delivery" class="nav__link">Доставка</a>
+                    <a href="contacts.html" class="nav__link">Контакты</a>
+                </nav>
+                <div class="header__actions">
+                    <div class="search">
+                        <input type="text" placeholder="Поиск..." class="search__input">
+                        <button class="search__btn">🔍</button>
+                    </div>
+                    <div class="cart">
+                        <a href="cart.html" class="cartlink">🛒 Корзина <span class="cartcount">0</span></a>
+                    </div>
+                    <div class="auth">
+                        <a href="login.html" class="auth__link">Войти</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Детальная страница товара -->
+    <section class="product-detail" style="padding-top: 100px;">
+        <div class="container">
+            <div class="breadcrumbs">
+                <a href="index.html">Главная</a> / 
+                <a href="catalog.html">Каталог</a> / 
+                <span id="productBreadcrumb">Товар</span>
+            </div>
+            
+            <div class="product-detail__content" id="productDetail">
+                <!-- Контент загружается через JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Похожие товары -->
+    <section class="related-products">
+        <div class="container">
+            <h2 class="section__title">Похожие товары</h2>
+            <div class="products__grid" id="relatedProducts">
+                <!-- Похожие товары загружаются через JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Подвал -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__content">
+                <div class="footer__col">
+                    <h4>О компании</h4>
+                    <a href="index.html#about">О нас</a>
+                    <a href="index.html#delivery">Доставка и оплата</a>
+                    <a href="guarantee.html">Гарантия</a>
+                    <a href="contacts.html">Контакты</a>
+                </div>
+                <div class="footer__col">
+                    <h4>Каталог</h4>
+                    <a href="catalog.html?category=sofas">Диваны</a>
+                    <a href="catalog.html?category=chairs">Кресла</a>
+                </div>
+                <div class="footer__col">
+                    <h4>Контакты</h4>
+                    <p>📍 г. Усть-Илимск, ул. Молодежная, 8</p>
+                    <p>📞 <a href="tel:28052" style="color: var(--accent-color);">28-052</a></p>
+                    <p>✉️ <a href="mailto:info@divain.ru" style="color: var(--accent-color);">info@divain.ru</a></p>
+                    <p>🕒 Пн-Сб 10:00-19:00, Вс 10:00-17:00</p>
+                </div>
+                <div class="footer__col">
+                    <h4>Мы в соцсетях</h4>
+                    <div class="social">
+                        <a href="#" class="social__link">VK</a>
+                        <a href="#" class="social__link">Telegram</a>
+                    </div>
+                    <div class="newsletter">
+                        <p>Подпишитесь на рассылку:</p>
+                        <div class="newsletter-form">
+                            <input type="email" placeholder="Ваш email" class="newsletter-input">
+                            <button class="btn btn--small">✓</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <p>&copy; 2026 ООО "Дивайн". Все права защищены.</p>
+                <p>ИНН: 3817022776 | ОГРН: 1234567890123</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const productId = parseInt(urlParams.get('id')) || 1;
+            
+            if (productId) {
+                loadProductDetail(productId);
+                loadRelatedProducts(productId);
+                trackProductView(productId);
+            }
+        });
+
+        function trackProductView(productId) {
+            const viewedProducts = JSON.parse(localStorage.getItem('viewedProducts')) || [];
+            if (!viewedProducts.includes(productId)) {
+                viewedProducts.unshift(productId);
+                if (viewedProducts.length > 10) {
+                    viewedProducts.pop();
+                }
+                localStorage.setItem('viewedProducts', JSON.stringify(viewedProducts));
+            }
+        }
+
+        function loadProductDetail(productId) {
+            const product = products.find(p => p.id === productId);
+            const container = document.getElementById('productDetail');
+            const breadcrumb = document.getElementById('productBreadcrumb');
+            
+            if (product && container) {
+                breadcrumb.textContent = product.name;
+                
+                container.innerHTML = `
+                    <div class="product-detail__gallery">
+                        <div class="product-detail__main-image">
+                            <img src="${product.image}" alt="${product.name}">
+                        </div>
+                        <div class="product-detail__thumbnails">
+                            <img src="${product.image}" alt="${product.name}" class="thumbnail active">
+                            <img src="${product.image}" alt="${product.name} вид 2" class="thumbnail">
+                            <img src="${product.image}" alt="${product.name} вид 3" class="thumbnail">
+                        </div>
+                    </div>
+                    <div class="product-detail__info">
+                        <h1 class="product-detail__title">${product.name}</h1>
+                        <div class="rating">${product.rating || '★★★★★'}</div>
+                        <div class="product-detail__status ${product.inStock ? 'in-stock' : 'out-of-stock'}">
+                            ${product.inStock ? '✓ В наличии' : '✗ Нет в наличии'}
+                        </div>
+                        
+                        <div class="product-detail__prices">
+                            <div class="price-option">
+                                <span class="price-type">Наличные в магазине:</span>
+                                <span class="price-amount">${product.cashPrice ? product.cashPrice.toLocaleString() : product.price.toLocaleString()} ₽</span>
+                            </div>
+                            <div class="price-option">
+                                <span class="price-type">Рассрочка/безнал:</span>
+                                <span class="price-amount">${product.price.toLocaleString()} ₽</span>
+                            </div>
+                            ${product.oldPrice ? `
+                                <div class="price-old">
+                                    <span class="price-type">Старая цена:</span>
+                                    <span class="price-amount">${product.oldPrice.toLocaleString()} ₽</span>
+                                </div>
+                            ` : ''}
+                        </div>
+                        
+                        <div class="product-detail__actions">
+                            ${product.inStock ? 
+                                `<button class="btn btn--primary" onclick="addToCart(${product.id})">
+                                    Добавить в корзину
+                                </button>` :
+                                `<button class="btn btn--primary" disabled>
+                                    Нет в наличии
+                                </button>`
+                            }
+                            <button class="btn btn--outline" onclick="addToWishlist(${product.id})">
+                                💖 В избранное
+                            </button>
+                            <button class="quick-order" data-product-id="${product.id}">Быстрый заказ</button>
+                        </div>
+                        
+                        <div class="product-detail__features">
+                            <h3>📦 Быстрая доставка</h3>
+                            <p>Доставим за 1-3 дня по Усть-Илимску. <a href="contacts.html">Рассчитать стоимость доставки</a></p>
+                        </div>
+                        
+                        <div class="product-detail__description">
+                            <h3>Описание</h3>
+                            <p>${product.description}</p>
+                        </div>
+                        
+                        <div class="product-detail__specs">
+                            <h3>Характеристики</h3>
+                            <div class="specs-grid">
+                                ${product.specs ? Object.entries(product.specs).map(([key, value]) => `
+                                    <div class="spec-item">
+                                        <strong>${getSpecLabel(key)}:</strong> ${value}
+                                    </div>
+                                `).join('') : ''}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        function getSpecLabel(key) {
+            const labels = {
+                block: 'Блок',
+                armrests: 'Локотники',
+                material: 'Материал',
+                fabric: 'Ткань',
+                dimensions: 'Размеры',
+                transformation: 'Трансформация',
+                color: 'Цвет'
+            };
+            return labels[key] || key;
+        }
+
+        function addToWishlist(productId) {
+            showNotification('Товар добавлен в избранное!');
+        }
+
+        function loadRelatedProducts(currentProductId) {
+            const currentProduct = products.find(p => p.id === currentProductId);
+            const related = products.filter(p => 
+                p.id !== currentProductId && 
+                p.category === currentProduct.category
+            ).slice(0, 4);
+            
+            displayProducts(related, 'relatedProducts');
+        }
+
+        function displayProducts(productsArray, containerId) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            
+            container.innerHTML = productsArray.map(product => `
+                <div class="product__card">
+                    <div class="product__img-container">
+                        <img src="${product.image}" alt="${product.name}" class="product__img">
+                        ${product.inStock ? '' : '<div class="product__out-of-stock">Нет в наличии</div>'}
+                    </div>
+                    <div class="product__info">
+                        <h3 class="product__name">${product.name}</h3>
+                        <div class="product__prices">
+                            <div class="price-cash">
+                                <span class="price-label">Наличные:</span>
+                                <span class="price-value">${product.cashPrice ? product.cashPrice.toLocaleString() : product.price.toLocaleString()} ₽</span>
+                            </div>
+                            <div class="price-installment">
+                                <span class="price-label">Рассрочка:</span>
+                                <span class="price-value">${product.price.toLocaleString()} ₽</span>
+                            </div>
+                        </div>
+                        <div class="product__actions">
+                            ${product.inStock ? 
+                                `<button class="btn btn--primary btn--small" onclick="addToCart(${product.id})">В корзину</button>` :
+                                `<button class="btn btn--primary btn--small" disabled>Нет в наличии</button>`
+                            }
+                            <button class="btn btn--outline btn--small" onclick="location.href='product.html?id=${product.id}'">Подробнее</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+    </script>
+</body>
+</html>

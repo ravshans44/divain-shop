@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Корзина - Дивайн</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Шапка сайта -->
+    <header class="header">
+        <div class="container">
+            <div class="header__inner">
+                <div class="logo">
+                    <a href="index.html" style="text-decoration: none; color: inherit;">
+                        <h1>ДИВАЙН</h1>
+                        <span class="logo__subtitle">магазин мебели</span>
+                    </a>
+                </div>
+                <nav class="nav">
+                    <a href="index.html" class="nav__link">Главная</a>
+                    <a href="catalog.html" class="nav__link">Каталог</a>
+                    <a href="index.html#about" class="nav__link">О нас</a>
+                    <a href="index.html#delivery" class="nav__link">Доставка</a>
+                    <a href="contacts.html" class="nav__link">Контакты</a>
+                </nav>
+                <div class="header__actions">
+                    <div class="search">
+                        <input type="text" placeholder="Поиск..." class="search__input">
+                        <button class="search__btn">🔍</button>
+                    </div>
+                    <div class="cart">
+                        <a href="cart.html" class="cartlink">🛒 Корзина <span class="cartcount">0</span></a>
+                    </div>
+                    <div class="auth">
+                        <a href="login.html" class="auth__link">Войти</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Корзина -->
+    <section class="cart-section">
+        <div class="container">
+            <div class="breadcrumbs">
+                <a href="index.html">Главная</a> / 
+                <span>Корзина</span>
+            </div>
+            
+            <h1 class="section__title">Корзина покупок</h1>
+            
+            <div id="cartItems">
+                <!-- Товары в корзине загружаются через JavaScript -->
+            </div>
+            
+            <div class="cart__total">
+                <h3>Итоговая сумма:</h3>
+                <div class="cart-total-options">
+                    <div class="cart-total-option">
+                        <span class="cart-total-label">Наличные в магазине:</span>
+                        <span class="cart-total-value" id="totalPriceCash">0 ₽</span>
+                    </div>
+                    <div class="cart-total-option">
+                        <span class="cart-total-label">Рассрочка/безнал:</span>
+                        <span class="cart-total-value" id="totalPriceInstallment">0 ₽</span>
+                    </div>
+                </div>
+                <div class="cart__actions">
+                    <a href="catalog.html" class="btn btn--outline">Продолжить покупки</a>
+                    <button class="btn btn--primary" onclick="checkout()">Оформить заказ</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Подвал -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__content">
+                <div class="footer__col">
+                    <h4>О компании</h4>
+                    <a href="index.html#about">О нас</a>
+                    <a href="index.html#delivery">Доставка и оплата</a>
+                    <a href="guarantee.html">Гарантия</a>
+                    <a href="contacts.html">Контакты</a>
+                </div>
+                <div class="footer__col">
+                    <h4>Каталог</h4>
+                    <a href="catalog.html?category=sofas">Диваны</a>
+                    <a href="catalog.html?category=chairs">Кресла</a>
+                </div>
+                <div class="footer__col">
+                    <h4>Контакты</h4>
+                    <p>📍 г. Усть-Илимск, ул. Молодежная, 8</p>
+                    <p>📞 <a href="tel:28052" style="color: var(--accent-color);">28-052</a></p>
+                    <p>✉️ <a href="mailto:info@divain.ru" style="color: var(--accent-color);">info@divain.ru</a></p>
+                    <p>🕒 Пн-Сб 10:00-19:00, Вс 10:00-17:00</p>
+                </div>
+                <div class="footer__col">
+                    <h4>Мы в соцсетях</h4>
+                    <div class="social">
+                        <a href="#" class="social__link">VK</a>
+                        <a href="#" class="social__link">Telegram</a>
+                    </div>
+                    <div class="newsletter">
+                        <p>Подпишитесь на рассылку:</p>
+                        <div class="newsletter-form">
+                            <input type="email" placeholder="Ваш email" class="newsletter-input">
+                            <button class="btn btn--small">✓</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <p>&copy; 2026 ООО "Дивайн". Все права защищены.</p>
+                <p>ИНН: 3817022776 | ОГРН: 1234567890123</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        function initializeCart() {
+            const cartItemsContainer = document.getElementById('cartItems');
+            const totalPriceCashElement = document.getElementById('totalPriceCash');
+            const totalPriceInstallmentElement = document.getElementById('totalPriceInstallment');
+            
+            if (!cartItemsContainer || !totalPriceCashElement || !totalPriceInstallmentElement) return;
+            
+            const cart = JSON.parse(localStorage.getItem('divain_cart')) || [];
+            
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = `
+                    <div class="empty-cart">
+                        <h3>Корзина пуста</h3>
+                        <p>Добавьте товары из каталога</p>
+                        <a href="catalog.html" class="btn btn--primary">Перейти в каталог</a>
+                    </div>
+                `;
+                totalPriceCashElement.textContent = '0 ₽';
+                totalPriceInstallmentElement.textContent = '0 ₽';
+                return;
+            }
+            
+            cartItemsContainer.innerHTML = cart.map(item => `
+                <div class="cart-item">
+                    <div class="cart-item__image">
+                        <img src="${item.image}" alt="${item.name}">
+                    </div>
+                    <div class="cart-item__info">
+                        <h4 class="cart-item__name">${item.name}</h4>
+                        <div class="cart-item__prices">
+                            <div class="cart-price-option">
+                                <span class="price-label">Наличные:</span>
+                                <span class="price-value">${item.cashPrice ? item.cashPrice.toLocaleString() : item.price.toLocaleString()} ₽ × ${item.quantity}</span>
+                            </div>
+                            <div class="cart-price-option">
+                                <span class="price-label">Рассрочка:</span>
+                                <span class="price-value">${item.price.toLocaleString()} ₽ × ${item.quantity}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="cart-item__quantity">
+                        <button class="quantity-btn" onclick="updateCartItemQuantity(${item.id}, -1)">-</button>
+                        <span class="quantity">${item.quantity}</span>
+                        <button class="quantity-btn" onclick="updateCartItemQuantity(${item.id}, 1)">+</button>
+                    </div>
+                    <div class="cart-item__total">
+                        <div class="cart-price-option">
+                            <span class="price-label">Наличные:</span>
+                            <span class="price-value">${((item.cashPrice || item.price) * item.quantity).toLocaleString()} ₽</span>
+                        </div>
+                        <div class="cart-price-option">
+                            <span class="price-label">Рассрочка:</span>
+                            <span class="price-value">${(item.price * item.quantity).toLocaleString()} ₽</span>
+                        </div>
+                    </div>
+                    <button class="cart-item__remove" onclick="removeFromCart(${item.id})">
+                        🗑️
+                    </button>
+                </div>
+            `).join('');
+            
+            const totalPriceCash = cart.reduce((sum, item) => sum + ((item.cashPrice || item.price) * item.quantity), 0);
+            const totalPriceInstallment = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            
+            totalPriceCashElement.textContent = totalPriceCash.toLocaleString() + ' ₽';
+            totalPriceInstallmentElement.textContent = totalPriceInstallment.toLocaleString() + ' ₽';
+        }
+
+        function updateCartItemQuantity(productId, change) {
+            let cart = JSON.parse(localStorage.getItem('divain_cart')) || [];
+            const item = cart.find(item => item.id === productId);
+            
+            if (!item) return;
+            
+            item.quantity += change;
+            
+            if (item.quantity <= 0) {
+                removeFromCart(productId);
+            } else {
+                localStorage.setItem('divain_cart', JSON.stringify(cart));
+                initializeCart();
+                updateCartCount();
+            }
+        }
+
+        function removeFromCart(productId) {
+            let cart = JSON.parse(localStorage.getItem('divain_cart')) || [];
+            cart = cart.filter(item => item.id !== productId);
+            localStorage.setItem('divain_cart', JSON.stringify(cart));
+            initializeCart();
+            updateCartCount();
+            showNotification('Товар удален из корзины');
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeCart();
+        });
+    </script>
+</body>
+</html>

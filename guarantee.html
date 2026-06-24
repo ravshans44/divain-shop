@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Гарантия - Дивайн</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        .guarantee-section {
+            padding-top: 120px;
+            padding-bottom: 80px;
+        }
+        .guarantee-card {
+            background: white;
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            margin-bottom: 2rem;
+            border-left: 4px solid var(--success-color);
+        }
+        .guarantee-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .guarantee-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        .guarantee-card li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .guarantee-card li:last-child {
+            border-bottom: none;
+        }
+        .guarantee-card li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--success-color);
+            font-weight: bold;
+        }
+        .guarantee-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .guarantee-item {
+            text-align: center;
+            padding: 2rem;
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+        }
+        .guarantee-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+        .guarantee-item .icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        .guarantee-item h4 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+        .guarantee-item p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Шапка -->
+    <header class="header">
+        <div class="container">
+            <div class="header__inner">
+                <div class="logo">
+                    <a href="index.html" style="text-decoration: none; color: inherit;">
+                        <h1>ДИВАЙН</h1>
+                        <span class="logo__subtitle">магазин мебели</span>
+                    </a>
+                </div>
+                <nav class="nav">
+                    <a href="index.html" class="nav__link">Главная</a>
+                    <a href="catalog.html" class="nav__link">Каталог</a>
+                    <a href="index.html#about" class="nav__link">О нас</a>
+                    <a href="index.html#delivery" class="nav__link">Доставка</a>
+                    <a href="contacts.html" class="nav__link">Контакты</a>
+                </nav>
+                <div class="header__actions">
+                    <div class="search">
+                        <input type="text" placeholder="Поиск..." class="search__input">
+                        <button class="search__btn">🔍</button>
+                    </div>
+                    <div class="cart">
+                        <a href="cart.html" class="cartlink">🛒 Корзина <span class="cartcount">0</span></a>
+                    </div>
+                    <div class="auth">
+                        <a href="login.html" class="auth__link">Войти</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Гарантия -->
+    <section class="guarantee-section">
+        <div class="container">
+            <div class="breadcrumbs">
+                <a href="index.html">Главная</a> / 
+                <span>Гарантия</span>
+            </div>
+            
+            <h1 class="section__title">Гарантия на мебель</h1>
+            
+            <div class="guarantee-card">
+                <h3>🛡️ Гарантийные обязательства</h3>
+                <p>Магазин "Дивайн" предоставляет гарантию на всю реализуемую мебель. Мы уверены в качестве нашей продукции и стремимся обеспечить максимальный комфорт и уверенность нашим клиентам.</p>
+            </div>
+
+            <div class="guarantee-grid">
+                <div class="guarantee-item">
+                    <div class="icon">⏰</div>
+                    <h4>Срок гарантии</h4>
+                    <p>Гарантийный срок на каркасную мебель составляет <strong>12 месяцев</strong> с момента покупки. На мягкие элементы и механизмы трансформации — <strong>6 месяцев</strong>.</p>
+                </div>
+                <div class="guarantee-item">
+                    <div class="icon">🔧</div>
+                    <h4>Бесплатный ремонт</h4>
+                    <p>В течение гарантийного срока все неисправности, возникшие по вине производителя, устраняются <strong>бесплатно</strong> в сервисном центре.</p>
+                </div>
+                <div class="guarantee-item">
+                    <div class="icon">🔄</div>
+                    <h4>Обмен и возврат</h4>
+                    <p>Вы можете обменять или вернуть товар в течение <strong>14 дней</strong> с момента покупки при сохранении товарного вида и упаковки.</p>
+                </div>
+                <div class="guarantee-item">
+                    <div class="icon">📋</div>
+                    <h4>Гарантийный талон</h4>
+                    <p>При покупке вы получаете <strong>гарантийный талон</strong> с отметкой о дате продажи. Сохраняйте его для обращения в сервисный центр.</p>
+                </div>
+                <div class="guarantee-item">
+                    <div class="icon">🚚</div>
+                    <h4>Бесплатная диагностика</h4>
+                    <p>При обращении по гарантии <strong>диагностика</strong> проводится бесплатно. При подтверждении гарантийного случая ремонт также бесплатен.</p>
+                </div>
+                <div class="guarantee-item">
+                    <div class="icon">📞</div>
+                    <h4>Круглосуточная поддержка</h4>
+                    <p>По всем вопросам гарантии вы можете обратиться по телефону <strong>28-052</strong> или написать на почту <strong>info@divain.ru</strong></p>
+                </div>
+            </div>
+
+            <div class="guarantee-card" style="border-left-color: var(--warning-color);">
+                <h3>⚠️ Что не покрывается гарантией</h3>
+                <ul>
+                    <li>Механические повреждения, возникшие в результате неправильной эксплуатации</li>
+                    <li>Повреждения, вызванные воздействием жидкостей, высоких температур или химических веществ</li>
+                    <li>Естественный износ тканей и наполнителей</li>
+                    <li>Повреждения при самостоятельной сборке без привлечения специалистов</li>
+                    <li>Повреждения, возникшие при транспортировке после получения товара</li>
+                </ul>
+            </div>
+
+            <div class="guarantee-card" style="border-left-color: var(--info-color);">
+                <h3>📝 Как оформить гарантийный случай</h3>
+                <ol style="padding-left: 1.5rem; line-height: 2;">
+                    <li>Свяжитесь с нами по телефону <strong>28-052</strong> или email <strong>info@divain.ru</strong></li>
+                    <li>Опишите проблему и предоставьте фото или видео неисправности</li>
+                    <li>Наш специалист свяжется с вами для уточнения деталей</li>
+                    <li>При подтверждении гарантийного случая мы организуем ремонт или замену</li>
+                    <li>Срок устранения неисправности — <strong>до 14 рабочих дней</strong></li>
+                </ol>
+            </div>
+
+            <div style="text-align: center; margin-top: 3rem; padding: 2rem; background: var(--gray-light); border-radius: var(--border-radius);">
+                <h3 style="color: var(--primary-color);">Остались вопросы по гарантии?</h3>
+                <p style="margin-bottom: 1.5rem;">Наши специалисты готовы проконсультировать вас по любым вопросам</p>
+                <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                    <a href="tel:28052" class="btn btn--primary">📞 Позвонить</a>
+                    <a href="contacts.html" class="btn btn--outline">📝 Написать сообщение</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Подвал -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__content">
+                <div class="footer__col">
+                    <h4>О компании</h4>
+                    <a href="index.html#about">О нас</a>
+                    <a href="index.html#delivery">Доставка и оплата</a>
+                    <a href="guarantee.html">Гарантия</a>
+                    <a href="contacts.html">Контакты</a>
+                </div>
+                <div class="footer__col">
+                    <h4>Каталог</h4>
+                    <a href="catalog.html?category=sofas">Диваны</a>
+                    <a href="catalog.html?category=chairs">Кресла</a>
+                </div>
+                <div class="footer__col">
+                    <h4>Контакты</h4>
+                    <p>📍 г. Усть-Илимск, ул. Молодежная, 8</p>
+                    <p>📞 <a href="tel:28052" style="color: var(--accent-color);">28-052</a></p>
+                    <p>✉️ <a href="mailto:info@divain.ru" style="color: var(--accent-color);">info@divain.ru</a></p>
+                    <p>🕒 Пн-Сб 10:00-19:00, Вс 10:00-17:00</p>
+                </div>
+                <div class="footer__col">
+                    <h4>Мы в соцсетях</h4>
+                    <div class="social">
+                        <a href="#" class="social__link">VK</a>
+                        <a href="#" class="social__link">Telegram</a>
+                    </div>
+                    <div class="newsletter">
+                        <p>Подпишитесь на рассылку:</p>
+                        <div class="newsletter-form">
+                            <input type="email" placeholder="Ваш email" class="newsletter-input">
+                            <button class="btn btn--small">✓</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <p>&copy; 2026 ООО "Дивайн". Все права защищены.</p>
+                <p>ИНН: 3817022776 | ОГРН: 1234567890123</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

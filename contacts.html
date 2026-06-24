@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контакты - Дивайн</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Шапка сайта -->
+    <header class="header">
+        <div class="container">
+            <div class="header__inner">
+                <div class="logo">
+                    <a href="index.html" style="text-decoration: none; color: inherit;">
+                        <h1>ДИВАЙН</h1>
+                        <span class="logo__subtitle">магазин мебели</span>
+                    </a>
+                </div>
+                <nav class="nav">
+                    <a href="index.html" class="nav__link">Главная</a>
+                    <a href="catalog.html" class="nav__link">Каталог</a>
+                    <a href="index.html#about" class="nav__link">О нас</a>
+                    <a href="index.html#delivery" class="nav__link">Доставка</a>
+                    <a href="contacts.html" class="nav__link active">Контакты</a>
+                </nav>
+                <div class="header__actions">
+                    <div class="search">
+                        <input type="text" placeholder="Поиск..." class="search__input">
+                        <button class="search__btn">🔍</button>
+                    </div>
+                    <div class="cart">
+                        <a href="cart.html" class="cartlink">🛒 Корзина <span class="cartcount">0</span></a>
+                    </div>
+                    <div class="auth">
+                        <a href="login.html" class="auth__link">Войти</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Контакты -->
+    <section class="contacts">
+        <div class="container">
+            <div class="breadcrumbs">
+                <a href="index.html">Главная</a> / 
+                <span>Контакты</span>
+            </div>
+            
+            <h1 class="section__title">Контакты</h1>
+            
+            <div class="contacts__grid">
+                <!-- Контактная информация -->
+                <div class="contact-info">
+                    <h3>📞 Контактная информация</h3>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div class="contact-details">
+                            <h4>Адрес магазина</h4>
+                            <p>г. Усть-Илимск, ул. Молодежная, 8<br>Магазин "Ровесник"</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">📞</div>
+                        <div class="contact-details">
+                            <h4>Телефоны</h4>
+                            <p><a href="tel:28052" style="color: var(--primary-color);">28-052</a> - отдел продаж<br>
+                               <a href="tel:28053" style="color: var(--primary-color);">28-053</a> - служба доставки</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">✉️</div>
+                        <div class="contact-details">
+                            <h4>Электронная почта</h4>
+                            <p><a href="mailto:info@divain.ru" style="color: var(--primary-color);">info@divain.ru</a> - общие вопросы<br>
+                               <a href="mailto:sales@divain.ru" style="color: var(--primary-color);">sales@divain.ru</a> - отдел продаж</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">🌐</div>
+                        <div class="contact-details">
+                            <h4>Социальные сети</h4>
+                            <p>VK: vk.com/divain_ustilimsk<br>Telegram: t.me/divain_ustilimsk<br>Instagram: @divain_ustilimsk</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Карта Усть-Илимска -->
+                <div class="map-section">
+                    <h3>📍 Мы на карте Усть-Илимска</h3>
+                    <div class="map-container" style="position: relative; width: 100%; height: 450px; border-radius: var(--border-radius); overflow: hidden; box-shadow: var(--box-shadow);">
+                        <!-- Яндекс.Карты с Усть-Илимском -->
+                        <iframe 
+                            src="https://yandex.ru/map-widget/v1/?um=constructor%3A1234567890abcdef&source=constructor&ll=102.7%2C57.95&z=14" 
+                            width="100%" 
+                            height="100%" 
+                            frameborder="0"
+                            style="border: none;"
+                            allowfullscreen="true"
+                        ></iframe>
+                        <div style="position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); background: rgba(255,255,255,0.95); padding: 12px 24px; border-radius: var(--border-radius); text-align: center; box-shadow: var(--box-shadow); border: 2px solid var(--primary-color);">
+                            <strong>📍 ул. Молодежная, 8, Усть-Илимск</strong>
+                        </div>
+                    </div>
+                    <div style="margin-top: 1rem; display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;">
+                        <button class="btn btn--small" onclick="window.open('https://yandex.ru/maps/10724/ust-ilimsk/')">🗺️ Яндекс.Карты</button>
+                        <button class="btn btn--small btn--outline" onclick="window.open('https://www.google.com/maps/search/ул.+Молодежная,+8,+Усть-Илимск/')">🗺️ Google Maps</button>
+                        <button class="btn btn--small btn--outline" onclick="window.open('https://yandex.ru/maps/10724/ust-ilimsk/?ll=102.7%2C57.95&z=14&mode=routes&rtext=~57.95%2C102.7&ruri=~')">🚗 Построить маршрут</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Форма обратной связи -->
+            <div class="contact-form">
+                <h3>📝 Обратная связь</h3>
+                <form id="feedbackForm">
+                    <div class="form-group">
+                        <label for="name">Ваше имя *</label>
+                        <input type="text" id="name" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Телефон</label>
+                        <input type="tel" id="phone" class="form-control">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Сообщение *</label>
+                        <textarea id="message" class="form-control" required placeholder="Опишите ваш вопрос или пожелание..."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn--primary">Отправить сообщение</button>
+                </form>
+            </div>
+            
+            <!-- Форма расчета доставки -->
+            <div class="delivery-form">
+                <h3>🚚 Запрос на расчет доставки</h3>
+                <form id="deliveryCalculationForm">
+                    <div class="form-group">
+                        <label for="deliveryAddress">Адрес доставки *</label>
+                        <input type="text" id="deliveryAddress" class="form-control" required placeholder="Укажите полный адрес в Усть-Илимске">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="sofaSize">Размер мебели</label>
+                        <select id="sofaSize" class="form-control">
+                            <option value="small">Малогабаритная (до 2м)</option>
+                            <option value="medium">Стандартная (2-3м)</option>
+                            <option value="large">Крупногабаритная (более 3м)</option>
+                            <option value="corner">Угловой диван</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="floor">Этаж *</label>
+                        <input type="number" id="floor" class="form-control" required min="1" max="25" placeholder="Этаж доставки">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="hasElevator"> Есть лифт
+                        </label>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="customerPhone">Ваш телефон для связи *</label>
+                        <input type="tel" id="customerPhone" class="form-control" required placeholder="+7 XXX XXX-XX-XX">
+                    </div>
+                    
+                    <button type="submit" class="btn btn--primary">Рассчитать стоимость доставки</button>
+                </form>
+            </div>
+            
+            <!-- График работы -->
+            <div class="work-hours">
+                <h3>🕒 График работы</h3>
+                <div class="hours-grid">
+                    <div class="hour-item">
+                        <span>Понедельник - Пятница:</span>
+                        <span>10:00 - 19:00</span>
+                    </div>
+                    <div class="hour-item">
+                        <span>Суббота:</span>
+                        <span>10:00 - 18:00</span>
+                    </div>
+                    <div class="hour-item">
+                        <span>Воскресенье:</span>
+                        <span>10:00 - 17:00</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Подвал -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__content">
+                <div class="footer__col">
+                    <h4>О компании</h4>
+                    <a href="index.html#about">О нас</a>
+                    <a href="index.html#delivery">Доставка и оплата</a>
+                    <a href="guarantee.html">Гарантия</a>
+                    <a href="contacts.html">Контакты</a>
+                </div>
+                <div class="footer__col">
+                    <h4>Каталог</h4>
+                    <a href="catalog.html?category=sofas">Диваны</a>
+                    <a href="catalog.html?category=chairs">Кресла</a>
+                </div>
+                <div class="footer__col">
+                    <h4>Контакты</h4>
+                    <p>📍 г. Усть-Илимск, ул. Молодежная, 8</p>
+                    <p>📞 <a href="tel:28052" style="color: var(--accent-color);">28-052</a></p>
+                    <p>✉️ <a href="mailto:info@divain.ru" style="color: var(--accent-color);">info@divain.ru</a></p>
+                    <p>🕒 Пн-Сб 10:00-19:00, Вс 10:00-17:00</p>
+                </div>
+                <div class="footer__col">
+                    <h4>Мы в соцсетях</h4>
+                    <div class="social">
+                        <a href="#" class="social__link">VK</a>
+                        <a href="#" class="social__link">Telegram</a>
+                    </div>
+                    <div class="newsletter">
+                        <p>Подпишитесь на рассылку:</p>
+                        <div class="newsletter-form">
+                            <input type="email" placeholder="Ваш email" class="newsletter-input">
+                            <button class="btn btn--small">✓</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <p>&copy; 2026 ООО "Дивайн". Все права защищены.</p>
+                <p>ИНН: 3817022776 | ОГРН: 1234567890123</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        function showRoute() {
+            window.open('https://yandex.ru/maps/10724/ust-ilimsk/?ll=102.7%2C57.95&z=14&mode=routes&rtext=~57.95%2C102.7&ruri=~');
+        }
+    </script>
+</body>
+</html>

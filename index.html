@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Дивайн - магазин качественной мебели в Усть-Илимске</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Шапка сайта -->
+    <header class="header">
+        <div class="container">
+            <div class="header__inner">
+                <div class="logo">
+                    <a href="index.html" style="text-decoration: none; color: inherit;">
+                        <h1>ДИВАЙН</h1>
+                        <span class="logo__subtitle">магазин мебели</span>
+                    </a>
+                </div>
+                <nav class="nav">
+                    <a href="index.html" class="nav__link active">Главная</a>
+                    <a href="catalog.html" class="nav__link">Каталог</a>
+                    <a href="#about" class="nav__link">О нас</a>
+                    <a href="#delivery" class="nav__link">Доставка</a>
+                    <a href="contacts.html" class="nav__link">Контакты</a>
+                </nav>
+                <div class="header__actions">
+                    <div class="search">
+                        <input type="text" placeholder="Поиск..." class="search__input" id="searchInput">
+                        <button class="search__btn">🔍</button>
+                    </div>
+                    <div class="cart">
+                        <a href="cart.html" class="cartlink">🛒 Корзина <span class="cartcount">0</span></a>
+                    </div>
+                    <div class="auth">
+                        <a href="login.html" class="auth__link">Войти</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Герой-блок -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero__content">
+                <h1 class="hero__title">Уют начинается с правильной мебели</h1>
+                <p class="hero__subtitle">Создайте свой идеальный интерьер с мебелью от «Дивайн» - более 17 лет на рынке качественной мебели</p>
+                <div class="hero__actions">
+                    <a href="catalog.html" class="btn btn--primary">Смотреть каталог</a>
+                    <a href="#sale" class="btn btn--secondary">Акционные предложения</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Категории товаров -->
+    <section class="categories">
+        <div class="container">
+            <h2 class="section__title">Категории товаров</h2>
+            <div class="categories__grid">
+                <div class="category__card" onclick="location.href='catalog.html?category=sofas'">
+                    <div class="category__img">
+                        <img src="images/divank.png" alt="Диваны">
+                        <div class="category__overlay">
+                            <h3 class="category__name">Диваны</h3>
+                            <p class="category__price">От 28 000 руб.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="category__card" onclick="location.href='catalog.html?category=chairs'">
+                    <div class="category__img">
+                        <img src="images/productk.png" alt="Кресла">
+                        <div class="category__overlay">
+                            <span class="product__badge product__badge--hit">Скоро в продаже</span>
+                            <h3 class="category__name">Кресла</h3>
+                            <p class="category__price">От 8 000 руб.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Популярные товары -->
+    <section class="products" id="sale">
+        <div class="container">
+            <h2 class="section__title">Популярные товары</h2>
+            <div class="products__grid">
+                <!-- Диван "Милан" -->
+                <div class="product__card">
+                    <div class="product__img-container">
+                        <img src="images/product1.jpg" alt="Диван 'Милан'" class="product__img">
+                        <div class="product__badges">
+                            <span class="product__badge product__badge--hit">Хит</span>
+                            <span class="product__badge product__badge--sale">-13%</span>
+                        </div>
+                    </div>
+                    <div class="product__info">
+                        <h3 class="product__name">Диван "Милан" угловой</h3>
+                        <div class="rating">★★★★★</div>
+                        
+                        <!-- Характеристики скрыты на главной -->
+                        <div class="product__specs product__specs--hidden">
+                            <div class="spec-item">
+                                <span class="spec-label">Блок:</span>
+                                <span class="spec-value">Пружинный блок "Змейка"</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Локотники:</span>
+                                <span class="spec-value">Мягкие, с полками</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Материал:</span>
+                                <span class="spec-value">Массив березы + ДСП</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Две цены видны везде -->
+                        <div class="product__prices">
+                            <div class="price-cash">
+                                <span class="price-label">Наличные в магазине:</span>
+                                <span class="price-value">51 990 ₽</span>
+                            </div>
+                            <div class="price-installment">
+                                <span class="price-label">Рассрочка/безнал:</span>
+                                <span class="price-value">54 990 ₽</span>
+                            </div>
+                        </div>
+                        
+                        <div class="product__actions">
+                            <button class="btn btn--primary btn--small" onclick="addToCart(1)">В корзину</button>
+                            <button class="btn btn--outline btn--small" onclick="viewProduct(1)">Подробнее</button>
+                            <button class="quick-order" data-product-id="1">Быстрый заказ</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Диван "Лотос" -->
+                <div class="product__card">
+                    <div class="product__img-container">
+                        <img src="images/product2.jpg" alt="Диван 'Лотос'" class="product__img">
+                        <div class="product__badges">
+                            <span class="product__badge product__badge--new">Новинка</span>
+                        </div>
+                    </div>
+                    <div class="product__info">
+                        <h3 class="product__name">Диван "Лотос"</h3>
+                        <div class="rating">★★★★☆</div>
+                        
+                        <!-- Характеристики скрыты на главной -->
+                        <div class="product__specs product__specs--hidden">
+                            <div class="spec-item">
+                                <span class="spec-label">Блок:</span>
+                                <span class="spec-value">ППУ высокой плотности</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Локотники:</span>
+                                <span class="spec-value">Регулируемые</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Материал:</span>
+                                <span class="spec-value">Массив бука</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Две цены видны везде -->
+                        <div class="product__prices">
+                            <div class="price-cash">
+                                <span class="price-label">Наличные в магазине:</span>
+                                <span class="price-value">49 490 ₽</span>
+                            </div>
+                            <div class="price-installment">
+                                <span class="price-label">Рассрочка/безнал:</span>
+                                <span class="price-value">52 990 ₽</span>
+                            </div>
+                        </div>
+                        
+                        <div class="product__actions">
+                            <button class="btn btn--primary btn--small" onclick="addToCart(2)">В корзину</button>
+                            <button class="btn btn--outline btn--small" onclick="viewProduct(2)">Подробнее</button>
+                            <button class="quick-order" data-product-id="2">Быстрый заказ</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Диван "Барселона" -->
+                <div class="product__card">
+                    <div class="product__img-container">
+                        <img src="images/product5.png" alt="Диван 'Барселона'" class="product__img">
+                        <div class="product__badges">
+                            <span class="product__badge product__badge--sale">-15%</span>
+                        </div>
+                    </div>
+                    <div class="product__info">
+                        <h3 class="product__name">Диван "Барселона" прямой</h3>
+                        <div class="rating">★★★★★</div>
+                        
+                        <!-- Характеристики скрыты на главной -->
+                        <div class="product__specs product__specs--hidden">
+                            <div class="spec-item">
+                                <span class="spec-label">Блок:</span>
+                                <span class="spec-value">Независимый пружинный блок</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Локотники:</span>
+                                <span class="spec-value">Жесткие, деревянные</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Материал:</span>
+                                <span class="spec-value">Массив сосны + фанера</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Две цены видны везде -->
+                        <div class="product__prices">
+                            <div class="price-cash">
+                                <span class="price-label">Наличные в магазине:</span>
+                                <span class="price-value">31 490 ₽</span>
+                            </div>
+                            <div class="price-installment">
+                                <span class="price-label">Рассрочка/безнал:</span>
+                                <span class="price-value">32 990 ₽</span>
+                            </div>
+                        </div>
+                        
+                        <div class="product__actions">
+                            <button class="btn btn--primary btn--small" onclick="addToCart(5)">В корзину</button>
+                            <button class="btn btn--outline btn--small" onclick="viewProduct(5)">Подробнее</button>
+                            <button class="quick-order" data-product-id="5">Быстрый заказ</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Диван "Невада" -->
+                <div class="product__card">
+                    <div class="product__img-container">
+                        <img src="images/product4.png" alt="Диван 'Невада'" class="product__img">
+                        <div class="product__out-of-stock">Нет в наличии</div>
+                    </div>
+                    <div class="product__info">
+                        <h3 class="product__name">Диван "Невада" угловой</h3>
+                        <div class="rating">★★★★☆</div>
+                        
+                        <!-- Характеристики скрыты на главной -->
+                        <div class="product__specs product__specs--hidden">
+                            <div class="spec-item">
+                                <span class="spec-label">Блок:</span>
+                                <span class="spec-value">Ортопедический ППУ</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Локотники:</span>
+                                <span class="spec-value">Мягкие, кожаные</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Материал:</span>
+                                <span class="spec-value">Сталь + массив</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Две цены видны везде -->
+                        <div class="product__prices">
+                            <div class="price-cash">
+                                <span class="price-label">Наличные в магазине:</span>
+                                <span class="price-value">89 990 ₽</span>
+                            </div>
+                            <div class="price-installment">
+                                <span class="price-label">Рассрочка/безнал:</span>
+                                <span class="price-value">91 990 ₽</span>
+                            </div>
+                        </div>
+                        
+                        <div class="product__actions">
+                            <button class="btn btn--primary btn--small" disabled>Нет в наличии</button>
+                            <button class="btn btn--outline btn--small" onclick="viewProduct(6)">Подробнее</button>
+                            <button class="quick-order" data-product-id="6">Быстрый заказ</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Кнопка "Смотреть все товары" -->
+            <div class="products__more">
+                <a href="catalog.html" class="btn btn--outline">Смотреть все товары</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- О компании -->
+    <section class="about" id="about">
+        <div class="container">
+            <h2 class="section__title">О компании Дивайн</h2>
+            <div class="about__content">
+                <p>Мы работаем на рынке мебели более 17 лет, предлагая нашим клиентам только качественную и стильную мебель от проверенных производителей. Наш магазин расположен в Усть-Илимске и обслуживает весь регион.</p>
+                <div class="features">
+                    <div class="feature">
+                        <div class="feature__icon">✅</div>
+                        <h3>Гарантия качества</h3>
+                        <p>Все товары проходят строгий контроль перед поставкой</p>
+                    </div>
+                    <div class="feature">
+                        <div class="feature__icon">🚚</div>
+                        <h3>Быстрая доставка</h3>
+                        <p>Доставим заказ за 1-3 дня по городу</p>
+                    </div>
+                    <div class="feature">
+                        <div class="feature__icon">💳</div>
+                        <h3>Удобная оплата</h3>
+                        <p>Наличные, карта, рассрочка 0%</p>
+                    </div>
+                    <div class="feature">
+                        <div class="feature__icon">🔧</div>
+                        <h3>Сборка и установка</h3>
+                        <p>Профессиональная сборка мебели на дому</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Доставка -->
+    <section class="delivery" id="delivery">
+        <div class="container">
+            <h2 class="section__title">Доставка и оплата</h2>
+            <div class="delivery__content">
+                <div class="delivery__info">
+                    <h3>🚚 Условия доставки:</h3>
+                    <div class="delivery-calculator">
+                        <p><strong>Стоимость доставки рассчитывается индивидуально и зависит от:</strong></p>
+                        <ul>
+                            <li>📍 <strong>Адреса доставки</strong> (район города, удаленность)</li>
+                            <li>📏 <strong>Размера дивана</strong> (габариты и вес)</li>
+                            <li>🏢 <strong>Этажа</strong> (наличие лифта, этаж подъема)</li>
+                            <li>🛗 <strong>Необходимости подъема</strong> (ручной подъем или использование лифта)</li>
+                        </ul>
+                        
+                        <div class="delivery-examples">
+                            <h4>Примерные расценки (ориентировочно):</h4>
+                            <div class="price-examples">
+                                <div class="price-example">
+                                    <span class="example-desc">Доставка по центральным районам</span>
+                                    <span class="example-price">от 500 ₽</span>
+                                </div>
+                                <div class="price-example">
+                                    <span class="example-desc">Отдаленные районы города</span>
+                                    <span class="example-price">от 800 ₽</span>
+                                </div>
+                                <div class="price-example">
+                                    <span class="example-desc">Подъем на этаж (с лифтом)</span>
+                                    <span class="example-price">от 200 ₽/этаж</span>
+                                </div>
+                                <div class="price-example">
+                                    <span class="example-desc">Подъем на этаж (без лифта)</span>
+                                    <span class="example-price">от 300 ₽/этаж</span>
+                                </div>
+                                <div class="price-example">
+                                    <span class="example-desc">Крупногабаритные диваны</span>
+                                    <span class="example-price">+20% к стоимости</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="delivery-contact">
+                            <p>📞 <strong>Для точного расчета стоимости доставки звоните:</strong> <a href="tel:28052" style="color: var(--primary-color);">28-052</a></p>
+                            <p>✉️ <strong>Или оставьте заявку на расчет</strong> через форму обратной связи</p>
+                        </div>
+                    </div>
+                    
+                    <h3>💳 Способы оплаты:</h3>
+                    <ul>
+                        <li>Наличными при получении</li>
+                        <li>Банковской картой онлайн</li>
+                        <li>Безналичный расчет для юр. лиц</li>
+                    </ul>
+
+                    <!-- Детальная информация о рассрочке -->
+                    <div class="installment-info">
+                        <h3>📋 Рассрочка 0% на мебель</h3>
+                        
+                        <div class="installment-category">
+                            <h4>1. Диваны до 45 000 руб.</h4>
+                            <p><strong>Модели:</strong> с.Удача-1,4,6,8; с.Уют - все модели; м\д Саныч и другие</p>
+                            <div class="installment-terms">
+                                <div class="term">
+                                    <span class="term-label">Первый взнос:</span>
+                                    <span class="term-value">40% - для пенсионеров</span>
+                                    <span class="term-value">50% - все остальные категории</span>
+                                </div>
+                                <div class="term">
+                                    <span class="term-label">Рассрочка:</span>
+                                    <span class="term-value">2 взноса</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="installment-category">
+                            <h4>2. Диваны от 45 000 до 110 000 руб.</h4>
+                            <p><strong>Модели:</strong> с.Удача-7,12,13,14,15,19; д.Каприз (пружинный блок), Каприз-2</p>
+                            <div class="installment-terms">
+                                <div class="term">
+                                    <span class="term-label">Первый взнос:</span>
+                                    <span class="term-value">40% - для пенсионеров</span>
+                                    <span class="term-value">50% - все остальные категории</span>
+                                </div>
+                                <div class="term">
+                                    <span class="term-label">Рассрочка:</span>
+                                    <span class="term-value">2-3 взноса</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="installment-category">
+                            <h4>3. Угловые диваны до 3м (включительно)</h4>
+                            <div class="installment-terms">
+                                <div class="term">
+                                    <span class="term-label">Первый взнос:</span>
+                                    <span class="term-value">40% - для пенсионеров</span>
+                                    <span class="term-value">50% - все остальные категории</span>
+                                </div>
+                                <div class="term">
+                                    <span class="term-label">Рассрочка:</span>
+                                    <span class="term-value">4 взноса</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="installment-category">
+                            <h4>4. Угловые диваны от 3,4м до 4,08м</h4>
+                            <div class="installment-terms">
+                                <div class="term">
+                                    <span class="term-label">Первый взнос:</span>
+                                    <span class="term-value">40% - для пенсионеров</span>
+                                    <span class="term-value">50% - все остальные категории</span>
+                                </div>
+                                <div class="term">
+                                    <span class="term-label">Рассрочка:</span>
+                                    <span class="term-value">5 взносов</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="installment-notes">
+                            <p><strong>Примечания:</strong></p>
+                            <ul>
+                                <li>Рассрочка предоставляется при предъявлении паспорта</li>
+                                <li>Для пенсионеров требуется предоставление пенсионного удостоверения</li>
+                                <li>Первоначальный взнос вносится в день оформления заказа</li>
+                                <li>Последующие взносы вносятся ежемесячно равными частями</li>
+                                <li>Стоимость доставки оплачивается отдельно и не входит в рассрочку</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Недавно просмотренные -->
+    <section class="products" id="recently-viewed" style="display: none;">
+        <div class="container">
+            <h2 class="section__title">Недавно просмотренные</h2>
+            <div class="products__grid" id="recentlyViewed">
+                <!-- Товары загружаются через JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Подвал -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__content">
+                <div class="footer__col">
+                    <h4>О компании</h4>
+                    <a href="#about">О нас</a>
+                    <a href="#delivery">Доставка и оплата</a>
+                    <a href="#guarantee">Гарантия</a>
+                    <a href="contacts.html">Контакты</a>
+                </div>
+                <div class="footer__col">
+                    <h4>Каталог</h4>
+                    <a href="catalog.html?category=sofas">Диваны</a>
+                    <a href="catalog.html?category=chairs">Кресла</a>
+                </div>
+                <div class="footer__col">
+                    <h4>Контакты</h4>
+                    <p>📍 г. Усть-Илимск, ул. Молодежная, 8</p>
+                    <p>📞 <a href="tel:28052" style="color: var(--accent-color);">28-052</a></p>
+                    <p>✉️ <a href="mailto:info@divain.ru" style="color: var(--accent-color);">info@divain.ru</a></p>
+                    <p>🕒 Пн-Сб 10:00-19:00, Вс 10:00-17:00</p>
+                </div>
+                <div class="footer__col">
+                    <h4>Мы в соцсетях</h4>
+                    <div class="social">
+                        <a href="#" class="social__link">VK</a>
+                        <a href="#" class="social__link">Telegram</a>
+                    </div>
+                    <div class="newsletter">
+                        <p>Подпишитесь на рассылку:</p>
+                        <div class="newsletter-form">
+                            <input type="email" placeholder="Ваш email" class="newsletter-input">
+                            <button class="btn btn--small">✓</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <p>&copy; 202 ООО "Дивайн". Все права защищены.</p>
+                <p>ИНН: 3817022776 | ОГРН: 1234567890123</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

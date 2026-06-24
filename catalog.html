@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Каталог товаров - Дивайн</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Шапка сайта -->
+    <header class="header">
+        <div class="container">
+            <div class="header__inner">
+                <div class="logo">
+                    <a href="index.html" style="text-decoration: none; color: inherit;">
+                        <h1>ДИВАЙН</h1>
+                        <span class="logo__subtitle">магазин мебели</span>
+                    </a>
+                </div>
+                <nav class="nav">
+                    <a href="index.html" class="nav__link">Главная</a>
+                    <a href="catalog.html" class="nav__link active">Каталог</a>
+                    <a href="index.html#about" class="nav__link">О нас</a>
+                    <a href="index.html#delivery" class="nav__link">Доставка</a>
+                    <a href="contacts.html" class="nav__link">Контакты</a>
+                </nav>
+                <div class="header__actions">
+                    <div class="search">
+                        <input type="text" placeholder="Поиск..." class="search__input" id="catalogSearch">
+                        <button class="search__btn">🔍</button>
+                    </div>
+                    <div class="cart">
+                        <a href="cart.html" class="cartlink">🛒 Корзина <span class="cartcount">0</span></a>
+                    </div>
+                    <div class="auth">
+                        <a href="login.html" class="auth__link">Войти</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Каталог товаров -->
+    <section class="products catalog-page">
+        <div class="container">
+            <div class="breadcrumbs">
+                <a href="index.html">Главная</a> / 
+                <span>Каталог</span>
+            </div>
+            
+            <h1 class="section__title">Каталог товаров</h1>
+            
+            <!-- Фильтры -->
+            <div class="filters">
+                <input type="text" 
+                       placeholder="Поиск по названию..." 
+                       class="search__input" 
+                       id="catalogSearchInput">
+                
+                <select id="categoryFilter">
+                    <option value="">Все категории</option>
+                    <option value="sofas">Диваны</option>
+                    <option value="chairs">Кресла</option>
+                </select>
+                
+                <select id="priceFilter">
+                    <option value="">Любая цена</option>
+                    <option value="0-15000">до 15 000 ₽</option>
+                    <option value="15000-30000">15 000 - 30 000 ₽</option>
+                    <option value="30000-50000">30 000 - 50 000 ₽</option>
+                    <option value="50000-100000">50 000 - 100 000 ₽</option>
+                    <option value="100000-999999">свыше 100 000 ₽</option>
+                </select>
+                
+                <select id="sortFilter">
+                    <option value="name">По названию (А-Я)</option>
+                    <option value="name-desc">По названию (Я-А)</option>
+                    <option value="price">По цене (возрастание)</option>
+                    <option value="price-desc">По цене (убывание)</option>
+                    <option value="popular">По популярности</option>
+                </select>
+            </div>
+            
+            <div class="results-info">
+                <p id="resultsCount">Найдено товаров: <span>6</span></p>
+            </div>
+            
+            <div class="products__grid">
+                <!-- Диван "Милан" -->
+                <div class="product__card" data-category="sofas" data-price="45990" data-popular="5">
+                    <div class="product__img-container">
+                        <img src="images/product1.jpg" alt="Диван 'Милан'" class="product__img">
+                        <div class="product__badges">
+                            <span class="product__badge product__badge--hit">Хит</span>
+                            <span class="product__badge product__badge--sale">-13%</span>
+                        </div>
+                    </div>
+                    <div class="product__info">
+                        <h3 class="product__name">Диван "Милан" угловой</h3>
+                        <div class="rating">★★★★★</div>
+                        <p class="product__description">Угловой диван премиум-класса с ортопедическим основанием и механизмом трансформации "Еврокнижка"</p>
+                        
+                        <div class="product__specs">
+                            <div class="spec-item">
+                                <span class="spec-label">Блок:</span>
+                                <span class="spec-value">Пружинный блок "Змейка"</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Размеры:</span>
+                                <span class="spec-value">220×160×90 см</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Цвет:</span>
+                                <span class="spec-value">Бежевый, серый, шоколад</span>
+                            </div>
+                        </div>
+                        
+                        <div class="product__prices">
+                            <div class="price-cash">
+                                <span class="price-label">Наличные в магазине:</span>
+                                <span class="price-value">51 990 ₽</span>
+                            </div>
+                            <div class="price-installment">
+                                <span class="price-label">Рассрочка/безнал:</span>
+                                <span class="price-value">54 990 ₽</span>
+                            </div>
+                        </div>
+                        
+                        <div class="product__actions">
+                            <button class="btn btn--primary btn--small" onclick="addToCart(1)">В корзину</button>
+                            <button class="btn btn--outline btn--small toggle-specs">Подробнее</button>
+                            <button class="quick-order" data-product-id="1">Быстрый заказ</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Кресло "Лотос" -->
+                <div class="product__card" data-category="chairs" data-price="15990" data-popular="4">
+                    <div class="product__img-container">
+                        <img src="images/product2.jpg" alt="Кресло 'Лотос'" class="product__img">
+                        <div class="product__badges">
+                            <span class="product__badge product__badge--new">Новинка</span>
+                        </div>
+                    </div>
+                    <div class="product__info">
+                        <h3 class="product__name">Кресло "Лотос"</h3>
+                        <div class="rating">★★★★☆</div>
+                        <p class="product__description">Эргономичное кресло для гостиной с регулируемыми подлокотниками и ортопедическим сиденьем</p>
+                        
+                        <div class="product__specs">
+                            <div class="spec-item">
+                                <span class="spec-label">Материал:</span>
+                                <span class="spec-value">Массив бука</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Размеры:</span>
+                                <span class="spec-value">80×85×100 см</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Цвет:</span>
+                                <span class="spec-value">Коричневый, бежевый</span>
+                            </div>
+                        </div>
+                        
+                        <div class="product__prices">
+                            <div class="price-cash">
+                                <span class="price-label">Наличные в магазине:</span>
+                                <span class="price-value">49 490 ₽</span>
+                            </div>
+                            <div class="price-installment">
+                                <span class="price-label">Рассрочка/безнал:</span>
+                                <span class="price-value">52 990 ₽</span>
+                            </div>
+                        </div>
+                        
+                        <div class="product__actions">
+                            <button class="btn btn--primary btn--small" onclick="addToCart(2)">В корзину</button>
+                            <button class="btn btn--outline btn--small toggle-specs">Подробнее</button>
+                            <button class="quick-order" data-product-id="2">Быстрый заказ</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Диван "Барселона" -->
+                <div class="product__card" data-category="sofas" data-price="32990" data-popular="4">
+                    <div class="product__img-container">
+                        <img src="images/product5.png" alt="Диван 'Барселона'" class="product__img">
+                        <div class="product__badges">
+                            <span class="product__badge product__badge--sale">-15%</span>
+                        </div>
+                    </div>
+                    <div class="product__info">
+                        <h3 class="product__name">Диван "Барселона" прямой</h3>
+                        <div class="rating">★★★★★</div>
+                        <p class="product__description">Прямой диван классического дизайна с независимым пружинным блоком и механизмом "Еврокнижка"</p>
+                        
+                        <div class="product__specs">
+                            <div class="spec-item">
+                                <span class="spec-label">Блок:</span>
+                                <span class="spec-value">Независимый пружинный</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Размеры:</span>
+                                <span class="spec-value">200×90×85 см</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Цвет:</span>
+                                <span class="spec-value">Серый, графит, бежевый</span>
+                            </div>
+                        </div>
+                        
+                        <div class="product__prices">
+                            <div class="price-cash">
+                                <span class="price-label">Наличные в магазине:</span>
+                                <span class="price-value">31 490 ₽</span>
+                            </div>
+                            <div class="price-installment">
+                                <span class="price-label">Рассрочка/безнал:</span>
+                                <span class="price-value">32 990 ₽</span>
+                            </div>
+                        </div>
+                        
+                        <div class="product__actions">
+                            <button class="btn btn--primary btn--small" onclick="addToCart(5)">В корзину</button>
+                            <button class="btn btn--outline btn--small toggle-specs">Подробнее</button>
+                            <button class="quick-order" data-product-id="5">Быстрый заказ</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Диван "Невада" -->
+                <div class="product__card" data-category="sofas" data-price="91990" data-popular="3">
+                    <div class="product__img-container">
+                        <img src="images/product4.png" alt="Диван 'Невада'" class="product__img">
+                        <div class="product__out-of-stock">Нет в наличии</div>
+                    </div>
+                    <div class="product__info">
+                        <h3 class="product__name">Диван "Невада" угловой</h3>
+                        <div class="rating">★★★★☆</div>
+                        <p class="product__description">Роскошный угловой диван премиум-класса с кожаной обивкой и ортопедическим наполнителем</p>
+                        
+                        <div class="product__specs">
+                            <div class="spec-item">
+                                <span class="spec-label">Блок:</span>
+                                <span class="spec-value">Ортопедический ППУ</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Локотники:</span>
+                                <span class="spec-value">Мягкие, кожаные</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Материал:</span>
+                                <span class="spec-value">Сталь + массив</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Ткань:</span>
+                                <span class="spec-value">Натуральная кожа</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Размеры:</span>
+                                <span class="spec-value">280×180×95 см</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Трансформация:</span>
+                                <span class="spec-value">Еврокнижка</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Цвет:</span>
+                                <span class="spec-value">Черный, коричневый</span>
+                            </div>
+                        </div>
+                        
+                        <div class="product__prices">
+                            <div class="price-cash">
+                                <span class="price-label">Наличные в магазине:</span>
+                                <span class="price-value">89 990 ₽</span>
+                            </div>
+                            <div class="price-installment">
+                                <span class="price-label">Рассрочка/безнал:</span>
+                                <span class="price-value">91 990 ₽</span>
+                            </div>
+                        </div>
+                        
+                        <div class="product__actions">
+                            <button class="btn btn--primary btn--small" disabled>Нет в наличии</button>
+                            <button class="btn btn--outline btn--small toggle-specs">Подробнее</button>
+                            <button class="quick-order" data-product-id="6">Быстрый заказ</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Диван "Турин" -->
+                <div class="product__card" data-category="sofas" data-price="27990" data-popular="3">
+                    <div class="product__img-container">
+                        <img src="images/product6.png" alt="Диван 'Турин'" class="product__img">
+                    </div>
+                    <div class="product__info">
+                        <h3 class="product__name">Диван "Турин" компактный</h3>
+                        <div class="rating">★★★★☆</div>
+                        <p class="product__description">Компактный прямой диван для небольших гостиных с механизмом трансформации "Аккордеон"</p>
+                        
+                        <div class="product__specs">
+                            <div class="spec-item">
+                                <span class="spec-label">Механизм:</span>
+                                <span class="spec-value">Аккордеон</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Размеры:</span>
+                                <span class="spec-value">180×85×90 см</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Ткань:</span>
+                                <span class="spec-value">Рогожка "Компакт"</span>
+                            </div>
+                        </div>
+                        
+                        <div class="product__prices">
+                            <div class="price-cash">
+                                <span class="price-label">Наличные в магазине:</span>
+                                <span class="price-value">29 990 ₽</span>
+                            </div>
+                            <div class="price-installment">
+                                <span class="price-label">Рассрочка/безнал:</span>
+                                <span class="price-value">27 990 ₽</span>
+                            </div>
+                        </div>
+                        
+                        <div class="product__actions">
+                            <button class="btn btn--primary btn--small" onclick="addToCart(7)">В корзину</button>
+                            <button class="btn btn--outline btn--small toggle-specs">Подробнее</button>
+                            <button class="quick-order" data-product-id="7">Быстрый заказ</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Диван "Орфей" -->
+                <div class="product__card" data-category="chairs" data-price="12990" data-popular="4">
+                    <div class="product__img-container">
+                        <img src="images/product7.png" alt="Кресло Орфей качалка" class="product__img">
+                        <div class="product__badges">
+                            <span class="product__badge product__badge--sale">-18%</span>
+                        </div>
+                    </div>
+                    <div class="product__info">
+                        <h3 class="product__name">Диван "Орфей"</h3>
+                        <div class="rating">★★★★★</div>
+                        <p class="product__description">Мягкие складки, глубокие сиденья, готовый уголок для расслабления</p>
+                        
+                        <div class="product__specs">
+                            <div class="spec-item">
+                                <span class="spec-label">Механизм:</span>
+                                <span class="spec-value">Качалка + откидная спинка</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Размеры:</span>
+                                <span class="spec-value">85×95×110 см</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Ткань:</span>
+                                <span class="spec-value">Велюр премиум</span>
+                            </div>
+                        </div>
+                        
+                        <div class="product__prices">
+                            <div class="price-cash">
+                                <span class="price-label">Наличные в магазине:</span>
+                                <span class="price-value">68 990 ₽</span>
+                            </div>
+                            <div class="price-installment">
+                                <span class="price-label">Рассрочка/безнал:</span>
+                                <span class="price-value">72 990 ₽</span>
+                            </div>
+                        </div>
+                        
+                        <div class="product__actions">
+                            <button class="btn btn--primary btn--small" onclick="addToCart(8)">В корзину</button>
+                            <button class="btn btn--outline btn--small toggle-specs">Подробнее</button>
+                            <button class="quick-order" data-product-id="8">Быстрый заказ</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="pagination">
+                <button class="pagination__btn pagination__btn--prev" disabled>‹ Назад</button>
+                <button class="pagination__btn pagination__btn--active">1</button>
+                <button class="pagination__btn">2</button>
+                <button class="pagination__btn pagination__btn--next">Вперед ›</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Подвал -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__content">
+                <div class="footer__col">
+                    <h4>О компании</h4>
+                    <a href="index.html#about">О нас</a>
+                    <a href="index.html#delivery">Доставка и оплата</a>
+                    <a href="guarantee.html">Гарантия</a>
+                    <a href="contacts.html">Контакты</a>
+                </div>
+                <div class="footer__col">
+                    <h4>Каталог</h4>
+                    <a href="catalog.html?category=sofas">Диваны</a>
+                    <a href="catalog.html?category=chairs">Кресла</a>
+                </div>
+                <div class="footer__col">
+                    <h4>Контакты</h4>
+                    <p>📍 г. Усть-Илимск, ул. Молодежная, 8</p>
+                    <p>📞 <a href="tel:28052" style="color: var(--accent-color);">28-052</a></p>
+                    <p>✉️ <a href="mailto:info@divain.ru" style="color: var(--accent-color);">info@divain.ru</a></p>
+                    <p>🕒 Пн-Сб 10:00-19:00, Вс 10:00-17:00</p>
+                </div>
+                <div class="footer__col">
+                    <h4>Мы в соцсетях</h4>
+                    <div class="social">
+                        <a href="#" class="social__link">VK</a>
+                        <a href="#" class="social__link">Telegram</a>
+                    </div>
+                    <div class="newsletter">
+                        <p>Подпишитесь на рассылку:</p>
+                        <div class="newsletter-form">
+                            <input type="email" placeholder="Ваш email" class="newsletter-input">
+                            <button class="btn btn--small">✓</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <p>&copy; 2026 ООО "Дивайн". Все права защищены.</p>
+                <p>ИНН: 3817022776 | ОГРН: 1234567890123</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const searchInput = document.getElementById('catalogSearchInput');
+            const categoryFilter = document.getElementById('categoryFilter');
+            const priceFilter = document.getElementById('priceFilter');
+            const sortFilter = document.getElementById('sortFilter');
+            const productCards = document.querySelectorAll('.product__card');
+            const resultsCount = document.getElementById('resultsCount');
+
+            function filterProducts() {
+                const searchTerm = searchInput.value.toLowerCase();
+                const category = categoryFilter.value;
+                const priceRange = priceFilter.value;
+                const sortBy = sortFilter.value;
+
+                let visibleCount = 0;
+
+                productCards.forEach(card => {
+                    const name = card.querySelector('.product__name').textContent.toLowerCase();
+                    const description = card.querySelector('.product__description').textContent.toLowerCase();
+                    const cardCategory = card.getAttribute('data-category');
+                    const price = parseInt(card.getAttribute('data-price'));
+                    const popular = parseInt(card.getAttribute('data-popular'));
+
+                    const matchesSearch = name.includes(searchTerm) || description.includes(searchTerm);
+                    const matchesCategory = !category || cardCategory === category;
+                    
+                    let matchesPrice = true;
+                    if (priceRange) {
+                        const [min, max] = priceRange.split('-').map(Number);
+                        matchesPrice = price >= min && price <= max;
+                    }
+
+                    if (matchesSearch && matchesCategory && matchesPrice) {
+                        card.style.display = 'block';
+                        visibleCount++;
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+
+                resultsCount.querySelector('span').textContent = visibleCount;
+
+                const visibleCards = Array.from(productCards).filter(card => card.style.display !== 'none');
+                
+                visibleCards.sort((a, b) => {
+                    const priceA = parseInt(a.getAttribute('data-price'));
+                    const priceB = parseInt(b.getAttribute('data-price'));
+                    const nameA = a.querySelector('.product__name').textContent;
+                    const nameB = b.querySelector('.product__name').textContent;
+                    const popularA = parseInt(a.getAttribute('data-popular'));
+                    const popularB = parseInt(b.getAttribute('data-popular'));
+
+                    switch (sortBy) {
+                        case 'price':
+                            return priceA - priceB;
+                        case 'price-desc':
+                            return priceB - priceA;
+                        case 'name-desc':
+                            return nameB.localeCompare(nameA);
+                        case 'popular':
+                            return popularB - popularA;
+                        case 'name':
+                        default:
+                            return nameA.localeCompare(nameB);
+                    }
+                });
+
+                const grid = document.querySelector('.products__grid');
+                visibleCards.forEach(card => {
+                    grid.appendChild(card);
+                });
+            }
+
+            searchInput.addEventListener('input', filterProducts);
+            categoryFilter.addEventListener('change', filterProducts);
+            priceFilter.addEventListener('change', filterProducts);
+            sortFilter.addEventListener('change', filterProducts);
+
+            filterProducts();
+
+            document.querySelectorAll('.toggle-specs').forEach(button => {
+                button.addEventListener('click', function() {
+                    const productCard = this.closest('.product__card');
+                    const specs = productCard.querySelector('.product__specs');
+                    const isHidden = specs.classList.contains('product__specs--hidden');
+                    
+                    if (isHidden) {
+                        specs.classList.remove('product__specs--hidden');
+                        this.textContent = 'Скрыть';
+                    } else {
+                        specs.classList.add('product__specs--hidden');
+                        this.textContent = 'Подробнее';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
