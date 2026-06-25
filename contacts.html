@@ -91,20 +91,19 @@
                     </div>
                 </div>
                 
-                <!-- Карта Усть-Илимска -->
+                <!-- Карта -->
                 <div class="map-section">
-                    <h3>📍 Мы на карте Усть-Илимска</h3>
-                    <div class="map-container" style="position: relative; width: 100%; height: 450px; border-radius: var(--border-radius); overflow: hidden; box-shadow: var(--box-shadow);">
-                        <!-- Яндекс.Карты с Усть-Илимском -->
+                    <h3>📍 Мы на карте</h3>
+                    <div class="map-container" style="position: relative; width: 100%; height: 400px; border-radius: var(--border-radius); overflow: hidden; box-shadow: var(--box-shadow);">
                         <iframe 
-                            src="https://yandex.ru/map-widget/v1/?um=constructor%3A1234567890abcdef&source=constructor&ll=102.7%2C57.95&z=14" 
+                            src="https://yandex.ru/map-widget/v1/?um=constructor%3A1234567890abcdef&source=constructor" 
                             width="100%" 
                             height="100%" 
                             frameborder="0"
                             style="border: none;"
                             allowfullscreen="true"
                         ></iframe>
-                        <div style="position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); background: rgba(255,255,255,0.95); padding: 12px 24px; border-radius: var(--border-radius); text-align: center; box-shadow: var(--box-shadow); border: 2px solid var(--primary-color);">
+                        <div style="position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); background: rgba(255,255,255,0.95); padding: 10px 20px; border-radius: var(--border-radius); text-align: center; box-shadow: var(--box-shadow);">
                             <strong>📍 ул. Молодежная, 8, Усть-Илимск</strong>
                         </div>
                     </div>
@@ -117,7 +116,7 @@
             </div>
             
             <!-- Форма обратной связи -->
-            <div class="contact-form">
+            <div class="contact-form" id="feedbackSection">
                 <h3>📝 Обратная связь</h3>
                 <form id="feedbackForm">
                     <div class="form-group">
@@ -140,12 +139,12 @@
                         <textarea id="message" class="form-control" required placeholder="Опишите ваш вопрос или пожелание..."></textarea>
                     </div>
                     
-                    <button type="submit" class="btn btn--primary">Отправить сообщение</button>
+                    <button type="button" class="btn btn--primary" id="feedbackBtn" onclick="sendFeedback()">Отправить сообщение</button>
                 </form>
             </div>
             
             <!-- Форма расчета доставки -->
-            <div class="delivery-form">
+            <div class="delivery-form" id="deliverySection">
                 <h3>🚚 Запрос на расчет доставки</h3>
                 <form id="deliveryCalculationForm">
                     <div class="form-group">
@@ -179,7 +178,7 @@
                         <input type="tel" id="customerPhone" class="form-control" required placeholder="+7 XXX XXX-XX-XX">
                     </div>
                     
-                    <button type="submit" class="btn btn--primary">Рассчитать стоимость доставки</button>
+                    <button type="button" class="btn btn--primary" id="deliveryBtn" onclick="sendDeliveryRequest()">Рассчитать стоимость доставки</button>
                 </form>
             </div>
             
@@ -251,9 +250,130 @@
 
     <script src="script.js"></script>
     <script>
-        function showRoute() {
-            window.open('https://yandex.ru/maps/10724/ust-ilimsk/?ll=102.7%2C57.95&z=14&mode=routes&rtext=~57.95%2C102.7&ruri=~');
+    // ============================================================
+    // ФУНКЦИИ ДЛЯ ОТПРАВКИ ФОРМ (РАБОЧАЯ ВЕРСИЯ)
+    // ============================================================
+
+    // ---------- ОТПРАВКА СООБЩЕНИЯ ----------
+    function sendFeedback() {
+        var name = document.getElementById('name').value.trim();
+        var email = document.getElementById('email').value.trim();
+        var phone = document.getElementById('phone').value.trim();
+        var message = document.getElementById('message').value.trim();
+        
+        // Проверка
+        if (!name || !email || !message) {
+            alert('❌ Заполните все обязательные поля!');
+            return;
         }
+        
+        // Блокируем кнопку
+        var btn = document.getElementById('feedbackBtn');
+        btn.disabled = true;
+        btn.textContent = '⏳ Отправка...';
+        
+        // Сохраняем сообщение
+        var messages = JSON.parse(localStorage.getItem('site_messages')) || [];
+        messages.unshift({
+            name: name,
+            email: email,
+            phone: phone || '',
+            subject: 'Обратная связь с сайта',
+            message: message,
+            status: 'unread',
+            id: Date.now(),
+            createdAt: new Date().toISOString()
+        });
+        localStorage.setItem('site_messages', JSON.stringify(messages));
+        
+        // Добавляем уведомление в админку
+        var notifications = JSON.parse(localStorage.getItem('admin_notifications')) || [];
+        notifications.unshift({
+            type: 'message',
+            title: '📩 Новое сообщение',
+            message: 'От ' + name + ': ' + (message || '').substring(0, 50) + '...',
+            data: { name: name, email: email, phone: phone, message: message },
+            timestamp: new Date().toISOString(),
+            read: false,
+            id: Date.now() + Math.random()
+        });
+        localStorage.setItem('admin_notifications', JSON.stringify(notifications));
+        
+        // Очищаем форму
+        document.getElementById('feedbackForm').reset();
+        
+        // Разблокируем кнопку
+        btn.disabled = false;
+        btn.textContent = 'Отправить сообщение';
+        
+        alert('✅ Сообщение отправлено! Мы свяжемся с вами в ближайшее время.');
+    }
+
+    // ---------- ОТПРАВКА ЗАПРОСА НА ДОСТАВКУ ----------
+    function sendDeliveryRequest() {
+        var address = document.getElementById('deliveryAddress').value.trim();
+        var sofaSize = document.getElementById('sofaSize').value;
+        var floor = document.getElementById('floor').value;
+        var hasElevator = document.getElementById('hasElevator').checked;
+        var phone = document.getElementById('customerPhone').value.trim();
+        
+        // Проверка
+        if (!address || !phone) {
+            alert('❌ Заполните все обязательные поля!');
+            return;
+        }
+        
+        // Блокируем кнопку
+        var btn = document.getElementById('deliveryBtn');
+        btn.disabled = true;
+        btn.textContent = '⏳ Отправка...';
+        
+        // Сохраняем запрос
+        var requests = JSON.parse(localStorage.getItem('delivery_requests')) || [];
+        requests.unshift({
+            address: address,
+            sofaSize: sofaSize || 'medium',
+            floor: floor || '1',
+            hasElevator: hasElevator || false,
+            phone: phone,
+            status: 'new',
+            id: Date.now(),
+            createdAt: new Date().toISOString()
+        });
+        localStorage.setItem('delivery_requests', JSON.stringify(requests));
+        
+        // Добавляем уведомление в админку
+        var notifications = JSON.parse(localStorage.getItem('admin_notifications')) || [];
+        notifications.unshift({
+            type: 'delivery',
+            title: '🚚 Запрос на доставку',
+            message: 'Расчет доставки по адресу: ' + address,
+            data: { address: address, sofaSize: sofaSize, floor: floor, hasElevator: hasElevator, phone: phone },
+            timestamp: new Date().toISOString(),
+            read: false,
+            id: Date.now() + Math.random()
+        });
+        localStorage.setItem('admin_notifications', JSON.stringify(notifications));
+        
+        // Очищаем форму
+        document.getElementById('deliveryCalculationForm').reset();
+        document.getElementById('hasElevator').checked = false;
+        
+        // Разблокируем кнопку
+        btn.disabled = false;
+        btn.textContent = 'Рассчитать стоимость доставки';
+        
+        alert('✅ Заявка на расчет доставки отправлена! Мы перезвоним вам в течение 30 минут.');
+    }
+
+    // ---------- ДОПОЛНИТЕЛЬНО ----------
+    function showRoute() {
+        window.open('https://yandex.ru/maps/10724/ust-ilimsk/?ll=102.7%2C57.95&z=14&mode=routes&rtext=~57.95%2C102.7&ruri=~');
+    }
+
+    console.log('✅ Страница контактов загружена!');
+    console.log('📝 Для отправки сообщения используйте кнопку "Отправить сообщение"');
+    console.log('🚚 Для расчета доставки используйте кнопку "Рассчитать стоимость доставки"');
     </script>
 </body>
 </html>

@@ -10,6 +10,8 @@
         .guarantee-section {
             padding-top: 120px;
             padding-bottom: 80px;
+            min-height: 100vh;
+            background: var(--gray-light);
         }
         .guarantee-card {
             background: white;
@@ -46,9 +48,13 @@
             color: var(--success-color);
             font-weight: bold;
         }
+        .guarantee-card ol {
+            padding-left: 1.5rem;
+            line-height: 2;
+        }
         .guarantee-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 2rem;
             margin-top: 2rem;
         }
@@ -75,6 +81,34 @@
         .guarantee-item p {
             color: #666;
             font-size: 0.95rem;
+        }
+        .guarantee-contact {
+            text-align: center;
+            margin-top: 3rem;
+            padding: 2rem;
+            background: var(--gray-light);
+            border-radius: var(--border-radius);
+        }
+        .guarantee-contact h3 {
+            color: var(--primary-color);
+        }
+        .guarantee-contact .btn-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+        @media (max-width: 768px) {
+            .guarantee-section {
+                padding-top: 100px;
+            }
+            .guarantee-card {
+                padding: 1.5rem;
+            }
+            .guarantee-grid {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
@@ -122,11 +156,13 @@
             
             <h1 class="section__title">Гарантия на мебель</h1>
             
+            <!-- Основная информация -->
             <div class="guarantee-card">
                 <h3>🛡️ Гарантийные обязательства</h3>
                 <p>Магазин "Дивайн" предоставляет гарантию на всю реализуемую мебель. Мы уверены в качестве нашей продукции и стремимся обеспечить максимальный комфорт и уверенность нашим клиентам.</p>
             </div>
 
+            <!-- Сетка гарантий -->
             <div class="guarantee-grid">
                 <div class="guarantee-item">
                     <div class="icon">⏰</div>
@@ -160,6 +196,7 @@
                 </div>
             </div>
 
+            <!-- Что не покрывается гарантией -->
             <div class="guarantee-card" style="border-left-color: var(--warning-color);">
                 <h3>⚠️ Что не покрывается гарантией</h3>
                 <ul>
@@ -171,9 +208,10 @@
                 </ul>
             </div>
 
+            <!-- Как оформить гарантийный случай -->
             <div class="guarantee-card" style="border-left-color: var(--info-color);">
                 <h3>📝 Как оформить гарантийный случай</h3>
-                <ol style="padding-left: 1.5rem; line-height: 2;">
+                <ol>
                     <li>Свяжитесь с нами по телефону <strong>28-052</strong> или email <strong>info@divain.ru</strong></li>
                     <li>Опишите проблему и предоставьте фото или видео неисправности</li>
                     <li>Наш специалист свяжется с вами для уточнения деталей</li>
@@ -182,10 +220,11 @@
                 </ol>
             </div>
 
-            <div style="text-align: center; margin-top: 3rem; padding: 2rem; background: var(--gray-light); border-radius: var(--border-radius);">
-                <h3 style="color: var(--primary-color);">Остались вопросы по гарантии?</h3>
-                <p style="margin-bottom: 1.5rem;">Наши специалисты готовы проконсультировать вас по любым вопросам</p>
-                <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+            <!-- Контакты для вопросов -->
+            <div class="guarantee-contact">
+                <h3>❓ Остались вопросы по гарантии?</h3>
+                <p>Наши специалисты готовы проконсультировать вас по любым вопросам</p>
+                <div class="btn-group">
                     <a href="tel:28052" class="btn btn--primary">📞 Позвонить</a>
                     <a href="contacts.html" class="btn btn--outline">📝 Написать сообщение</a>
                 </div>

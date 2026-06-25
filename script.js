@@ -45,13 +45,55 @@ const products = [
         }
     },
     {
+        id: 3,
+        name: "Диван 'Удача' угловой",
+        description: "Практичный угловой диван с механизмом трансформации 'Еврокнижка'. Идеальное решение для ежедневного использования. Прочный каркас из массива сосны обеспечивает надежность, а велюровая обивка 'Комфорт' приятна на ощупь и устойчива к износу.",
+        price: 38990,
+        cashPrice: 36990,
+        oldPrice: null,
+        image: "images/product3.jpg",
+        category: "sofas",
+        inStock: true,
+        rating: "★★★★☆",
+        specs: {
+            block: "Пружинный блок 'Змейка'",
+            armrests: "Мягкие",
+            material: "Массив сосны + ДСП",
+            fabric: "Велюр 'Комфорт'",
+            dimensions: "200×150×85 см",
+            transformation: "Еврокнижка",
+            color: "Бежевый, серый"
+        }
+    },
+    {
+        id: 4,
+        name: "Кресло 'Уют'",
+        description: "Мягкое кресло для отдыха с ортопедическим сиденьем. Идеально подходит для чтения и просмотра телевизора. Эргономичная спинка обеспечивает правильную поддержку позвоночника.",
+        price: 12990,
+        cashPrice: 11990,
+        oldPrice: 14990,
+        image: "images/product4.jpg",
+        category: "chairs",
+        inStock: true,
+        rating: "★★★★★",
+        specs: {
+            block: "ППУ высокой эластичности",
+            armrests: "Мягкие",
+            material: "Массив бука",
+            fabric: "Велюр 'Премиум'",
+            dimensions: "75×80×95 см",
+            transformation: "Без трансформации",
+            color: "Коричневый, бежевый, серый"
+        }
+    },
+    {
         id: 5,
         name: "Диван 'Барселона' прямой",
         description: "Прямой диван классического дизайна с независимым пружинным блоком для оптимальной поддержки позвоночника. Жесткие деревянные локотники придают строгий вид. Каркас из массива сосны и фанеры обеспечивает надежность. Велюр 'Люкс' создает приятные тактильные ощущения. Механизм 'Еврокнижка' позволяет легко превратить диван в спальное место.",
         price: 32990,
         cashPrice: 31490,
         oldPrice: 38990,
-        image: "images/product5.jpg",
+        image: "images/product5.png",
         category: "sofas",
         inStock: true,
         rating: "★★★★★",
@@ -72,7 +114,7 @@ const products = [
         price: 91990,
         cashPrice: 89990,
         oldPrice: null,
-        image: "images/product6.jpg",
+        image: "images/product6.png",
         category: "sofas",
         inStock: false,
         rating: "★★★★☆",
@@ -91,9 +133,9 @@ const products = [
         name: "Диван 'Турин' компактный",
         description: "Компактный прямой диван для небольших гостиных с механизмом трансформации 'Аккордеон'. Идеальное решение для малогабаритных квартир и студий. Практичная обивка из рогожки устойчива к износу и легко чистится. Компактные размеры не мешают комфортному отдыху и сну.",
         price: 27990,
-        cashPrice: 27990,
+        cashPrice: 26990,
         oldPrice: null,
-        image: "images/product7.jpg",
+        image: "images/product7.png",
         category: "sofas",
         inStock: true,
         rating: "★★★★☆",
@@ -112,7 +154,7 @@ const products = [
         name: "Кресло 'Орфей' качалка",
         description: "Уютное кресло-качалка с откидной спинкой для максимального релакса. Идеально подходит для чтения, отдыха и просмотра телевизора. Эргономичная форма повторяет изгибы тела, обеспечивая оптимальную поддержку. Велюровая обивка премиум-класса приятна на ощупь и долговечна.",
         price: 12990,
-        cashPrice: 12990,
+        cashPrice: 11990,
         oldPrice: 15790,
         image: "images/product8.jpg",
         category: "chairs",
@@ -144,6 +186,166 @@ const NOTIFICATION_CONFIG = {
     notificationSound: true,
     autoRefresh: 30000
 };
+
+// ============================================
+// СИСТЕМА АВТОРИЗАЦИИ
+// ============================================
+
+// Пользователи по умолчанию
+const defaultUsers = [
+    {
+        id: 1,
+        name: 'Администратор',
+        email: 'admin@divain.ru',
+        password: 'admin123',
+        phone: '+7 999 999-99-99',
+        address: 'г. Усть-Илимск, ул. Молодежная, 8',
+        role: 'admin',
+        registered: new Date().toISOString()
+    },
+    {
+        id: 2,
+        name: 'Пользователь',
+        email: 'user@example.ru',
+        password: 'user123',
+        phone: '+7 888 888-88-88',
+        address: 'г. Усть-Илимск, ул. Ленина, 1',
+        role: 'user',
+        registered: new Date().toISOString()
+    }
+];
+
+// Инициализация пользователей
+function initUsers() {
+    if (!localStorage.getItem('users')) {
+        localStorage.setItem('users', JSON.stringify(defaultUsers));
+    }
+}
+
+// Получение всех пользователей
+function getUsers() {
+    return JSON.parse(localStorage.getItem('users')) || defaultUsers;
+}
+
+// Сохранение пользователей
+function saveUsers(users) {
+    localStorage.setItem('users', JSON.stringify(users));
+}
+
+// Проверка авторизации
+function isLoggedIn() {
+    return localStorage.getItem('currentUser') !== null || sessionStorage.getItem('currentUser') !== null;
+}
+
+// Получение текущего пользователя
+function getCurrentUser() {
+    const userData = localStorage.getItem('currentUser') || sessionStorage.getItem('currentUser');
+    return userData ? JSON.parse(userData) : null;
+}
+
+// Вход пользователя
+function loginUser(email, password, remember = false) {
+    const users = getUsers();
+    const user = users.find(u => u.email === email && u.password === password);
+    
+    if (user) {
+        const userData = { ...user };
+        delete userData.password;
+        
+        if (remember) {
+            localStorage.setItem('currentUser', JSON.stringify(userData));
+        } else {
+            sessionStorage.setItem('currentUser', JSON.stringify(userData));
+        }
+        
+        return userData;
+    }
+    return null;
+}
+
+// Регистрация пользователя
+function registerUser(userData) {
+    const users = getUsers();
+    
+    if (users.find(u => u.email === userData.email)) {
+        return { success: false, error: 'Пользователь с таким email уже существует' };
+    }
+    
+    const newUser = {
+        id: Date.now(),
+        ...userData,
+        role: 'user',
+        registered: new Date().toISOString()
+    };
+    
+    users.push(newUser);
+    saveUsers(users);
+    
+    const userForSession = { ...newUser };
+    delete userForSession.password;
+    sessionStorage.setItem('currentUser', JSON.stringify(userForSession));
+    
+    return { success: true, user: userForSession };
+}
+
+// Выход пользователя
+function logoutUser() {
+    localStorage.removeItem('currentUser');
+    sessionStorage.removeItem('currentUser');
+    window.location.href = 'index.html';
+}
+
+// Проверка на администратора
+function isAdmin() {
+    const user = getCurrentUser();
+    return user && user.role === 'admin';
+}
+
+// Добавление нового администратора
+function addAdmin(adminData) {
+    if (!isAdmin()) {
+        return { success: false, error: 'Требуются права администратора' };
+    }
+    
+    const users = getUsers();
+    
+    if (users.find(u => u.email === adminData.email)) {
+        return { success: false, error: 'Пользователь с таким email уже существует' };
+    }
+    
+    const newAdmin = {
+        id: Date.now(),
+        ...adminData,
+        role: 'admin',
+        registered: new Date().toISOString()
+    };
+    
+    users.push(newAdmin);
+    saveUsers(users);
+    
+    return { success: true, user: newAdmin };
+}
+
+// Обновление шапки сайта в зависимости от авторизации
+function updateHeaderAuth() {
+    const user = getCurrentUser();
+    const authLinks = document.querySelector('.auth');
+    
+    if (authLinks) {
+        if (user) {
+            authLinks.innerHTML = `
+                <span style="color: var(--primary-color); font-weight: 500; margin-right: 0.5rem; font-size: 0.85rem;">
+                    👤 ${user.name}
+                    ${user.role === 'admin' ? ' (Админ)' : ''}
+                </span>
+                <a href="#" onclick="logoutUser()" class="auth__link">Выйти</a>
+                ${user.role === 'admin' ? `<a href="admin.html" class="auth__link">📊 Панель</a>` : ''}
+            `;
+        } else {
+            authLinks.innerHTML = `<a href="login.html" class="auth__link">Войти</a>`;
+        }
+    }
+}
 
 // ============================================
 // ОБНОВЛЕНИЕ СЧЕТЧИКА КОРЗИНЫ
@@ -226,19 +428,16 @@ function showNotification(message, type = 'success') {
 // ОТПРАВКА УВЕДОМЛЕНИЙ АДМИНИСТРАТОРУ
 // ============================================
 function sendOrderNotification(orderData) {
-    // Сохраняем в localStorage для отображения в админке
     saveOrderToAdminPanel(orderData);
     
-    // Показываем уведомление в админке
     addAdminNotification({
         type: 'order',
         title: '🆕 Новый заказ',
-        message: `Заказ #${orderData.id} от ${orderData.customerName} на сумму ${orderData.totalCash.toLocaleString()} ₽`,
+        message: `Заказ #${orderData.id} от ${orderData.customerName || 'Гость'} на сумму ${(orderData.totalCash || 0).toLocaleString()} ₽`,
         data: orderData,
         timestamp: new Date().toISOString()
     });
     
-    // Отправляем на email (имитация)
     console.log('📧 Email отправлен администратору:', {
         to: NOTIFICATION_CONFIG.adminEmail,
         subject: `🔔 Новый заказ #${orderData.id}`,
@@ -272,58 +471,450 @@ function saveOrderToAdminPanel(orderData) {
 }
 
 // ============================================
-// ДОБАВЛЕНИЕ УВЕДОМЛЕНИЙ В АДМИНКУ
 // ============================================
-function addAdminNotification(notification) {
-    const notifications = JSON.parse(localStorage.getItem('admin_notifications')) || [];
-    notifications.unshift({
-        ...notification,
-        read: false,
-        id: Date.now()
-    });
-    localStorage.setItem('admin_notifications', JSON.stringify(notifications));
-    updateUnreadCount();
-}
+// УВЕДОМЛЕНИЯ - РАСШИРЕННАЯ ВЕРСИЯ
+// ============================================
 
-function getAdminNotifications() {
-    return JSON.parse(localStorage.getItem('admin_notifications')) || [];
-}
-
-function markNotificationAsRead(id) {
-    const notifications = JSON.parse(localStorage.getItem('admin_notifications')) || [];
-    const updated = notifications.map(n => {
-        if (n.id === id) {
-            n.read = true;
+function loadNotifications() {
+    var orders = JSON.parse(localStorage.getItem('admin_orders')) || [];
+    var messages = JSON.parse(localStorage.getItem('site_messages')) || [];
+    var delivery = JSON.parse(localStorage.getItem('delivery_requests')) || [];
+    var quick = JSON.parse(localStorage.getItem('quick_orders')) || [];
+    
+    var newOrders = 0, unreadMessages = 0, newDelivery = 0, newQuick = 0;
+    for (var i = 0; i < orders.length; i++) { if (orders[i].status === 'new') newOrders++; }
+    for (var j = 0; j < messages.length; j++) { if (messages[j].status === 'unread') unreadMessages++; }
+    for (var k = 0; k < delivery.length; k++) { if (delivery[k].status === 'new') newDelivery++; }
+    for (var m = 0; m < quick.length; m++) { if (quick[m].status === 'new') newQuick++; }
+    
+    document.getElementById('notifNewOrders').textContent = newOrders;
+    document.getElementById('notifMessages').textContent = unreadMessages;
+    document.getElementById('notifDelivery').textContent = newDelivery;
+    document.getElementById('notifQuick').textContent = newQuick;
+    
+    var allNotifs = [];
+    
+    // Заказы
+    for (var oi = 0; oi < orders.length; oi++) {
+        var o = orders[oi];
+        if (o.status === 'new') {
+            allNotifs.push({
+                id: 'o-' + o.id,
+                type: 'order',
+                title: '🆕 Новый заказ',
+                message: 'Заказ #' + o.id + ' от ' + (o.customerName || 'Гость') + ' на ' + (o.totalCash || 0).toLocaleString() + ' ₽',
+                time: o.createdAt,
+                data: o,
+                detail: function(order) {
+                    var items = order.items ? order.items.map(function(item) {
+                        return item.name + ' × ' + item.quantity + ' = ' + (item.price * item.quantity).toLocaleString() + ' ₽';
+                    }).join('\n') : 'Нет товаров';
+                    return {
+                        title: '📋 Детали заказа #' + order.id,
+                        fields: [
+                            { label: '👤 Клиент', value: order.customerName || 'Гость' },
+                            { label: '📞 Телефон', value: order.customerPhone || '—' },
+                            { label: '📧 Email', value: order.customerEmail || '—' },
+                            { label: '📍 Адрес доставки', value: order.deliveryAddress || '—' },
+                            { label: '💳 Способ оплаты', value: order.paymentMethod || '—' },
+                            { label: '📦 Товары', value: items, pre: true },
+                            { label: '💰 Итого (наличные)', value: (order.totalCash || 0).toLocaleString() + ' ₽' },
+                            { label: '💰 Итого (рассрочка)', value: (order.totalInstallment || 0).toLocaleString() + ' ₽' },
+                            { label: '📅 Дата заказа', value: order.createdAt ? new Date(order.createdAt).toLocaleString() : '' }
+                        ]
+                    };
+                }
+            });
         }
-        return n;
-    });
-    localStorage.setItem('admin_notifications', JSON.stringify(updated));
-    updateUnreadCount();
-    loadAdminNotifications();
+    }
+    
+    // Сообщения
+    for (var mi = 0; mi < messages.length; mi++) {
+        var msg = messages[mi];
+        if (msg.status === 'unread') {
+            allNotifs.push({
+                id: 'm-' + (msg.id || mi),
+                type: 'message',
+                title: '📩 Новое сообщение',
+                message: 'От ' + msg.name + ': ' + (msg.message || '').substring(0, 50) + (msg.message && msg.message.length > 50 ? '...' : ''),
+                time: msg.createdAt,
+                data: msg,
+                detail: function(message) {
+                    return {
+                        title: '📩 Сообщение от ' + message.name,
+                        fields: [
+                            { label: '👤 Отправитель', value: message.name || '—' },
+                            { label: '📧 Email', value: message.email || '—' },
+                            { label: '📞 Телефон', value: message.phone || '—' },
+                            { label: '📝 Сообщение', value: message.message || '—', pre: true },
+                            { label: '📅 Дата отправки', value: message.createdAt ? new Date(message.createdAt).toLocaleString() : '' }
+                        ]
+                    };
+                }
+            });
+        }
+    }
+    
+    // Запросы доставки
+    for (var di = 0; di < delivery.length; di++) {
+        var d = delivery[di];
+        if (d.status === 'new') {
+            allNotifs.push({
+                id: 'd-' + (d.id || di),
+                type: 'delivery',
+                title: '🚚 Запрос на расчет доставки',
+                message: 'Расчет доставки по адресу: ' + (d.address || ''),
+                time: d.createdAt,
+                data: d,
+                detail: function(request) {
+                    return {
+                        title: '🚚 Запрос на расчет доставки',
+                        fields: [
+                            { label: '📍 Адрес доставки', value: request.address || '—' },
+                            { label: '📏 Размер мебели', value: request.sofaSize || '—' },
+                            { label: '🏢 Этаж', value: request.floor || '—' },
+                            { label: '🛗 Наличие лифта', value: request.hasElevator ? '✅ Есть' : '❌ Нет' },
+                            { label: '📞 Телефон клиента', value: request.phone || '—' },
+                            { label: '📅 Дата запроса', value: request.createdAt ? new Date(request.createdAt).toLocaleString() : '' }
+                        ]
+                    };
+                }
+            });
+        }
+    }
+    
+    // Быстрые заказы
+    for (var qi = 0; qi < quick.length; qi++) {
+        var q = quick[qi];
+        if (q.status === 'new') {
+            allNotifs.push({
+                id: 'q-' + (q.id || qi),
+                type: 'quick',
+                title: '⚡ Быстрый заказ',
+                message: (q.productName || 'Товар') + ' - ' + (q.phone || ''),
+                time: q.createdAt,
+                data: q,
+                detail: function(quickOrder) {
+                    return {
+                        title: '⚡ Быстрый заказ',
+                        fields: [
+                            { label: '🛍️ Товар', value: quickOrder.productName || '—' },
+                            { label: '📞 Телефон клиента', value: quickOrder.phone || '—' },
+                            { label: '📅 Дата заказа', value: quickOrder.createdAt ? new Date(quickOrder.createdAt).toLocaleString() : '' }
+                        ]
+                    };
+                }
+            });
+        }
+    }
+    
+    allNotifs.sort(function(a, b) { return new Date(b.time) - new Date(a.time); });
+    
+    var container = document.getElementById('notificationsList');
+    if (allNotifs.length === 0) {
+        container.innerHTML = '<div class="empty-state">🎉 Все уведомления прочитаны!</div>';
+        return;
+    }
+    
+    var html = '';
+    for (var n = 0; n < allNotifs.length; n++) {
+        var notif = allNotifs[n];
+        html += '<div class="notification-item unread">' +
+            '<div style="flex:1;">' +
+                '<strong>' + notif.title + '</strong>' +
+                '<p style="margin:0.2rem 0;font-size:0.85rem;">' + notif.message + '</p>' +
+                '<small class="notif-time">' + new Date(notif.time).toLocaleString() + '</small>' +
+            '</div>' +
+            '<div class="notif-actions">' +
+                '<button class="notif-detail-btn" onclick="showNotificationDetail(\'' + notif.id + '\')">📖</button>' +
+                '<button class="btn btn--success btn-sm" onclick="markNotificationRead(\'' + notif.id + '\')">✓</button>' +
+                '<button class="btn btn--danger btn-sm" onclick="deleteNotificationItem(\'' + notif.id + '\')">🗑️</button>' +
+            '</div>' +
+        '</div>';
+    }
+    container.innerHTML = html;
 }
 
-function deleteNotification(id) {
-    let notifications = JSON.parse(localStorage.getItem('admin_notifications')) || [];
-    notifications = notifications.filter(n => n.id !== id);
-    localStorage.setItem('admin_notifications', JSON.stringify(notifications));
-    loadAdminNotifications();
+// ============================================
+// ПРОСМОТР ДЕТАЛЕЙ УВЕДОМЛЕНИЯ
+// ============================================
+function showNotificationDetail(id) {
+    // Находим уведомление
+    var allNotifs = [];
+    
+    var orders = JSON.parse(localStorage.getItem('admin_orders')) || [];
+    for (var oi = 0; oi < orders.length; oi++) {
+        var o = orders[oi];
+        if (o.status === 'new') {
+            allNotifs.push({
+                id: 'o-' + o.id,
+                type: 'order',
+                data: o,
+                detail: function(order) {
+                    var items = order.items ? order.items.map(function(item) {
+                        return item.name + ' × ' + item.quantity + ' = ' + (item.price * item.quantity).toLocaleString() + ' ₽';
+                    }).join('\n') : 'Нет товаров';
+                    return {
+                        title: '📋 Детали заказа #' + order.id,
+                        fields: [
+                            { label: '👤 Клиент', value: order.customerName || 'Гость' },
+                            { label: '📞 Телефон', value: order.customerPhone || '—' },
+                            { label: '📧 Email', value: order.customerEmail || '—' },
+                            { label: '📍 Адрес доставки', value: order.deliveryAddress || '—' },
+                            { label: '💳 Способ оплаты', value: order.paymentMethod || '—' },
+                            { label: '📦 Товары', value: items, pre: true },
+                            { label: '💰 Итого (наличные)', value: (order.totalCash || 0).toLocaleString() + ' ₽' },
+                            { label: '💰 Итого (рассрочка)', value: (order.totalInstallment || 0).toLocaleString() + ' ₽' },
+                            { label: '📅 Дата заказа', value: order.createdAt ? new Date(order.createdAt).toLocaleString() : '' }
+                        ]
+                    };
+                }
+            });
+        }
+    }
+    
+    var messages = JSON.parse(localStorage.getItem('site_messages')) || [];
+    for (var mi = 0; mi < messages.length; mi++) {
+        var msg = messages[mi];
+        if (msg.status === 'unread') {
+            allNotifs.push({
+                id: 'm-' + (msg.id || mi),
+                type: 'message',
+                data: msg,
+                detail: function(message) {
+                    return {
+                        title: '📩 Сообщение от ' + message.name,
+                        fields: [
+                            { label: '👤 Отправитель', value: message.name || '—' },
+                            { label: '📧 Email', value: message.email || '—' },
+                            { label: '📞 Телефон', value: message.phone || '—' },
+                            { label: '📝 Сообщение', value: message.message || '—', pre: true },
+                            { label: '📅 Дата отправки', value: message.createdAt ? new Date(message.createdAt).toLocaleString() : '' }
+                        ]
+                    };
+                }
+            });
+        }
+    }
+    
+    var delivery = JSON.parse(localStorage.getItem('delivery_requests')) || [];
+    for (var di = 0; di < delivery.length; di++) {
+        var d = delivery[di];
+        if (d.status === 'new') {
+            allNotifs.push({
+                id: 'd-' + (d.id || di),
+                type: 'delivery',
+                data: d,
+                detail: function(request) {
+                    return {
+                        title: '🚚 Запрос на расчет доставки',
+                        fields: [
+                            { label: '📍 Адрес доставки', value: request.address || '—' },
+                            { label: '📏 Размер мебели', value: request.sofaSize || '—' },
+                            { label: '🏢 Этаж', value: request.floor || '—' },
+                            { label: '🛗 Наличие лифта', value: request.hasElevator ? '✅ Есть' : '❌ Нет' },
+                            { label: '📞 Телефон клиента', value: request.phone || '—' },
+                            { label: '📅 Дата запроса', value: request.createdAt ? new Date(request.createdAt).toLocaleString() : '' }
+                        ]
+                    };
+                }
+            });
+        }
+    }
+    
+    var quick = JSON.parse(localStorage.getItem('quick_orders')) || [];
+    for (var qi = 0; qi < quick.length; qi++) {
+        var q = quick[qi];
+        if (q.status === 'new') {
+            allNotifs.push({
+                id: 'q-' + (q.id || qi),
+                type: 'quick',
+                data: q,
+                detail: function(quickOrder) {
+                    return {
+                        title: '⚡ Быстрый заказ',
+                        fields: [
+                            { label: '🛍️ Товар', value: quickOrder.productName || '—' },
+                            { label: '📞 Телефон клиента', value: quickOrder.phone || '—' },
+                            { label: '📅 Дата заказа', value: quickOrder.createdAt ? new Date(quickOrder.createdAt).toLocaleString() : '' }
+                        ]
+                    };
+                }
+            });
+        }
+    }
+    
+    // Находим нужное уведомление
+    var target = null;
+    for (var i = 0; i < allNotifs.length; i++) {
+        if (allNotifs[i].id === id) {
+            target = allNotifs[i];
+            break;
+        }
+    }
+    
+    if (!target) {
+        showToast('Уведомление не найдено', 'error');
+        return;
+    }
+    
+    var detail = target.detail(target.data);
+    
+    // Создаем модальное окно
+    var modal = document.createElement('div');
+    modal.className = 'modal-overlay notification-detail-modal';
+    modal.id = 'notificationDetailModal';
+    modal.style.display = 'flex';
+    
+    var fieldsHtml = '';
+    for (var f = 0; f < detail.fields.length; f++) {
+        var field = detail.fields[f];
+        if (field.pre) {
+            fieldsHtml += '<div class="detail-row"><span class="detail-label">' + field.label + '</span><div class="detail-value"><pre>' + field.value + '</pre></div></div>';
+        } else {
+            fieldsHtml += '<div class="detail-row"><span class="detail-label">' + field.label + '</span><span class="detail-value">' + field.value + '</span></div>';
+        }
+    }
+    
+    // Закрываем предыдущее модальное окно
+    var existing = document.getElementById('notificationDetailModal');
+    if (existing) existing.remove();
+    
+    var modal = document.createElement('div');
+    modal.className = 'modal-overlay notification-detail-modal';
+    modal.id = 'notificationDetailModal';
+    modal.style.display = 'flex';
+
+    modal.innerHTML = 
+        '<div class="modal-content">' +
+            '<h3>' + detail.title + '</h3>' +
+            '<div style="margin-top:1rem;">' + fieldsHtml + '</div>' +
+            '<div class="modal-actions">' +
+                '<button class="btn btn--outline btn-sm" onclick="closeNotificationDetail()">Закрыть</button>' +
+                '<button class="btn btn--success btn-sm" onclick="markNotificationReadAndClose(\'' + id + '\')">✓ Прочитано</button>' +
+            '</div>' +
+        '</div>';
+    
+    document.body.appendChild(modal);
 }
+
+function closeNotificationDetail() {
+    var modal = document.getElementById('notificationDetailModal');
+    if (modal) modal.remove();
+}
+
+function markNotificationReadAndClose(id) {
+    markNotificationRead(id);
+    closeNotificationDetail();
+}
+
+// Переопределяем функцию markNotificationRead для работы с деталями
+function markNotificationRead(id) {
+    if (id.indexOf('o-') === 0) {
+        var orderId = parseInt(id.replace('o-', ''));
+        var orders = JSON.parse(localStorage.getItem('admin_orders')) || [];
+        for (var i = 0; i < orders.length; i++) {
+            if (orders[i].id === orderId) { orders[i].status = 'processing'; break; }
+        }
+        localStorage.setItem('admin_orders', JSON.stringify(orders));
+    }
+    if (id.indexOf('m-') === 0) {
+        var messages = JSON.parse(localStorage.getItem('site_messages')) || [];
+        var newMessages = [];
+        for (var j = 0; j < messages.length; j++) {
+            if (messages[j].id !== parseInt(id.replace('m-', ''))) {
+                newMessages.push(messages[j]);
+            }
+        }
+        localStorage.setItem('site_messages', JSON.stringify(newMessages));
+    }
+    if (id.indexOf('d-') === 0) {
+        var delivery = JSON.parse(localStorage.getItem('delivery_requests')) || [];
+        var newDelivery = [];
+        for (var k = 0; k < delivery.length; k++) {
+            if (delivery[k].id !== parseInt(id.replace('d-', ''))) {
+                newDelivery.push(delivery[k]);
+            }
+        }
+        localStorage.setItem('delivery_requests', JSON.stringify(newDelivery));
+    }
+    if (id.indexOf('q-') === 0) {
+        var quick = JSON.parse(localStorage.getItem('quick_orders')) || [];
+        var newQuick = [];
+        for (var m = 0; m < quick.length; m++) {
+            if (quick[m].id !== parseInt(id.replace('q-', ''))) {
+                newQuick.push(quick[m]);
+            }
+        }
+        localStorage.setItem('quick_orders', JSON.stringify(newQuick));
+    }
+    loadNotifications();
+    loadDashboard();
+    updateBadges();
+    showToast('Отмечено как прочитанное', 'success');
+}
+
+function deleteNotificationItem(id) {
+    if (id.indexOf('o-') === 0) {
+        var orderId = parseInt(id.replace('o-', ''));
+        var orders = JSON.parse(localStorage.getItem('admin_orders')) || [];
+        var newOrders = [];
+        for (var i = 0; i < orders.length; i++) {
+            if (orders[i].id !== orderId) newOrders.push(orders[i]);
+        }
+        localStorage.setItem('admin_orders', JSON.stringify(newOrders));
+    }
+    if (id.indexOf('m-') === 0) {
+        var messages = JSON.parse(localStorage.getItem('site_messages')) || [];
+        var newMessages = [];
+        for (var j = 0; j < messages.length; j++) {
+            if (messages[j].id !== parseInt(id.replace('m-', ''))) {
+                newMessages.push(messages[j]);
+            }
+        }
+        localStorage.setItem('site_messages', JSON.stringify(newMessages));
+    }
+    if (id.indexOf('d-') === 0) {
+        var delivery = JSON.parse(localStorage.getItem('delivery_requests')) || [];
+        var newDelivery = [];
+        for (var k = 0; k < delivery.length; k++) {
+            if (delivery[k].id !== parseInt(id.replace('d-', ''))) {
+                newDelivery.push(delivery[k]);
+            }
+        }
+        localStorage.setItem('delivery_requests', JSON.stringify(newDelivery));
+    }
+    if (id.indexOf('q-') === 0) {
+        var quick = JSON.parse(localStorage.getItem('quick_orders')) || [];
+        var newQuick = [];
+        for (var m = 0; m < quick.length; m++) {
+            if (quick[m].id !== parseInt(id.replace('q-', ''))) {
+                newQuick.push(quick[m]);
+            }
+        }
+        localStorage.setItem('quick_orders', JSON.stringify(newQuick));
+    }
+    loadNotifications();
+    loadDashboard();
+    updateBadges();
+    showToast('Удалено', 'info');
+}
+
 
 
 // ============================================
 // ОТПРАВКА СООБЩЕНИЙ
 // ============================================
 function sendMessageNotification(messageData) {
-    // Сохраняем в localStorage для админки
     const messages = JSON.parse(localStorage.getItem('site_messages')) || [];
     messages.unshift({
         ...messageData,
         status: 'unread',
+        id: Date.now(),
         createdAt: new Date().toISOString()
     });
     localStorage.setItem('site_messages', JSON.stringify(messages));
     
-    // Добавляем уведомление в админку
     addAdminNotification({
         type: 'message',
         title: '📩 Новое сообщение',
@@ -332,7 +923,6 @@ function sendMessageNotification(messageData) {
         timestamp: new Date().toISOString()
     });
     
-    // Отправляем на email
     console.log('📧 Email отправлен администратору:', {
         to: NOTIFICATION_CONFIG.adminEmail,
         subject: `📩 Новое сообщение с сайта: ${messageData.subject || 'Обратная связь'}`,
@@ -352,6 +942,7 @@ function sendDeliveryRequestNotification(requestData) {
     requests.unshift({
         ...requestData,
         status: 'new',
+        id: Date.now(),
         createdAt: new Date().toISOString()
     });
     localStorage.setItem('delivery_requests', JSON.stringify(requests));
@@ -359,7 +950,7 @@ function sendDeliveryRequestNotification(requestData) {
     addAdminNotification({
         type: 'delivery',
         title: '🚚 Запрос на доставку',
-        message: `Расчет доставки по адресу: ${requestData.address}`,
+        message: `Расчет доставки по адресу: ${requestData.address || ''}`,
         data: requestData,
         timestamp: new Date().toISOString()
     });
@@ -383,15 +974,16 @@ function sendQuickOrderNotification(productId, phone) {
     const product = products.find(p => p.id == productId);
     
     if (product) {
-        const requests = JSON.parse(localStorage.getItem('quick_orders')) || [];
-        requests.unshift({
+        const quickOrders = JSON.parse(localStorage.getItem('quick_orders')) || [];
+        quickOrders.unshift({
             productId: productId,
             productName: product.name,
             phone: phone,
             status: 'new',
+            id: Date.now(),
             createdAt: new Date().toISOString()
         });
-        localStorage.setItem('quick_orders', JSON.stringify(requests));
+        localStorage.setItem('quick_orders', JSON.stringify(quickOrders));
         
         addAdminNotification({
             type: 'quick',
@@ -423,13 +1015,15 @@ function updateUnreadCount() {
     const messages = JSON.parse(localStorage.getItem('site_messages')) || [];
     const requests = JSON.parse(localStorage.getItem('delivery_requests')) || [];
     const quickOrders = JSON.parse(localStorage.getItem('quick_orders')) || [];
+    const notifications = JSON.parse(localStorage.getItem('admin_notifications')) || [];
     
     const unreadOrders = orders.filter(o => o.status === 'new').length;
     const unreadMessages = messages.filter(m => m.status === 'unread').length;
     const unreadRequests = requests.filter(r => r.status === 'new').length;
     const unreadQuick = quickOrders.filter(q => q.status === 'new').length;
+    const unreadNotifications = notifications.filter(n => !n.read).length;
     
-    const totalUnread = unreadOrders + unreadMessages + unreadRequests + unreadQuick;
+    const totalUnread = unreadOrders + unreadMessages + unreadRequests + unreadQuick + unreadNotifications;
     
     const notificationBadge = document.querySelector('.notification-badge');
     if (notificationBadge) {
@@ -442,15 +1036,6 @@ function updateUnreadCount() {
     }
     
     localStorage.setItem('unread_count', totalUnread);
-}
-
-function saveMessageHistory(data) {
-    const history = JSON.parse(localStorage.getItem('message_history')) || [];
-    history.push(data);
-    if (history.length > 100) {
-        history.shift();
-    }
-    localStorage.setItem('message_history', JSON.stringify(history));
 }
 
 function playNotificationSound() {
@@ -490,111 +1075,6 @@ function playNotificationSound() {
 }
 
 // ============================================
-// ЗАГРУЗКА УВЕДОМЛЕНИЙ В АДМИНКЕ
-// ============================================
-function loadAdminNotifications() {
-    const orders = JSON.parse(localStorage.getItem('admin_orders')) || [];
-    const messages = JSON.parse(localStorage.getItem('site_messages')) || [];
-    const deliveryRequests = JSON.parse(localStorage.getItem('delivery_requests')) || [];
-    const quickOrders = JSON.parse(localStorage.getItem('quick_orders')) || [];
-    const notifications = JSON.parse(localStorage.getItem('admin_notifications')) || [];
-    
-    // Обновляем статистику
-    updateAdminStats(orders, messages, deliveryRequests, quickOrders, notifications);
-    
-    // Загружаем заказы
-    loadAdminOrders(orders);
-    
-    // Загружаем уведомления
-    loadNotificationsList(notifications);
-    
-    updateUnreadCount();
-}
-
-function updateAdminStats(orders, messages, deliveryRequests, quickOrders, notifications) {
-    const newOrders = orders.filter(o => o.status === 'new').length;
-    const unreadMessages = messages.filter(m => m.status === 'unread').length;
-    const newDelivery = deliveryRequests.filter(r => r.status === 'new').length;
-    const newQuick = quickOrders.filter(q => q.status === 'new').length;
-    const unreadNotifications = notifications.filter(n => !n.read).length;
-    
-    const notifNewOrders = document.getElementById('notifNewOrders');
-    const notifMessages = document.getElementById('notifMessages');
-    const notifDelivery = document.getElementById('notifDelivery');
-    const notifQuick = document.getElementById('notifQuick');
-    
-    if (notifNewOrders) notifNewOrders.textContent = newOrders + newQuick;
-    if (notifMessages) notifMessages.textContent = unreadMessages;
-    if (notifDelivery) notifDelivery.textContent = newDelivery;
-    if (notifQuick) notifQuick.textContent = unreadNotifications;
-}
-
-function loadAdminOrders(orders) {
-    const ordersTable = document.getElementById('ordersTable');
-    if (!ordersTable) return;
-    
-    ordersTable.innerHTML = orders.map(order => `
-        <tr>
-            <td>#${order.id}</td>
-            <td>${order.customerName}</td>
-            <td>${order.customerPhone}</td>
-            <td>${order.items.map(item => item.name).join(', ')}</td>
-            <td>${order.totalCash.toLocaleString()} ₽</td>
-            <td>
-                <select class="form-control" onchange="updateOrderStatus(${order.id}, this.value)" style="width: auto;">
-                    <option value="new" ${order.status === 'new' ? 'selected' : ''}>🆕 Новый</option>
-                    <option value="processing" ${order.status === 'processing' ? 'selected' : ''}>🔄 В обработке</option>
-                    <option value="delivering" ${order.status === 'delivering' ? 'selected' : ''}>🚚 Доставляется</option>
-                    <option value="completed" ${order.status === 'completed' ? 'selected' : ''}>✅ Выполнен</option>
-                </select>
-            </td>
-            <td>${new Date(order.createdAt).toLocaleString()}</td>
-            <td class="action-buttons">
-                <button class="btn btn--primary btn-sm" onclick="viewOrder(${order.id})">👁️</button>
-            </td>
-        </tr>
-    `).join('');
-}
-
-function loadNotificationsList(notifications) {
-    const notificationsList = document.getElementById('notificationsList');
-    if (!notificationsList) return;
-    
-    if (notifications.length === 0) {
-        notificationsList.innerHTML = `
-            <div style="text-align: center; padding: 2rem; color: #999;">
-                <p>📭 Нет уведомлений</p>
-            </div>
-        `;
-        return;
-    }
-    
-    notificationsList.innerHTML = notifications.slice(0, 50).map(notif => {
-        const iconMap = {
-            'order': '🆕',
-            'message': '📩',
-            'delivery': '🚚',
-            'quick': '⚡'
-        };
-        const icon = iconMap[notif.type] || '🔔';
-        
-        return `
-            <div class="notification-item ${!notif.read ? 'unread' : ''}">
-                <div style="flex: 1;">
-                    <strong>${icon} ${notif.title}</strong>
-                    <p style="margin: 0.3rem 0; font-size: 0.9rem;">${notif.message}</p>
-                    <small class="notif-time">${new Date(notif.timestamp).toLocaleString()}</small>
-                </div>
-                <div class="notif-actions">
-                    ${!notif.read ? `<button class="btn btn--primary btn-sm" onclick="markNotificationAsRead(${notif.id})">✓</button>` : ''}
-                    <button class="btn btn--outline btn-sm" onclick="deleteNotification(${notif.id})">🗑️</button>
-                </div>
-            </div>
-        `;
-    }).join('');
-}
-
-// ============================================
 // ОФОРМЛЕНИЕ ЗАКАЗА
 // ============================================
 window.checkout = function() {
@@ -605,19 +1085,35 @@ window.checkout = function() {
         return;
     }
     
+    const user = getCurrentUser();
     const totalCash = cart.reduce((sum, item) => sum + ((item.cashPrice || item.price) * item.quantity), 0);
     const totalInstallment = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
     
+    let customerName, customerPhone, customerEmail, deliveryAddress;
+    
+    if (user) {
+        customerName = user.name || 'Гость';
+        customerPhone = user.phone || prompt('Введите ваш телефон:', '+7 999 999-99-99') || 'не указан';
+        customerEmail = user.email || 'не указан';
+        deliveryAddress = user.address || prompt('Введите адрес доставки:', 'г. Усть-Илимск, ул. ...') || 'не указан';
+    } else {
+        customerName = prompt('Введите ваше имя:', 'Иван Иванов') || 'Гость';
+        customerPhone = prompt('Введите ваш телефон:', '+7 999 999-99-99') || 'не указан';
+        customerEmail = prompt('Введите ваш email:', '') || 'не указан';
+        deliveryAddress = prompt('Введите адрес доставки:', 'г. Усть-Илимск, ул. ...') || 'не указан';
+    }
+    
     const orderData = {
         id: Date.now(),
-        customerName: prompt('Введите ваше имя:', 'Иван Иванов') || 'Гость',
-        customerPhone: prompt('Введите ваш телефон:', '+7 999 999-99-99') || 'не указан',
-        customerEmail: prompt('Введите ваш email:', '') || 'не указан',
-        deliveryAddress: prompt('Введите адрес доставки:', 'г. Усть-Илимск, ул. ...') || 'не указан',
+        customerName: customerName,
+        customerPhone: customerPhone,
+        customerEmail: customerEmail,
+        deliveryAddress: deliveryAddress,
         paymentMethod: prompt('Способ оплаты (наличные/карта/рассрочка):', 'наличные') || 'наличные',
         items: cart,
         totalCash: totalCash,
-        totalInstallment: totalInstallment
+        totalInstallment: totalInstallment,
+        userId: user ? user.id : null
     };
     
     sendOrderNotification(orderData);
@@ -625,7 +1121,7 @@ window.checkout = function() {
     localStorage.setItem('divain_cart', JSON.stringify([]));
     updateCartCount();
     
-    showNotification(`✅ Заказ #${orderData.id} оформлен! Менеджер свяжется с вами в ближайшее время.`, 'success');
+    showNotification(`✅ Заказ #${orderData.id} оформлен! Менеджер свяжется с вами.`, 'success');
     
     setTimeout(() => {
         window.location.href = 'index.html';
@@ -707,6 +1203,13 @@ document.addEventListener('DOMContentLoaded', function() {
             this.reset();
         });
     }
+    
+    // Инициализация авторизации
+    initUsers();
+    updateHeaderAuth();
+    
+    // Обновляем корзину
+    updateCartCount();
 });
 
 // ============================================
@@ -1147,7 +1650,7 @@ function startNotificationChecker() {
         const orders = JSON.parse(localStorage.getItem('admin_orders')) || [];
         const newOrders = orders.filter(o => o.status === 'new');
         if (newOrders.length > 0 && document.querySelector('.admin-panel')) {
-            loadAdminOrders(orders);
+            // Обновляем если мы в админке
         }
     }, NOTIFICATION_CONFIG.autoRefresh);
 }
@@ -1156,16 +1659,37 @@ function startNotificationChecker() {
 // ИНИЦИАЛИЗАЦИЯ
 // ============================================
 document.addEventListener('DOMContentLoaded', function() {
+    initUsers();
     updateCartCount();
     initNavigation();
     initSearch();
     initSmoothScroll();
     displayRecentlyViewed();
+    updateHeaderAuth();
     
     if (document.querySelector('.admin-panel')) {
-        loadAdminNotifications();
         startNotificationChecker();
     }
 });
 
-console.log('✅ Система уведомлений инициализирована!');
+// ============================================
+// ДОПОЛНИТЕЛЬНАЯ ИНИЦИАЛИЗАЦИЯ ДЛЯ СТРАНИЦ
+// ============================================
+// Для страницы товара - отслеживание просмотров
+document.addEventListener('DOMContentLoaded', function() {
+    const urlParams = new URLSearchParams(window.location.search);
+    const productId = urlParams.get('id');
+    
+    if (productId) {
+        const viewedProducts = JSON.parse(localStorage.getItem('viewedProducts')) || [];
+        if (!viewedProducts.includes(parseInt(productId))) {
+            viewedProducts.unshift(parseInt(productId));
+            if (viewedProducts.length > 10) {
+                viewedProducts.pop();
+            }
+            localStorage.setItem('viewedProducts', JSON.stringify(viewedProducts));
+        }
+    }
+});
+
+console.log('✅ Сайт полностью загружен и готов к работе!');

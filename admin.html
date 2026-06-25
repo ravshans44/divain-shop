@@ -12,11 +12,10 @@
             min-height: 100vh;
             background: var(--gray-light);
         }
-        
         .admin-header {
             background: var(--primary-color);
             color: white;
-            padding: 1rem 0;
+            padding: 0.8rem 0;
             margin-bottom: 2rem;
             position: fixed;
             top: 0;
@@ -24,94 +23,119 @@
             width: 100%;
             z-index: 1000;
         }
-        
+        .admin-header .header__inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        .admin-header .logo h1 {
+            color: white;
+            font-size: 1.2rem;
+            margin: 0;
+        }
+        .admin-header .header__actions {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+        .admin-header .header__actions span {
+            color: white;
+            font-size: 0.9rem;
+        }
         .admin-nav {
             display: flex;
-            gap: 1rem;
-            padding: 1rem 0;
+            gap: 0.3rem;
+            padding: 0.6rem 0;
             background: white;
             box-shadow: var(--box-shadow);
             margin-bottom: 2rem;
             border-bottom: 2px solid var(--primary-color);
             flex-wrap: wrap;
             position: sticky;
-            top: 70px;
+            top: 60px;
             z-index: 999;
         }
-        
+        .admin-nav .container {
+            display: flex;
+            gap: 0.3rem;
+            flex-wrap: wrap;
+        }
         .admin-nav a {
-            padding: 0.5rem 1rem;
+            padding: 0.4rem 0.8rem;
             text-decoration: none;
             color: var(--primary-color);
             border-radius: var(--border-radius);
             transition: var(--transition);
             font-weight: 500;
+            font-size: 0.85rem;
+            white-space: nowrap;
+            cursor: pointer;
         }
-        
         .admin-nav a:hover,
         .admin-nav a.active {
             background: var(--primary-color);
             color: white;
         }
-        
         .admin-content {
             padding: 0 20px 40px;
         }
-        
         .stats-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 1.5rem;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 1rem;
             margin-bottom: 2rem;
         }
-        
         .stat-card {
             background: white;
-            padding: 1.5rem;
+            padding: 1rem;
             border-radius: var(--border-radius);
             box-shadow: var(--box-shadow);
             text-align: center;
             transition: var(--transition);
         }
-        
         .stat-card:hover {
-            transform: translateY(-5px);
+            transform: translateY(-3px);
         }
-        
         .stat-number {
-            font-size: 2.5rem;
+            font-size: 1.8rem;
             font-weight: 700;
             color: var(--primary-color);
-            margin-bottom: 0.5rem;
+            margin-bottom: 0.2rem;
         }
-        
         .stat-label {
             color: #666;
-            font-size: 0.9rem;
+            font-size: 0.8rem;
         }
-        
         .admin-section {
             background: white;
-            padding: 2rem;
+            padding: 1.5rem;
             border-radius: var(--border-radius);
             box-shadow: var(--box-shadow);
             margin-bottom: 2rem;
         }
-        
+        .admin-section h3 {
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+        .admin-section h4 {
+            color: var(--primary-color);
+            margin-bottom: 0.8rem;
+        }
         .table {
             width: 100%;
             border-collapse: collapse;
             margin-top: 1rem;
+            font-size: 0.85rem;
         }
-        
         .table th,
         .table td {
-            padding: 0.8rem;
+            padding: 0.5rem;
             text-align: left;
             border-bottom: 1px solid #eee;
-            font-size: 0.9rem;
         }
-        
         .table th {
             background: var(--gray-light);
             color: var(--primary-color);
@@ -119,171 +143,165 @@
             position: sticky;
             top: 0;
         }
-        
         .table tr:hover {
             background: #f8f9fa;
         }
-        
         .table-responsive {
             overflow-x: auto;
             max-height: 500px;
             overflow-y: auto;
         }
-        
         .status-badge {
-            padding: 0.25rem 0.75rem;
+            padding: 0.2rem 0.6rem;
             border-radius: 20px;
-            font-size: 0.8rem;
+            font-size: 0.7rem;
             font-weight: 500;
             display: inline-block;
         }
-        
-        .status-new {
-            background: #fff3cd;
-            color: #856404;
-        }
-        
-        .status-processing {
-            background: #cce7ff;
-            color: #004085;
-        }
-        
-        .status-delivering {
-            background: #d1ecf1;
-            color: #0c5460;
-        }
-        
-        .status-completed {
-            background: #d4edda;
-            color: #155724;
-        }
-        
+        .status-new { background: #fff3cd; color: #856404; }
+        .status-processing { background: #cce7ff; color: #004085; }
+        .status-delivering { background: #d1ecf1; color: #0c5460; }
+        .status-completed { background: #d4edda; color: #155724; }
         .btn-sm {
-            padding: 0.25rem 0.75rem;
-            font-size: 0.8rem;
+            padding: 0.2rem 0.6rem;
+            font-size: 0.75rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
         }
-        
+        .btn-sm:hover {
+            transform: translateY(-1px);
+        }
         .form-group {
-            margin-bottom: 1.5rem;
+            margin-bottom: 0.8rem;
         }
-        
         .form-group label {
             display: block;
-            margin-bottom: 0.5rem;
+            margin-bottom: 0.2rem;
             color: var(--primary-color);
             font-weight: 500;
+            font-size: 0.85rem;
         }
-        
         .form-control {
             width: 100%;
-            padding: 10px 15px;
+            padding: 6px 10px;
             border: 1px solid #ddd;
             border-radius: var(--border-radius);
-            font-size: 1rem;
+            font-size: 0.9rem;
             transition: var(--transition);
+            box-sizing: border-box;
         }
-        
         .form-control:focus {
             outline: none;
             border-color: var(--primary-color);
             box-shadow: 0 0 0 3px rgba(139, 69, 19, 0.1);
         }
-        
         .action-buttons {
             display: flex;
             gap: 0.3rem;
             flex-wrap: wrap;
         }
-        
         .tab-content {
             display: none;
         }
-        
         .tab-content.active {
             display: block;
             animation: fadeIn 0.3s ease;
         }
-        
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(10px); }
             to { opacity: 1; transform: translateY(0); }
         }
-        
         .notification-item {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 1rem;
+            padding: 0.8rem;
             background: white;
             border-radius: var(--border-radius);
             margin-bottom: 0.5rem;
             border-left: 4px solid var(--info-color);
             transition: var(--transition);
+            border: 1px solid #eee;
         }
-        
         .notification-item:hover {
             transform: translateX(5px);
             box-shadow: var(--box-shadow);
         }
-        
         .notification-item.unread {
             background: #fff3cd;
             border-left-color: var(--warning-color);
         }
-        
         .notification-item .notif-time {
-            font-size: 0.8rem;
+            font-size: 0.75rem;
             color: #999;
         }
-        
         .notification-item .notif-actions {
             display: flex;
-            gap: 0.5rem;
+            gap: 0.3rem;
         }
-        
         .notification-badge {
             display: none;
             background: red;
             color: white;
             border-radius: 50%;
             padding: 2px 8px;
-            font-size: 12px;
+            font-size: 11px;
             margin-left: 5px;
             align-items: center;
             justify-content: center;
             animation: pulse 2s infinite;
         }
-        
         @keyframes pulse {
             0% { transform: scale(1); }
             50% { transform: scale(1.1); }
             100% { transform: scale(1); }
         }
-        
         .empty-state {
             text-align: center;
             padding: 2rem;
             color: #999;
         }
-        
+        .btn--primary {
+            background: #228B22;
+            color: white;
+        }
+        .btn--primary:hover {
+            background: #1a6e1a;
+        }
         .btn--danger {
             background: #dc3545;
             color: white;
         }
-        
         .btn--danger:hover {
             background: #c82333;
         }
-        
         .btn--success {
             background: #28a745;
             color: white;
         }
-        
         .btn--success:hover {
             background: #218838;
         }
-        
+        .btn--outline {
+            background: transparent;
+            border: 2px solid var(--info-color);
+            color: var(--info-color);
+        }
+        .btn--outline:hover {
+            background: var(--info-color);
+            color: white;
+        }
+        .btn--secondary {
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+        }
+        .btn--secondary:hover {
+            background: white;
+            color: var(--primary-color);
+        }
         .modal-overlay {
             position: fixed;
             top: 0;
@@ -296,100 +314,155 @@
             align-items: center;
             justify-content: center;
         }
-        
         .modal-overlay.active {
             display: flex;
         }
-        
         .modal-content {
             background: white;
             padding: 2rem;
             border-radius: var(--border-radius);
-            max-width: 500px;
+            max-width: 600px;
             width: 90%;
             max-height: 90vh;
             overflow-y: auto;
         }
-        
         .modal-content h3 {
             margin-bottom: 1rem;
             color: var(--primary-color);
         }
-        
         .modal-actions {
             display: flex;
             gap: 1rem;
             margin-top: 1.5rem;
             justify-content: flex-end;
         }
-        
         .notification-toast {
             position: fixed;
             bottom: 20px;
             right: 20px;
             background: #28a745;
             color: white;
-            padding: 1rem 2rem;
+            padding: 0.8rem 1.5rem;
             border-radius: var(--border-radius);
             box-shadow: var(--box-shadow);
             z-index: 9999;
             animation: slideUp 0.3s ease;
+            font-size: 0.9rem;
+            max-width: 350px;
         }
-        
-        .notification-toast.error {
-            background: #dc3545;
+        .notification-toast.error { background: #dc3545; }
+        .notification-toast.info { background: #17a2b8; }
+        /* Стили для детального просмотра */
+        .notification-detail-modal .modal-content {
+            max-width: 700px;
         }
-        
-        .notification-toast.info {
-            background: #17a2b8;
+        .notification-detail-modal .detail-row {
+            display: flex;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #f0f0f0;
         }
-        
+        .notification-detail-modal .detail-label {
+            font-weight: 600;
+            color: var(--primary-color);
+            min-width: 140px;
+            flex-shrink: 0;
+        }
+        .notification-detail-modal .detail-value {
+            color: #333;
+            word-break: break-word;
+        }
+        .notification-detail-modal .detail-value pre {
+            background: #f5f5f5;
+            padding: 0.5rem;
+            border-radius: 4px;
+            margin: 0;
+            font-size: 0.85rem;
+            white-space: pre-wrap;
+            word-break: break-word;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        .notification-detail-modal .detail-card {
+            background: var(--gray-light);
+            padding: 1rem;
+            border-radius: var(--border-radius);
+            margin-top: 0.5rem;
+        }
+        .notification-item .notif-detail-btn {
+            background: var(--info-color);
+            color: white;
+            border: none;
+            padding: 2px 8px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.7rem;
+        }
+        .notification-item .notif-detail-btn:hover {
+            background: #1a7ad9;
+        }
         @keyframes slideUp {
             from { transform: translateY(100px); opacity: 0; }
             to { transform: translateY(0); opacity: 1; }
         }
-        
-        .order-details {
-            font-size: 0.85rem;
-            color: #666;
-            margin: 0.2rem 0;
-        }
-        
-        .order-details strong {
-            color: #333;
-        }
-        
         .filters-row {
             display: flex;
-            gap: 1rem;
+            gap: 0.5rem;
             flex-wrap: wrap;
-            margin-bottom: 1rem;
+            align-items: center;
         }
-        
         .filters-row select,
         .filters-row input {
-            padding: 8px 12px;
+            padding: 4px 8px;
             border: 1px solid #ddd;
             border-radius: var(--border-radius);
+            font-size: 0.8rem;
+        }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        .btn {
+            padding: 8px 20px;
+            border: none;
+            border-radius: var(--border-radius);
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Montserrat', sans-serif;
             font-size: 0.9rem;
         }
-        
+        .btn:hover {
+            transform: translateY(-2px);
+        }
         @media (max-width: 768px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
             .admin-nav {
-                top: 60px;
-                padding: 0.5rem;
+                top: 55px;
+                padding: 0.3rem;
             }
             .admin-nav a {
-                padding: 0.3rem 0.6rem;
-                font-size: 0.8rem;
+                font-size: 0.7rem;
+                padding: 0.2rem 0.5rem;
             }
             .table th,
             .table td {
-                padding: 0.5rem;
-                font-size: 0.8rem;
+                padding: 0.3rem;
+                font-size: 0.7rem;
             }
             .admin-section {
-                padding: 1rem;
+                padding: 0.8rem;
+            }
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .stat-number {
+                font-size: 1.2rem;
+            }
+            .admin-header .logo h1 {
+                font-size: 1rem;
             }
         }
     </style>
@@ -400,12 +473,12 @@
         <div class="container">
             <div class="header__inner">
                 <div class="logo">
-                    <h1 style="color: white;">ДИВАЙН | Панель управления</h1>
+                    <h1>ДИВАЙН | Панель управления</h1>
                 </div>
                 <div class="header__actions">
-                    <span style="color: white; margin-right: 1rem;" id="adminName">Администратор</span>
-                    <span class="notification-badge" id="headerNotificationBadge" style="display: none; background: red; color: white; border-radius: 50%; padding: 2px 8px; font-size: 12px; margin-right: 1rem;">0</span>
-                    <button class="btn btn--secondary btn--small" onclick="logout()">Выйти</button>
+                    <span id="adminName">Администратор</span>
+                    <span class="notification-badge" id="headerNotificationBadge" style="display: none;">0</span>
+                    <button class="btn btn--secondary btn-sm" onclick="logout()">Выйти</button>
                 </div>
             </div>
         </div>
@@ -413,13 +486,14 @@
 
     <!-- Навигация -->
     <nav class="admin-nav">
-        <div class="container" style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+        <div class="container">
             <a href="#dashboard" class="active" data-tab="dashboard">📊 Дашборд</a>
             <a href="#orders" data-tab="orders">📋 Заказы</a>
             <a href="#products" data-tab="products">🛍️ Товары</a>
-            <a href="#categories" data-tab="categories">📂 Категории</a>
-            <a href="#customers" data-tab="customers">👥 Клиенты</a>
+            <a href="#admins" data-tab="admins">👑 Админы</a>
             <a href="#notifications" data-tab="notifications">🔔 Уведомления <span class="notification-badge" id="navNotificationBadge" style="display: none;">0</span></a>
+            <a href="#messages" data-tab="messages">📩 Сообщения</a>
+            <a href="#delivery-requests" data-tab="delivery-requests">🚚 Доставка</a>
             <a href="#settings" data-tab="settings">⚙️ Настройки</a>
         </div>
     </nav>
@@ -429,7 +503,7 @@
         <div class="container">
             <div class="admin-content">
                 
-                <!-- Дашборд -->
+                <!-- ДАШБОРД -->
                 <div id="dashboard" class="tab-content active">
                     <div class="stats-grid">
                         <div class="stat-card">
@@ -445,8 +519,8 @@
                             <div class="stat-label">Товаров в каталоге</div>
                         </div>
                         <div class="stat-card">
-                            <div class="stat-number" id="totalCustomers">0</div>
-                            <div class="stat-label">Клиентов</div>
+                            <div class="stat-number" id="totalAdmins">0</div>
+                            <div class="stat-label">Администраторов</div>
                         </div>
                         <div class="stat-card" style="background: #fff3cd;">
                             <div class="stat-number" id="newOrdersCount">0</div>
@@ -454,7 +528,7 @@
                         </div>
                         <div class="stat-card" style="background: #d1ecf1;">
                             <div class="stat-number" id="unreadMessagesCount">0</div>
-                            <div class="stat-label">📩 Непрочитанных сообщений</div>
+                            <div class="stat-label">📩 Непрочитанных</div>
                         </div>
                     </div>
 
@@ -463,30 +537,21 @@
                         <div class="table-responsive">
                             <table class="table">
                                 <thead>
-                                    <tr>
-                                        <th>ID</th>
-                                        <th>Клиент</th>
-                                        <th>Сумма</th>
-                                        <th>Статус</th>
-                                        <th>Дата</th>
-                                        <th>Действия</th>
-                                    </tr>
+                                    <tr><th>ID</th><th>Клиент</th><th>Сумма</th><th>Статус</th><th>Дата</th><th>Действия</th></tr>
                                 </thead>
-                                <tbody id="recentOrders">
-                                    <!-- Данные загружаются через JavaScript -->
-                                </tbody>
+                                <tbody id="recentOrders"></tbody>
                             </table>
                         </div>
                     </div>
                 </div>
 
-                <!-- Заказы -->
+                <!-- ЗАКАЗЫ -->
                 <div id="orders" class="tab-content">
                     <div class="admin-section">
-                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.5rem;">
                             <h3>📋 Управление заказами</h3>
                             <div class="filters-row">
-                                <select id="orderStatusFilter" class="form-control" style="width: auto;">
+                                <select id="orderStatusFilter">
                                     <option value="">Все статусы</option>
                                     <option value="new">🆕 Новый</option>
                                     <option value="processing">🔄 В обработке</option>
@@ -499,40 +564,39 @@
                         <div class="table-responsive">
                             <table class="table">
                                 <thead>
-                                    <tr>
-                                        <th>ID</th>
-                                        <th>Клиент</th>
-                                        <th>Телефон</th>
-                                        <th>Товары</th>
-                                        <th>Сумма</th>
-                                        <th>Статус</th>
-                                        <th>Дата</th>
-                                        <th>Действия</th>
-                                    </tr>
+                                    <tr><th>ID</th><th>Клиент</th><th>Телефон</th><th>Товары</th><th>Сумма</th><th>Статус</th><th>Дата</th><th>Действия</th></tr>
                                 </thead>
-                                <tbody id="ordersTable">
-                                    <!-- Данные загружаются через JavaScript -->
-                                </tbody>
+                                <tbody id="ordersTable"></tbody>
                             </table>
                         </div>
                     </div>
                 </div>
 
-                <!-- Товары -->
+                <!-- ТОВАРЫ -->
                 <div id="products" class="tab-content">
                     <div class="admin-section">
-                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.5rem;">
                             <h3>🛍️ Управление товарами</h3>
-                            <button class="btn btn--primary" onclick="showAddProductForm()">+ Добавить товар</button>
+                            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                                <button class="btn btn--primary btn-sm" onclick="showAddProductForm()">+ Добавить</button>
+                                <button class="btn btn--outline btn-sm" onclick="syncProductsFromCatalog()">🔄 Синхронизировать</button>
+                            </div>
                         </div>
                         
-                        <div id="addProductForm" style="display: none; margin-bottom: 2rem; padding: 2rem; background: var(--gray-light); border-radius: var(--border-radius);">
+                        <div id="addProductForm" style="display: none; margin-bottom: 1rem; padding: 1rem; background: var(--gray-light); border-radius: var(--border-radius);">
                             <h4>Добавление нового товара</h4>
                             <form id="productForm" onsubmit="saveProduct(event)">
-                                <div class="product-form-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                                <div class="grid-2">
                                     <div class="form-group">
                                         <label for="productName">Наименование *</label>
                                         <input type="text" id="productName" class="form-control" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="productCategory">Категория *</label>
+                                        <select id="productCategory" class="form-control" required>
+                                            <option value="sofas">Диваны</option>
+                                            <option value="chairs">Кресла</option>
+                                        </select>
                                     </div>
                                     <div class="form-group">
                                         <label for="productPrice">Цена (рассрочка) *</label>
@@ -543,16 +607,8 @@
                                         <input type="number" id="productCashPrice" class="form-control">
                                     </div>
                                     <div class="form-group">
-                                        <label for="productCategory">Категория *</label>
-                                        <select id="productCategory" class="form-control" required>
-                                            <option value="">Выберите категорию</option>
-                                            <option value="sofas">Диваны</option>
-                                            <option value="chairs">Кресла</option>
-                                        </select>
-                                    </div>
-                                    <div class="form-group">
-                                        <label for="productStock">Количество на складе *</label>
-                                        <input type="number" id="productStock" class="form-control" required>
+                                        <label for="productStock">Количество *</label>
+                                        <input type="number" id="productStock" class="form-control" required min="0" value="1">
                                     </div>
                                     <div class="form-group">
                                         <label for="productImageUrl">URL изображения</label>
@@ -560,12 +616,12 @@
                                     </div>
                                     <div class="form-group" style="grid-column: 1 / -1;">
                                         <label for="productDescription">Описание *</label>
-                                        <textarea id="productDescription" class="form-control" rows="4" required></textarea>
+                                        <textarea id="productDescription" class="form-control" rows="2" required></textarea>
                                     </div>
                                 </div>
-                                <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
-                                    <button type="submit" class="btn btn--primary">Сохранить товар</button>
-                                    <button type="button" class="btn btn--outline" onclick="hideAddProductForm()">Отмена</button>
+                                <div style="display: flex; gap: 0.5rem; margin-top: 0.8rem;">
+                                    <button type="submit" class="btn btn--primary btn-sm">Сохранить</button>
+                                    <button type="button" class="btn btn--outline btn-sm" onclick="hideAddProductForm()">Отмена</button>
                                 </div>
                             </form>
                         </div>
@@ -573,77 +629,45 @@
                         <div class="table-responsive">
                             <table class="table">
                                 <thead>
-                                    <tr>
-                                        <th>ID</th>
-                                        <th>Изображение</th>
-                                        <th>Наименование</th>
-                                        <th>Категория</th>
-                                        <th>Цена</th>
-                                        <th>Наличие</th>
-                                        <th>Действия</th>
-                                    </tr>
+                                    <tr><th>ID</th><th>Изображение</th><th>Наименование</th><th>Категория</th><th>Цена</th><th>Наличие</th><th>Действия</th></tr>
                                 </thead>
-                                <tbody id="productsTable">
-                                    <!-- Данные загружаются через JavaScript -->
-                                </tbody>
+                                <tbody id="productsTable"></tbody>
                             </table>
                         </div>
                     </div>
                 </div>
 
-                <!-- Категории -->
-                <div id="categories" class="tab-content">
+                <!-- АДМИНИСТРАТОРЫ -->
+                <div id="admins" class="tab-content">
                     <div class="admin-section">
-                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem;">
-                            <h3>📂 Управление категориями</h3>
-                            <button class="btn btn--primary" onclick="showAddCategoryForm()">+ Добавить категорию</button>
+                        <h3>👑 Управление администраторами</h3>
+                        <p style="color: #666; margin-bottom: 1rem; font-size: 0.9rem;">Добавляйте и удаляйте администраторов для совместной работы</p>
+                        
+                        <div style="background: var(--gray-light); padding: 1rem; border-radius: var(--border-radius); margin-bottom: 1rem;">
+                            <h4>➕ Добавить нового администратора</h4>
+                            <div class="grid-2">
+                                <div class="form-group">
+                                    <label for="newAdminName">Имя *</label>
+                                    <input type="text" id="newAdminName" class="form-control" placeholder="Иван Иванов">
+                                </div>
+                                <div class="form-group">
+                                    <label for="newAdminEmail">Email *</label>
+                                    <input type="email" id="newAdminEmail" class="form-control" placeholder="admin2@divain.ru">
+                                </div>
+                                <div class="form-group">
+                                    <label for="newAdminPhone">Телефон</label>
+                                    <input type="tel" id="newAdminPhone" class="form-control" placeholder="+7 999 999-99-99">
+                                </div>
+                                <div class="form-group">
+                                    <label for="newAdminPassword">Пароль *</label>
+                                    <input type="text" id="newAdminPassword" class="form-control" placeholder="минимум 6 символов">
+                                </div>
+                            </div>
+                            <button class="btn btn--primary btn-sm" onclick="addNewAdmin()">➕ Добавить</button>
                         </div>
                         
-                        <div id="addCategoryForm" style="display: none; margin-bottom: 2rem; padding: 2rem; background: var(--gray-light); border-radius: var(--border-radius);">
-                            <h4>Создание новой категории</h4>
-                            <form id="categoryForm" onsubmit="saveCategory(event)">
-                                <div class="form-group">
-                                    <label for="categoryName">Название категории *</label>
-                                    <input type="text" id="categoryName" class="form-control" required>
-                                </div>
-                                <div class="form-group">
-                                    <label for="categoryDescription">Описание</label>
-                                    <textarea id="categoryDescription" class="form-control" rows="3"></textarea>
-                                </div>
-                                <div style="display: flex; gap: 1rem;">
-                                    <button type="submit" class="btn btn--primary">Создать категорию</button>
-                                    <button type="button" class="btn btn--outline" onclick="hideAddCategoryForm()">Отмена</button>
-                                </div>
-                            </form>
-                        </div>
-
-                        <div id="categoriesList">
-                            <!-- Данные загружаются через JavaScript -->
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Клиенты -->
-                <div id="customers" class="tab-content">
-                    <div class="admin-section">
-                        <h3>👥 Управление клиентами</h3>
-                        <div class="table-responsive">
-                            <table class="table">
-                                <thead>
-                                    <tr>
-                                        <th>ID</th>
-                                        <th>Имя</th>
-                                        <th>Email</th>
-                                        <th>Телефон</th>
-                                        <th>Заказов</th>
-                                        <th>Дата регистрации</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="customersTable">
-                                    <!-- Данные загружаются через JavaScript -->
-                                </tbody>
-                            </table>
-                        </div>
+                        <h4>📋 Список администраторов</h4>
+                        <div id="adminsList"></div>
                     </div>
                 </div>
 
@@ -652,38 +676,87 @@
                     <div class="admin-section">
                         <h3>🔔 Центр уведомлений</h3>
                         
-                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin-bottom: 2rem;">
+                        <div class="stats-grid" style="grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));">
                             <div class="stat-card" style="background: #fff3cd;">
-                                <div class="stat-number" id="notifNewOrders">0</div>
-                                <div class="stat-label">🆕 Новые заказы</div>
+                                <div class="stat-number" id="notifNewOrders" style="font-size: 1.2rem;">0</div>
+                                <div class="stat-label">🆕 Заказы</div>
                             </div>
                             <div class="stat-card" style="background: #d1ecf1;">
-                                <div class="stat-number" id="notifMessages">0</div>
+                                <div class="stat-number" id="notifMessages" style="font-size: 1.2rem;">0</div>
                                 <div class="stat-label">📩 Сообщения</div>
                             </div>
                             <div class="stat-card" style="background: #d4edda;">
-                                <div class="stat-number" id="notifDelivery">0</div>
-                                <div class="stat-label">🚚 Запросы доставки</div>
+                                <div class="stat-number" id="notifDelivery" style="font-size: 1.2rem;">0</div>
+                                <div class="stat-label">🚚 Доставка</div>
                             </div>
                             <div class="stat-card" style="background: #f8d7da;">
-                                <div class="stat-number" id="notifQuick">0</div>
-                                <div class="stat-label">⚡ Быстрые заказы</div>
+                                <div class="stat-number" id="notifQuick" style="font-size: 1.2rem;">0</div>
+                                <div class="stat-label">⚡ Быстрые</div>
                             </div>
                         </div>
                         
-                        <div style="margin-bottom: 1rem; display: flex; gap: 1rem; flex-wrap: wrap;">
-                            <button class="btn btn--success btn-sm" onclick="markAllNotificationsRead()">✅ Отметить все прочитанными</button>
+                        <div style="margin-bottom: 1rem; display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                            <button class="btn btn--success btn-sm" onclick="markAllNotificationsRead()">✅ Все прочитаны</button>
                             <button class="btn btn--danger btn-sm" onclick="clearAllNotifications()">🗑️ Очистить все</button>
                             <button class="btn btn--primary btn-sm" onclick="refreshNotifications()">🔄 Обновить</button>
                         </div>
                         
-                        <div id="notificationsList">
-                            <!-- Загружаются через JavaScript -->
+                        <div id="notificationsList"></div>
+                    </div>
+                </div>
+
+                                <!-- СООБЩЕНИЯ -->
+                <div id="messages" class="tab-content">
+                    <div class="admin-section">
+                        <h3>📩 Все сообщения с сайта</h3>
+                        <div class="table-responsive">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>№</th>
+                                        <th>Отправитель</th>
+                                        <th>Email</th>
+                                        <th>Телефон</th>
+                                        <th>Сообщение</th>
+                                        <th>Дата</th>
+                                        <th>Действия</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="messagesTable">
+                                    <!-- Загружаются через JavaScript -->
+                                </tbody>
+                            </table>
                         </div>
                     </div>
                 </div>
 
-                <!-- Настройки -->
+                <!-- ЗАПРОСЫ ДОСТАВКИ -->
+                <div id="delivery-requests" class="tab-content">
+                    <div class="admin-section">
+                        <h3>🚚 Все запросы на расчет доставки</h3>
+                        <div class="table-responsive">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>№</th>
+                                        <th>Адрес</th>
+                                        <th>Размер</th>
+                                        <th>Этаж</th>
+                                        <th>Лифт</th>
+                                        <th>Телефон</th>
+                                        <th>Дата</th>
+                                        <th>Действия</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="deliveryRequestsTable">
+                                    <!-- Загружаются через JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- НАСТРОЙКИ -->
                 <div id="settings" class="tab-content">
                     <div class="admin-section">
                         <h3>⚙️ Настройки системы</h3>
@@ -698,9 +771,9 @@
                             </div>
                             <div class="form-group">
                                 <label for="autoRefresh">Автообновление (сек)</label>
-                                <input type="number" id="autoRefresh" class="form-control" value="10">
+                                <input type="number" id="autoRefresh" class="form-control" value="15">
                             </div>
-                            <button type="submit" class="btn btn--primary">Сохранить настройки</button>
+                            <button type="submit" class="btn btn--primary btn-sm">Сохранить</button>
                         </form>
                     </div>
                 </div>
@@ -709,1063 +782,1168 @@
         </div>
     </main>
 
-    <!-- Модальное окно для редактирования заказа -->
+    <!-- Модальное окно просмотра заказа -->
     <div class="modal-overlay" id="orderModal">
         <div class="modal-content">
-            <h3>✏️ Редактирование заказа</h3>
-            <div id="orderModalBody">
-                <!-- Загружается через JavaScript -->
-            </div>
+            <h3>📋 Детали заказа</h3>
+            <div id="orderModalBody"></div>
             <div class="modal-actions">
-                <button class="btn btn--outline" onclick="closeOrderModal()">Отмена</button>
-                <button class="btn btn--primary" onclick="saveOrderEdit()">Сохранить</button>
+                <button class="btn btn--outline btn-sm" onclick="closeModal('orderModal')">Закрыть</button>
             </div>
         </div>
     </div>
 
-    <!-- Модальное окно для редактирования товара -->
-    <div class="modal-overlay" id="productModal">
-        <div class="modal-content">
-            <h3>✏️ Редактирование товара</h3>
-            <div id="productModalBody">
-                <!-- Загружается через JavaScript -->
-            </div>
-            <div class="modal-actions">
-                <button class="btn btn--outline" onclick="closeProductModal()">Отмена</button>
-                <button class="btn btn--primary" onclick="saveProductEdit()">Сохранить</button>
-            </div>
-        </div>
-    </div>
-
-    <script src="script.js"></script>
     <script>
-        // ============================================
-        // ГЛОБАЛЬНЫЕ ПЕРЕМЕННЫЕ
-        // ============================================
-        let editingOrderId = null;
-        let editingProductId = null;
-        let autoRefreshInterval = null;
+    // ============================================================
+    // АДМИНКА - ПОЛНОСТЬЮ РАБОЧАЯ ВЕРСИЯ
+    // ============================================================
 
-        // ============================================
-        // ИНИЦИАЛИЗАЦИЯ
-        // ============================================
-        document.addEventListener('DOMContentLoaded', function() {
-            // Проверка авторизации
-            const userRole = localStorage.getItem('userRole');
-            if (userRole !== 'admin') {
-                window.location.href = 'login.html';
-                return;
-            }
-
-            // Обновляем имя администратора
-            document.getElementById('adminName').textContent = 'Администратор';
-            
-            // Инициализация
-            loadAllData();
-            setupTabNavigation();
-            setupFilters();
-            setupSettingsForm();
-            startAutoRefresh();
-            
-            // Обновляем счетчик уведомлений в заголовке
-            updateHeaderBadge();
-        });
-
-        // ============================================
-        // ЗАГРУЗКА ВСЕХ ДАННЫХ
-        // ============================================
-        function loadAllData() {
-            loadDashboardStats();
-            loadOrders();
-            loadProducts();
-            loadCategories();
-            loadCustomers();
-            loadNotifications();
-            updateHeaderBadge();
-        }
-
-        // ============================================
-        // НАВИГАЦИЯ ПО ВКЛАДКАМ
-        // ============================================
-        function setupTabNavigation() {
-            const navLinks = document.querySelectorAll('.admin-nav a[data-tab]');
-            navLinks.forEach(link => {
-                link.addEventListener('click', function(e) {
-                    e.preventDefault();
-                    const tabId = this.getAttribute('data-tab');
-                    
-                    navLinks.forEach(l => l.classList.remove('active'));
-                    this.classList.add('active');
-                    
-                    document.querySelectorAll('.tab-content').forEach(tab => {
-                        tab.classList.remove('active');
-                    });
-                    document.getElementById(tabId).classList.add('active');
-                    
-                    // Обновляем данные при переключении
-                    if (tabId === 'notifications') {
-                        loadNotifications();
-                    }
-                    if (tabId === 'orders') {
-                        loadOrders();
-                    }
-                });
-            });
-        }
-
-        // ============================================
-        // ФИЛЬТРЫ
-        // ============================================
-        function setupFilters() {
-            document.getElementById('orderStatusFilter').addEventListener('change', function() {
-                filterOrders(this.value);
-            });
-        }
-
-        function filterOrders(status) {
-            const rows = document.querySelectorAll('#ordersTable tr');
-            rows.forEach(row => {
-                if (status === '') {
-                    row.style.display = '';
-                } else {
-                    const rowStatus = row.querySelector('.status-badge')?.textContent?.trim() || '';
-                    const statusMap = {
-                        'Новый': 'new',
-                        'В обработке': 'processing',
-                        'Доставляется': 'delivering',
-                        'Выполнен': 'completed'
-                    };
-                    row.style.display = statusMap[rowStatus] === status ? '' : 'none';
-                }
-            });
-        }
-
-        // ============================================
-        // ДАШБОРД
-        // ============================================
-        function loadDashboardStats() {
-            const orders = JSON.parse(localStorage.getItem('admin_orders')) || [];
-            const products = JSON.parse(localStorage.getItem('admin_products')) || [];
-            const customers = JSON.parse(localStorage.getItem('admin_customers')) || [];
-            const messages = JSON.parse(localStorage.getItem('site_messages')) || [];
-            
-            const totalRevenue = orders.reduce((sum, o) => sum + (o.totalCash || 0), 0);
-            const newOrders = orders.filter(o => o.status === 'new').length;
-            const unreadMessages = messages.filter(m => m.status === 'unread').length;
-            
-            document.getElementById('totalOrders').textContent = orders.length;
-            document.getElementById('totalRevenue').textContent = totalRevenue.toLocaleString() + ' ₽';
-            document.getElementById('totalProducts').textContent = products.length || 6;
-            document.getElementById('totalCustomers').textContent = customers.length || 0;
-            document.getElementById('newOrdersCount').textContent = newOrders;
-            document.getElementById('unreadMessagesCount').textContent = unreadMessages;
-            
-            // Последние 5 заказов
-            const recentOrders = orders.slice(0, 5);
-            const recentContainer = document.getElementById('recentOrders');
-            if (recentOrders.length === 0) {
-                recentContainer.innerHTML = `<tr><td colspan="6" class="empty-state">Нет заказов</td></tr>`;
-            } else {
-                recentContainer.innerHTML = recentOrders.map(order => `
-                    <tr>
-                        <td>#${order.id}</td>
-                        <td>${order.customerName || 'Гость'}</td>
-                        <td>${(order.totalCash || 0).toLocaleString()} ₽</td>
-                        <td><span class="status-badge status-${order.status || 'new'}">${getStatusText(order.status)}</span></td>
-                        <td>${order.createdAt ? new Date(order.createdAt).toLocaleString() : ''}</td>
-                        <td>
-                            <button class="btn btn--primary btn-sm" onclick="viewOrder(${order.id})">👁️</button>
-                        </td>
-                    </tr>
-                `).join('');
-            }
-        }
-
-        // ============================================
-        // ЗАКАЗЫ
-        // ============================================
-        function loadOrders() {
-            const orders = JSON.parse(localStorage.getItem('admin_orders')) || [];
-            const table = document.getElementById('ordersTable');
-            
-            if (orders.length === 0) {
-                table.innerHTML = `<tr><td colspan="8" class="empty-state">📭 Нет заказов</td></tr>`;
-                return;
-            }
-            
-            table.innerHTML = orders.map(order => `
-                <tr>
-                    <td><strong>#${order.id}</strong></td>
-                    <td>${order.customerName || 'Гость'}</td>
-                    <td>${order.customerPhone || 'не указан'}</td>
-                    <td>${order.items ? order.items.map(item => item.name).join(', ') : ''}</td>
-                    <td><strong>${(order.totalCash || 0).toLocaleString()} ₽</strong></td>
-                    <td>
-                        <select class="form-control" onchange="updateOrderStatus(${order.id}, this.value)" style="width: auto; padding: 4px 8px; font-size: 0.8rem;">
-                            <option value="new" ${order.status === 'new' ? 'selected' : ''}>🆕 Новый</option>
-                            <option value="processing" ${order.status === 'processing' ? 'selected' : ''}>🔄 В обработке</option>
-                            <option value="delivering" ${order.status === 'delivering' ? 'selected' : ''}>🚚 Доставляется</option>
-                            <option value="completed" ${order.status === 'completed' ? 'selected' : ''}>✅ Выполнен</option>
-                        </select>
-                    </td>
-                    <td>${order.createdAt ? new Date(order.createdAt).toLocaleString() : ''}</td>
-                    <td class="action-buttons">
-                        <button class="btn btn--primary btn-sm" onclick="viewOrder(${order.id})">👁️</button>
-                        <button class="btn btn--outline btn-sm" onclick="editOrder(${order.id})">✏️</button>
-                        <button class="btn btn--danger btn-sm" onclick="deleteOrder(${order.id})">🗑️</button>
-                    </td>
-                </tr>
-            `).join('');
-        }
-
-        function refreshOrders() {
-            loadOrders();
-            showToast('Заказы обновлены', 'success');
-        }
-
-        function updateOrderStatus(orderId, newStatus) {
-            let orders = JSON.parse(localStorage.getItem('admin_orders')) || [];
-            const orderIndex = orders.findIndex(o => o.id === orderId);
-            
-            if (orderIndex !== -1) {
-                orders[orderIndex].status = newStatus;
-                localStorage.setItem('admin_orders', JSON.stringify(orders));
-                loadOrders();
-                loadDashboardStats();
-                showToast(`Статус заказа #${orderId} изменен на "${getStatusText(newStatus)}"`, 'success');
-            }
-        }
-
-        function viewOrder(orderId) {
-            const orders = JSON.parse(localStorage.getItem('admin_orders')) || [];
-            const order = orders.find(o => o.id === orderId);
-            
-            if (order) {
-                const itemsList = order.items ? order.items.map(item => 
-                    `${item.name} × ${item.quantity} = ${(item.price * item.quantity).toLocaleString()} ₽`
-                ).join('\n') : 'Нет товаров';
-                
-                alert(`📋 ДЕТАЛИ ЗАКАЗА #${orderId}\n\n` +
-                    `👤 Клиент: ${order.customerName || 'Гость'}\n` +
-                    `📞 Телефон: ${order.customerPhone || 'не указан'}\n` +
-                    `📧 Email: ${order.customerEmail || 'не указан'}\n` +
-                    `📍 Адрес: ${order.deliveryAddress || 'не указан'}\n` +
-                    `💳 Оплата: ${order.paymentMethod || 'не указана'}\n` +
-                    `📦 Товары:\n${itemsList}\n` +
-                    `💰 Итого (наличные): ${(order.totalCash || 0).toLocaleString()} ₽\n` +
-                    `💰 Итого (рассрочка): ${(order.totalInstallment || 0).toLocaleString()} ₽\n` +
-                    `📅 Дата: ${order.createdAt ? new Date(order.createdAt).toLocaleString() : ''}\n` +
-                    `📌 Статус: ${getStatusText(order.status)}`);
-            }
-        }
-
-        function editOrder(orderId) {
-            const orders = JSON.parse(localStorage.getItem('admin_orders')) || [];
-            const order = orders.find(o => o.id === orderId);
-            
-            if (order) {
-                editingOrderId = orderId;
-                const modal = document.getElementById('orderModal');
-                const body = document.getElementById('orderModalBody');
-                
-                body.innerHTML = `
-                    <div class="form-group">
-                        <label>Имя клиента</label>
-                        <input type="text" id="editOrderName" class="form-control" value="${order.customerName || ''}">
-                    </div>
-                    <div class="form-group">
-                        <label>Телефон</label>
-                        <input type="text" id="editOrderPhone" class="form-control" value="${order.customerPhone || ''}">
-                    </div>
-                    <div class="form-group">
-                        <label>Email</label>
-                        <input type="email" id="editOrderEmail" class="form-control" value="${order.customerEmail || ''}">
-                    </div>
-                    <div class="form-group">
-                        <label>Адрес доставки</label>
-                        <input type="text" id="editOrderAddress" class="form-control" value="${order.deliveryAddress || ''}">
-                    </div>
-                    <div class="form-group">
-                        <label>Статус</label>
-                        <select id="editOrderStatus" class="form-control">
-                            <option value="new" ${order.status === 'new' ? 'selected' : ''}>🆕 Новый</option>
-                            <option value="processing" ${order.status === 'processing' ? 'selected' : ''}>🔄 В обработке</option>
-                            <option value="delivering" ${order.status === 'delivering' ? 'selected' : ''}>🚚 Доставляется</option>
-                            <option value="completed" ${order.status === 'completed' ? 'selected' : ''}>✅ Выполнен</option>
-                        </select>
-                    </div>
-                `;
-                
-                modal.classList.add('active');
-            }
-        }
-
-        function saveOrderEdit() {
-            if (editingOrderId === null) return;
-            
-            let orders = JSON.parse(localStorage.getItem('admin_orders')) || [];
-            const orderIndex = orders.findIndex(o => o.id === editingOrderId);
-            
-            if (orderIndex !== -1) {
-                orders[orderIndex].customerName = document.getElementById('editOrderName').value;
-                orders[orderIndex].customerPhone = document.getElementById('editOrderPhone').value;
-                orders[orderIndex].customerEmail = document.getElementById('editOrderEmail').value;
-                orders[orderIndex].deliveryAddress = document.getElementById('editOrderAddress').value;
-                orders[orderIndex].status = document.getElementById('editOrderStatus').value;
-                
-                localStorage.setItem('admin_orders', JSON.stringify(orders));
-                closeOrderModal();
-                loadOrders();
-                loadDashboardStats();
-                showToast('Заказ обновлен!', 'success');
-            }
-        }
-
-        function closeOrderModal() {
-            document.getElementById('orderModal').classList.remove('active');
-            editingOrderId = null;
-        }
-
-        function deleteOrder(orderId) {
-            if (confirm(`Удалить заказ #${orderId}?`)) {
-                let orders = JSON.parse(localStorage.getItem('admin_orders')) || [];
-                orders = orders.filter(o => o.id !== orderId);
-                localStorage.setItem('admin_orders', JSON.stringify(orders));
-                loadOrders();
-                loadDashboardStats();
-                showToast(`Заказ #${orderId} удален`, 'info');
-            }
-        }
-
-        // ============================================
-        // ТОВАРЫ
-        // ============================================
-        function loadProducts() {
-            const products = JSON.parse(localStorage.getItem('admin_products')) || getDefaultProducts();
-            const table = document.getElementById('productsTable');
-            
-            if (products.length === 0) {
-                table.innerHTML = `<tr><td colspan="7" class="empty-state">📭 Нет товаров</td></tr>`;
-                return;
-            }
-            
-            table.innerHTML = products.map(product => `
-                <tr>
-                    <td>${product.id}</td>
-                    <td><img src="${product.image || 'images/product-default.jpg'}" alt="${product.name}" style="width: 50px; height: 50px; object-fit: cover; border-radius: 4px;"></td>
-                    <td><strong>${product.name}</strong></td>
-                    <td>${getCategoryText(product.category)}</td>
-                    <td>${(product.price || 0).toLocaleString()} ₽</td>
-                    <td>${product.inStock ? '✅ В наличии' : '❌ Нет'}</td>
-                    <td class="action-buttons">
-                        <button class="btn btn--primary btn-sm" onclick="editProductItem(${product.id})">✏️</button>
-                        <button class="btn btn--danger btn-sm" onclick="deleteProductItem(${product.id})">🗑️</button>
-                    </td>
-                </tr>
-            `).join('');
-        }
-
-        function getDefaultProducts() {
-            return [
-                { id: 1, name: "Диван 'Милан' угловой", price: 54990, cashPrice: 51990, category: "sofas", inStock: true, image: "images/product1.jpg" },
-                { id: 2, name: "Кресло 'Лотос'", price: 15990, cashPrice: 15490, category: "chairs", inStock: true, image: "images/product2.jpg" },
-                { id: 5, name: "Диван 'Барселона' прямой", price: 32990, cashPrice: 31490, category: "sofas", inStock: true, image: "images/product5.jpg" },
-                { id: 6, name: "Диван 'Невада' угловой", price: 91990, cashPrice: 89990, category: "sofas", inStock: false, image: "images/product6.jpg" }
-            ];
-        }
-
-        function showAddProductForm() {
-            document.getElementById('addProductForm').style.display = 'block';
-        }
-
-        function hideAddProductForm() {
-            document.getElementById('addProductForm').style.display = 'none';
-            document.getElementById('productForm').reset();
-        }
-
-        function saveProduct(event) {
-            event.preventDefault();
-            
-            const products = JSON.parse(localStorage.getItem('admin_products')) || getDefaultProducts();
-            
-            const newProduct = {
-                id: Date.now(),
-                name: document.getElementById('productName').value,
-                price: parseInt(document.getElementById('productPrice').value),
-                cashPrice: parseInt(document.getElementById('productCashPrice').value) || null,
-                category: document.getElementById('productCategory').value,
-                inStock: parseInt(document.getElementById('productStock').value) > 0,
-                stock: parseInt(document.getElementById('productStock').value),
-                image: document.getElementById('productImageUrl').value || 'images/product-default.jpg',
-                description: document.getElementById('productDescription').value
-            };
-            
-            products.push(newProduct);
-            localStorage.setItem('admin_products', JSON.stringify(products));
-            
-            hideAddProductForm();
-            loadProducts();
-            loadDashboardStats();
-            showToast('Товар добавлен!', 'success');
-        }
-
-        function editProductItem(productId) {
-            const products = JSON.parse(localStorage.getItem('admin_products')) || getDefaultProducts();
-            const product = products.find(p => p.id === productId);
-            
-            if (product) {
-                editingProductId = productId;
-                const modal = document.getElementById('productModal');
-                const body = document.getElementById('productModalBody');
-                
-                body.innerHTML = `
-                    <div class="form-group">
-                        <label>Наименование</label>
-                        <input type="text" id="editProductName" class="form-control" value="${product.name}">
-                    </div>
-                    <div class="form-group">
-                        <label>Цена (рассрочка)</label>
-                        <input type="number" id="editProductPrice" class="form-control" value="${product.price}">
-                    </div>
-                    <div class="form-group">
-                        <label>Цена (наличные)</label>
-                        <input type="number" id="editProductCashPrice" class="form-control" value="${product.cashPrice || ''}">
-                    </div>
-                    <div class="form-group">
-                        <label>В наличии</label>
-                        <select id="editProductStock" class="form-control">
-                            <option value="true" ${product.inStock ? 'selected' : ''}>✅ Есть</option>
-                            <option value="false" ${!product.inStock ? 'selected' : ''}>❌ Нет</option>
-                        </select>
-                    </div>
-                `;
-                
-                modal.classList.add('active');
-            }
-        }
-
-        function saveProductEdit() {
-            if (editingProductId === null) return;
-            
-            let products = JSON.parse(localStorage.getItem('admin_products')) || getDefaultProducts();
-            const productIndex = products.findIndex(p => p.id === editingProductId);
-            
-            if (productIndex !== -1) {
-                products[productIndex].name = document.getElementById('editProductName').value;
-                products[productIndex].price = parseInt(document.getElementById('editProductPrice').value);
-                products[productIndex].cashPrice = parseInt(document.getElementById('editProductCashPrice').value) || null;
-                products[productIndex].inStock = document.getElementById('editProductStock').value === 'true';
-                
-                localStorage.setItem('admin_products', JSON.stringify(products));
-                closeProductModal();
-                loadProducts();
-                showToast('Товар обновлен!', 'success');
-            }
-        }
-
-        function closeProductModal() {
-            document.getElementById('productModal').classList.remove('active');
-            editingProductId = null;
-        }
-
-        function deleteProductItem(productId) {
-            if (confirm('Удалить товар?')) {
-                let products = JSON.parse(localStorage.getItem('admin_products')) || getDefaultProducts();
-                products = products.filter(p => p.id !== productId);
-                localStorage.setItem('admin_products', JSON.stringify(products));
-                loadProducts();
-                loadDashboardStats();
-                showToast('Товар удален', 'info');
-            }
-        }
-
-        // ============================================
-        // КАТЕГОРИИ
-        // ============================================
-        function loadCategories() {
-            const categories = JSON.parse(localStorage.getItem('admin_categories')) || [
-                { id: 1, name: "Диваны", description: "Угловые, прямые и модульные диваны" },
-                { id: 2, name: "Кресла", description: "Комфортные кресла для гостиной" }
-            ];
-            
-            const container = document.getElementById('categoriesList');
-            container.innerHTML = categories.map(cat => `
-                <div class="category-item" style="display: flex; justify-content: space-between; align-items: center; padding: 1rem; background: var(--gray-light); border-radius: var(--border-radius); margin-bottom: 0.5rem; border: 1px solid #ddd;">
-                    <div>
-                        <h4>${cat.name}</h4>
-                        <p style="color: #666; font-size: 0.9rem;">${cat.description || ''}</p>
-                    </div>
-                    <div class="category-actions" style="display: flex; gap: 0.5rem;">
-                        <button class="btn btn--outline btn-sm" onclick="editCategory(${cat.id})">✏️</button>
-                        <button class="btn btn--danger btn-sm" onclick="deleteCategory(${cat.id})">🗑️</button>
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        function showAddCategoryForm() {
-            document.getElementById('addCategoryForm').style.display = 'block';
-        }
-
-        function hideAddCategoryForm() {
-            document.getElementById('addCategoryForm').style.display = 'none';
-            document.getElementById('categoryForm').reset();
-        }
-
-        function saveCategory(event) {
-            event.preventDefault();
-            
-            const categories = JSON.parse(localStorage.getItem('admin_categories')) || [];
-            categories.push({
-                id: Date.now(),
-                name: document.getElementById('categoryName').value,
-                description: document.getElementById('categoryDescription').value
-            });
-            localStorage.setItem('admin_categories', JSON.stringify(categories));
-            
-            hideAddCategoryForm();
-            loadCategories();
-            showToast('Категория создана!', 'success');
-        }
-
-        function editCategory(categoryId) {
-            showToast('Редактирование категории (функция в разработке)', 'info');
-        }
-
-        function deleteCategory(categoryId) {
-            if (confirm('Удалить категорию?')) {
-                let categories = JSON.parse(localStorage.getItem('admin_categories')) || [];
-                categories = categories.filter(c => c.id !== categoryId);
-                localStorage.setItem('admin_categories', JSON.stringify(categories));
-                loadCategories();
-                showToast('Категория удалена', 'info');
-            }
-        }
-
-        // ============================================
-        // КЛИЕНТЫ
-        // ============================================
-        function loadCustomers() {
-            const customers = JSON.parse(localStorage.getItem('admin_customers')) || [];
-            const orders = JSON.parse(localStorage.getItem('admin_orders')) || [];
-            const table = document.getElementById('customersTable');
-            
-            if (customers.length === 0) {
-                // Собираем клиентов из заказов
-                const customerMap = new Map();
-                orders.forEach(order => {
-                    const key = order.customerPhone || order.customerEmail;
-                    if (key && !customerMap.has(key)) {
-                        customerMap.set(key, {
-                            id: Date.now() + customerMap.size,
-                            name: order.customerName || 'Гость',
-                            email: order.customerEmail || '',
-                            phone: order.customerPhone || '',
-                            orders: 1,
-                            registered: order.createdAt || new Date().toISOString()
-                        });
-                    } else if (key) {
-                        const existing = customerMap.get(key);
-                        existing.orders += 1;
-                    }
-                });
-                
-                const customersArray = Array.from(customerMap.values());
-                localStorage.setItem('admin_customers', JSON.stringify(customersArray));
-                
-                if (customersArray.length === 0) {
-                    table.innerHTML = `<tr><td colspan="6" class="empty-state">👤 Нет клиентов</td></tr>`;
-                    return;
-                }
-                
-                table.innerHTML = customersArray.map(c => `
-                    <tr>
-                        <td>${c.id}</td>
-                        <td>${c.name}</td>
-                        <td>${c.email || '-'}</td>
-                        <td>${c.phone || '-'}</td>
-                        <td>${c.orders}</td>
-                        <td>${c.registered ? new Date(c.registered).toLocaleDateString() : '-'}</td>
-                    </tr>
-                `).join('');
-                return;
-            }
-            
-            table.innerHTML = customers.map(c => `
-                <tr>
-                    <td>${c.id}</td>
-                    <td>${c.name}</td>
-                    <td>${c.email || '-'}</td>
-                    <td>${c.phone || '-'}</td>
-                    <td>${c.orders || 0}</td>
-                    <td>${c.registered ? new Date(c.registered).toLocaleDateString() : '-'}</td>
-                </tr>
-            `).join('');
-        }
-
-        // ============================================
-        // УВЕДОМЛЕНИЯ
-        // ============================================
-        function loadNotifications() {
-            const notifications = JSON.parse(localStorage.getItem('admin_notifications')) || [];
-            const orders = JSON.parse(localStorage.getItem('admin_orders')) || [];
-            const messages = JSON.parse(localStorage.getItem('site_messages')) || [];
-            const deliveryRequests = JSON.parse(localStorage.getItem('delivery_requests')) || [];
-            const quickOrders = JSON.parse(localStorage.getItem('quick_orders')) || [];
-            
-            // Обновляем счетчики
-            document.getElementById('notifNewOrders').textContent = orders.filter(o => o.status === 'new').length;
-            document.getElementById('notifMessages').textContent = messages.filter(m => m.status === 'unread').length;
-            document.getElementById('notifDelivery').textContent = deliveryRequests.filter(r => r.status === 'new').length;
-            document.getElementById('notifQuick').textContent = quickOrders.filter(q => q.status === 'new').length;
-            
-            const container = document.getElementById('notificationsList');
-            
-            // Собираем все уведомления
-            const allNotifs = [];
-            
-            // Заказы
-            orders.forEach(order => {
-                if (order.status === 'new') {
-                    allNotifs.push({
-                        id: `order-${order.id}`,
-                        type: 'order',
-                        title: '🆕 Новый заказ',
-                        message: `Заказ #${order.id} от ${order.customerName || 'Гость'} на сумму ${(order.totalCash || 0).toLocaleString()} ₽`,
-                        timestamp: order.createdAt || new Date().toISOString(),
-                        read: false,
-                        data: order
-                    });
-                }
-            });
-            
-            // Сообщения
-            messages.forEach(msg => {
-                if (msg.status === 'unread') {
-                    allNotifs.push({
-                        id: `msg-${msg.id || Date.now() + Math.random()}`,
-                        type: 'message',
-                        title: '📩 Новое сообщение',
-                        message: `От ${msg.name}: ${msg.message.substring(0, 50)}${msg.message.length > 50 ? '...' : ''}`,
-                        timestamp: msg.createdAt || new Date().toISOString(),
-                        read: false,
-                        data: msg
-                    });
-                }
-            });
-            
-            // Запросы доставки
-            deliveryRequests.forEach(req => {
-                if (req.status === 'new') {
-                    allNotifs.push({
-                        id: `delivery-${req.id || Date.now() + Math.random()}`,
-                        type: 'delivery',
-                        title: '🚚 Запрос доставки',
-                        message: `Расчет доставки по адресу: ${req.address || ''}`,
-                        timestamp: req.createdAt || new Date().toISOString(),
-                        read: false,
-                        data: req
-                    });
-                }
-            });
-            
-            // Быстрые заказы
-            quickOrders.forEach(q => {
-                if (q.status === 'new') {
-                    allNotifs.push({
-                        id: `quick-${q.id || Date.now() + Math.random()}`,
-                        type: 'quick',
-                        title: '⚡ Быстрый заказ',
-                        message: `${q.productName || 'Товар'} - ${q.phone || ''}`,
-                        timestamp: q.createdAt || new Date().toISOString(),
-                        read: false,
-                        data: q
-                    });
-                }
-            });
-            
-            // Сортируем по времени (новые сверху)
-            allNotifs.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
-            
-            if (allNotifs.length === 0) {
-                container.innerHTML = `
-                    <div class="empty-state">
-                        <p style="font-size: 3rem;">🎉</p>
-                        <p>Все уведомления прочитаны!</p>
-                    </div>
-                `;
-                return;
-            }
-            
-            container.innerHTML = allNotifs.map(notif => `
-                <div class="notification-item unread">
-                    <div style="flex: 1;">
-                        <strong>${notif.title}</strong>
-                        <p style="margin: 0.3rem 0; font-size: 0.9rem;">${notif.message}</p>
-                        <small class="notif-time">${new Date(notif.timestamp).toLocaleString()}</small>
-                    </div>
-                    <div class="notif-actions">
-                        <button class="btn btn--success btn-sm" onclick="markNotificationRead('${notif.id}')">✓</button>
-                        <button class="btn btn--danger btn-sm" onclick="deleteNotificationItem('${notif.id}')">🗑️</button>
-                    </div>
-                </div>
-            `).join('');
-            
-            updateHeaderBadge();
-        }
-
-        function refreshNotifications() {
-            loadNotifications();
-            showToast('Уведомления обновлены', 'success');
-        }
-
-        function markNotificationRead(id) {
-            // Убираем уведомление из списка непрочитанных
-            // Для заказов - меняем статус
-            if (id.startsWith('order-')) {
-                const orderId = parseInt(id.replace('order-', ''));
-                let orders = JSON.parse(localStorage.getItem('admin_orders')) || [];
-                const orderIndex = orders.findIndex(o => o.id === orderId);
-                if (orderIndex !== -1) {
-                    orders[orderIndex].status = 'processing';
-                    localStorage.setItem('admin_orders', JSON.stringify(orders));
-                }
-            }
-            
-            // Для сообщений
-            if (id.startsWith('msg-')) {
-                let messages = JSON.parse(localStorage.getItem('site_messages')) || [];
-                const msgIndex = messages.findIndex(m => m.id === parseInt(id.replace('msg-', '')));
-                if (msgIndex !== -1) {
-                    messages[msgIndex].status = 'read';
-                    localStorage.setItem('site_messages', JSON.stringify(messages));
-                }
-            }
-            
-            // Для доставки
-            if (id.startsWith('delivery-')) {
-                let requests = JSON.parse(localStorage.getItem('delivery_requests')) || [];
-                const reqIndex = requests.findIndex(r => r.id === parseInt(id.replace('delivery-', '')));
-                if (reqIndex !== -1) {
-                    requests[reqIndex].status = 'read';
-                    localStorage.setItem('delivery_requests', JSON.stringify(requests));
-                }
-            }
-            
-            // Для быстрых заказов
-            if (id.startsWith('quick-')) {
-                let quickOrders = JSON.parse(localStorage.getItem('quick_orders')) || [];
-                const qIndex = quickOrders.findIndex(q => q.id === parseInt(id.replace('quick-', '')));
-                if (qIndex !== -1) {
-                    quickOrders[qIndex].status = 'read';
-                    localStorage.setItem('quick_orders', JSON.stringify(quickOrders));
-                }
-            }
-            
-            loadNotifications();
-            loadDashboardStats();
-            updateHeaderBadge();
-            showToast('Уведомление отмечено как прочитанное', 'success');
-        }
-
-        function deleteNotificationItem(id) {
-            // Удаляем соответствующее уведомление
-            if (id.startsWith('order-')) {
-                const orderId = parseInt(id.replace('order-', ''));
-                let orders = JSON.parse(localStorage.getItem('admin_orders')) || [];
-                orders = orders.filter(o => o.id !== orderId);
-                localStorage.setItem('admin_orders', JSON.stringify(orders));
-            }
-            
-            if (id.startsWith('msg-')) {
-                let messages = JSON.parse(localStorage.getItem('site_messages')) || [];
-                messages = messages.filter(m => m.id !== parseInt(id.replace('msg-', '')));
-                localStorage.setItem('site_messages', JSON.stringify(messages));
-            }
-            
-            if (id.startsWith('delivery-')) {
-                let requests = JSON.parse(localStorage.getItem('delivery_requests')) || [];
-                requests = requests.filter(r => r.id !== parseInt(id.replace('delivery-', '')));
-                localStorage.setItem('delivery_requests', JSON.stringify(requests));
-            }
-            
-            if (id.startsWith('quick-')) {
-                let quickOrders = JSON.parse(localStorage.getItem('quick_orders')) || [];
-                quickOrders = quickOrders.filter(q => q.id !== parseInt(id.replace('quick-', '')));
-                localStorage.setItem('quick_orders', JSON.stringify(quickOrders));
-            }
-            
-            loadNotifications();
-            loadDashboardStats();
-            updateHeaderBadge();
-            showToast('Уведомление удалено', 'info');
-        }
-
-        function markAllNotificationsRead() {
-            // Отмечаем все заказы как прочитанные
-            let orders = JSON.parse(localStorage.getItem('admin_orders')) || [];
-            orders.forEach(o => { if (o.status === 'new') o.status = 'processing'; });
-            localStorage.setItem('admin_orders', JSON.stringify(orders));
-            
-            // Отмечаем все сообщения как прочитанные
-            let messages = JSON.parse(localStorage.getItem('site_messages')) || [];
-            messages.forEach(m => m.status = 'read');
-            localStorage.setItem('site_messages', JSON.stringify(messages));
-            
-            // Отмечаем все запросы доставки
-            let requests = JSON.parse(localStorage.getItem('delivery_requests')) || [];
-            requests.forEach(r => r.status = 'read');
-            localStorage.setItem('delivery_requests', JSON.stringify(requests));
-            
-            // Отмечаем все быстрые заказы
-            let quickOrders = JSON.parse(localStorage.getItem('quick_orders')) || [];
-            quickOrders.forEach(q => q.status = 'read');
-            localStorage.setItem('quick_orders', JSON.stringify(quickOrders));
-            
-            loadNotifications();
-            loadDashboardStats();
-            updateHeaderBadge();
-            showToast('Все уведомления отмечены как прочитанные', 'success');
-        }
-
-        function clearAllNotifications() {
-            if (confirm('Удалить все уведомления?')) {
-                localStorage.setItem('admin_notifications', JSON.stringify([]));
-                // Не удаляем сами заказы, только уведомления о них
-                loadNotifications();
-                updateHeaderBadge();
-                showToast('Все уведомления удалены', 'info');
-            }
-        }
-
-        // ============================================
-        // ОБНОВЛЕНИЕ БЕЙДЖА В ЗАГОЛОВКЕ
-        // ============================================
-        function updateHeaderBadge() {
-            const orders = JSON.parse(localStorage.getItem('admin_orders')) || [];
-            const messages = JSON.parse(localStorage.getItem('site_messages')) || [];
-            const deliveryRequests = JSON.parse(localStorage.getItem('delivery_requests')) || [];
-            const quickOrders = JSON.parse(localStorage.getItem('quick_orders')) || [];
-            
-            const total = orders.filter(o => o.status === 'new').length +
-                        messages.filter(m => m.status === 'unread').length +
-                        deliveryRequests.filter(r => r.status === 'new').length +
-                        quickOrders.filter(q => q.status === 'new').length;
-            
-            const badges = document.querySelectorAll('.notification-badge');
-            badges.forEach(badge => {
-                if (total > 0) {
-                    badge.textContent = total;
-                    badge.style.display = 'flex';
-                } else {
-                    badge.style.display = 'none';
-                }
-            });
-        }
-
-        // ============================================
-        // НАСТРОЙКИ
-        // ============================================
-        function setupSettingsForm() {
-            document.getElementById('settingsForm').addEventListener('submit', function(e) {
-                e.preventDefault();
-                
-                const autoRefresh = parseInt(document.getElementById('autoRefresh').value) || 10;
-                if (autoRefresh > 0) {
-                    stopAutoRefresh();
-                    startAutoRefresh(autoRefresh);
-                }
-                
-                showToast('Настройки сохранены!', 'success');
-            });
-        }
-
-        // ============================================
-        // АВТООБНОВЛЕНИЕ
-        // ============================================
-        function startAutoRefresh(interval = 10) {
-            stopAutoRefresh();
-            autoRefreshInterval = setInterval(() => {
-                const activeTab = document.querySelector('.tab-content.active');
-                if (activeTab) {
-                    const tabId = activeTab.id;
-                    if (tabId === 'dashboard') loadDashboardStats();
-                    if (tabId === 'orders') loadOrders();
-                    if (tabId === 'notifications') loadNotifications();
-                }
-                updateHeaderBadge();
-            }, interval * 1000);
-        }
-
-        function stopAutoRefresh() {
-            if (autoRefreshInterval) {
-                clearInterval(autoRefreshInterval);
-                autoRefreshInterval = null;
-            }
-        }
-
-        // ============================================
-        // ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ
-        // ============================================
-        function getStatusText(status) {
-            const map = {
-                'new': 'Новый',
-                'processing': 'В обработке',
-                'delivering': 'Доставляется',
-                'completed': 'Выполнен'
-            };
-            return map[status] || status;
-        }
-
-        function getCategoryText(category) {
-            const map = {
-                'sofas': 'Диваны',
-                'chairs': 'Кресла'
-            };
-            return map[category] || category;
-        }
-
-        function showToast(message, type = 'success') {
-            const existing = document.querySelector('.notification-toast');
-            if (existing) existing.remove();
-            
-            const toast = document.createElement('div');
-            toast.className = `notification-toast ${type}`;
-            toast.textContent = message;
-            document.body.appendChild(toast);
-            
-            setTimeout(() => {
-                toast.style.animation = 'slideUp 0.3s ease reverse';
-                setTimeout(() => toast.remove(), 300);
-            }, 3000);
-        }
-
-        function logout() {
-            localStorage.removeItem('userLoggedIn');
-            localStorage.removeItem('userRole');
+    // ---------- ПРОВЕРКА АВТОРИЗАЦИИ ----------
+    (function checkAuth() {
+        var user = getCurrentUser();
+        if (!user || user.role !== 'admin') {
             window.location.href = 'login.html';
+            return;
         }
+        document.getElementById('adminName').textContent = user.name;
+    })();
 
-        // ============================================
-        // ПЕРЕОПРЕДЕЛЕНИЕ ФУНКЦИЙ ИЗ script.js
-        // ============================================
-        // Используем функции из script.js для отправки уведомлений
-        // Но переопределяем их для сохранения в localStorage
+    // ---------- ЗАГРУЗКА ДАННЫХ ----------
+    function loadAllData() {
+        loadDashboard();
+        loadOrders();
+        loadProducts();
+        loadAdmins();
+        loadNotifications();
+        loadMessages();              
+        loadDeliveryRequests();      
+        updateBadges();
+    }
+
+    // ---------- ДАШБОРД ----------
+    function loadDashboard() {
+        var orders = JSON.parse(localStorage.getItem('admin_orders')) || [];
+        var products = getAdminProducts();
+        var users = getUsers();
+        var admins = users.filter(function(u) { return u.role === 'admin'; });
+        var messages = JSON.parse(localStorage.getItem('site_messages')) || [];
         
-        // Сохраняем оригинальные функции
-        const originalSendOrderNotification = window.sendOrderNotification;
-        const originalSendMessageNotification = window.sendMessageNotification;
-        const originalSendDeliveryRequestNotification = window.sendDeliveryRequestNotification;
-        const originalSendQuickOrderNotification = window.sendQuickOrderNotification;
-        
-        // Переопределяем с сохранением в localStorage
-        window.sendOrderNotification = function(orderData) {
-            // Сохраняем заказ
-            const orders = JSON.parse(localStorage.getItem('admin_orders')) || [];
-            orders.unshift({
-                ...orderData,
-                status: 'new',
-                createdAt: new Date().toISOString()
-            });
-            localStorage.setItem('admin_orders', JSON.stringify(orders));
-            
-            // Добавляем уведомление
-            addAdminNotification({
-                type: 'order',
-                title: '🆕 Новый заказ',
-                message: `Заказ #${orderData.id} от ${orderData.customerName || 'Гость'} на сумму ${(orderData.totalCash || 0).toLocaleString()} ₽`,
-                data: orderData,
-                timestamp: new Date().toISOString()
-            });
-            
-            showToast(`🔔 Новый заказ #${orderData.id}!`, 'success');
-            loadAllData();
-        };
-        
-        window.sendMessageNotification = function(messageData) {
-            const messages = JSON.parse(localStorage.getItem('site_messages')) || [];
-            messages.unshift({
-                ...messageData,
-                status: 'unread',
-                id: Date.now(),
-                createdAt: new Date().toISOString()
-            });
-            localStorage.setItem('site_messages', JSON.stringify(messages));
-            
-            addAdminNotification({
-                type: 'message',
-                title: '📩 Новое сообщение',
-                message: `От ${messageData.name}: ${messageData.message.substring(0, 50)}...`,
-                data: messageData,
-                timestamp: new Date().toISOString()
-            });
-            
-            showToast('📩 Сообщение отправлено!', 'success');
-            loadAllData();
-        };
-        
-        window.sendDeliveryRequestNotification = function(requestData) {
-            const requests = JSON.parse(localStorage.getItem('delivery_requests')) || [];
-            requests.unshift({
-                ...requestData,
-                status: 'new',
-                id: Date.now(),
-                createdAt: new Date().toISOString()
-            });
-            localStorage.setItem('delivery_requests', JSON.stringify(requests));
-            
-            addAdminNotification({
-                type: 'delivery',
-                title: '🚚 Запрос доставки',
-                message: `Расчет доставки по адресу: ${requestData.address || ''}`,
-                data: requestData,
-                timestamp: new Date().toISOString()
-            });
-            
-            showToast('✅ Заявка на доставку отправлена!', 'success');
-            loadAllData();
-        };
-        
-        window.sendQuickOrderNotification = function(productId, phone) {
-            const product = window.products ? window.products.find(p => p.id == productId) : null;
-            const quickOrders = JSON.parse(localStorage.getItem('quick_orders')) || [];
-            quickOrders.unshift({
-                productId: productId,
-                productName: product ? product.name : 'Товар',
-                phone: phone,
-                status: 'new',
-                id: Date.now(),
-                createdAt: new Date().toISOString()
-            });
-            localStorage.setItem('quick_orders', JSON.stringify(quickOrders));
-            
-            addAdminNotification({
-                type: 'quick',
-                title: '⚡ Быстрый заказ',
-                message: `${product ? product.name : 'Товар'} - ${phone}`,
-                data: { productId, phone },
-                timestamp: new Date().toISOString()
-            });
-            
-            showToast('✅ Быстрый заказ передан менеджеру!', 'success');
-            loadAllData();
-        };
-        
-        // Вспомогательная функция для добавления уведомлений
-        function addAdminNotification(notification) {
-            const notifications = JSON.parse(localStorage.getItem('admin_notifications')) || [];
-            notifications.unshift({
-                ...notification,
-                read: false,
-                id: Date.now() + Math.random()
-            });
-            // Ограничиваем количество уведомлений
-            if (notifications.length > 100) {
-                notifications.length = 100;
-            }
-            localStorage.setItem('admin_notifications', JSON.stringify(notifications));
-            updateHeaderBadge();
+        var totalRevenue = 0;
+        for (var i = 0; i < orders.length; i++) {
+            totalRevenue += (orders[i].totalCash || 0);
         }
+        var newOrders = 0;
+        for (var j = 0; j < orders.length; j++) {
+            if (orders[j].status === 'new') newOrders++;
+        }
+        var unreadMessages = 0;
+        for (var k = 0; k < messages.length; k++) {
+            if (messages[k].status === 'unread') unreadMessages++;
+        }
+        
+        document.getElementById('totalOrders').textContent = orders.length;
+        document.getElementById('totalRevenue').textContent = totalRevenue.toLocaleString() + ' ₽';
+        document.getElementById('totalProducts').textContent = products.length;
+        document.getElementById('totalAdmins').textContent = admins.length;
+        document.getElementById('newOrdersCount').textContent = newOrders;
+        document.getElementById('unreadMessagesCount').textContent = unreadMessages;
+        
+        var recent = orders.slice(0, 5);
+        var container = document.getElementById('recentOrders');
+        if (recent.length === 0) {
+            container.innerHTML = '<tr><td colspan="6" class="empty-state">Нет заказов</td></tr>';
+        } else {
+            var html = '';
+            for (var r = 0; r < recent.length; r++) {
+                var o = recent[r];
+                html += '<tr><td>#' + o.id + '</td><td>' + (o.customerName || 'Гость') + '</td><td>' + (o.totalCash || 0).toLocaleString() + ' ₽</td><td><span class="status-badge status-' + (o.status || 'new') + '">' + getStatusText(o.status) + '</span></td><td>' + (o.createdAt ? new Date(o.createdAt).toLocaleString() : '') + '</td><td><button class="btn btn--primary btn-sm" onclick="viewOrder(' + o.id + ')">👁️</button></td></tr>';
+            }
+            container.innerHTML = html;
+        }
+    }
+
+    // ---------- ЗАКАЗЫ ----------
+    function loadOrders() {
+        var orders = JSON.parse(localStorage.getItem('admin_orders')) || [];
+        var table = document.getElementById('ordersTable');
+        if (orders.length === 0) {
+            table.innerHTML = '<tr><td colspan="8" class="empty-state">📭 Нет заказов</td></tr>';
+            return;
+        }
+        var html = '';
+        for (var i = 0; i < orders.length; i++) {
+            var o = orders[i];
+            var itemsText = '';
+            if (o.items) {
+                var names = [];
+                for (var j = 0; j < o.items.length; j++) {
+                    names.push(o.items[j].name);
+                }
+                itemsText = names.join(', ');
+            }
+            html += '<tr><td><strong>#' + o.id + '</strong></td><td>' + (o.customerName || 'Гость') + '</td><td>' + (o.customerPhone || '—') + '</td><td>' + itemsText + '</td><td><strong>' + (o.totalCash || 0).toLocaleString() + ' ₽</strong></td><td><select class="form-control" onchange="updateOrderStatus(' + o.id + ', this.value)" style="width: auto; padding: 2px 6px; font-size: 0.75rem;"><option value="new" ' + (o.status === 'new' ? 'selected' : '') + '>🆕 Новый</option><option value="processing" ' + (o.status === 'processing' ? 'selected' : '') + '>🔄 В обработке</option><option value="delivering" ' + (o.status === 'delivering' ? 'selected' : '') + '>🚚 Доставляется</option><option value="completed" ' + (o.status === 'completed' ? 'selected' : '') + '>✅ Выполнен</option></select></td><td>' + (o.createdAt ? new Date(o.createdAt).toLocaleString() : '') + '</td><td class="action-buttons"><button class="btn btn--primary btn-sm" onclick="viewOrder(' + o.id + ')">👁️</button><button class="btn btn--danger btn-sm" onclick="deleteOrder(' + o.id + ')">🗑️</button></td></tr>';
+        }
+        table.innerHTML = html;
+    }
+
+    function refreshOrders() { loadOrders(); showToast('Заказы обновлены', 'success'); }
+
+    function updateOrderStatus(orderId, newStatus) {
+        var orders = JSON.parse(localStorage.getItem('admin_orders')) || [];
+        for (var i = 0; i < orders.length; i++) {
+            if (orders[i].id === orderId) {
+                orders[i].status = newStatus;
+                break;
+            }
+        }
+        localStorage.setItem('admin_orders', JSON.stringify(orders));
+        loadOrders();
+        loadDashboard();
+        showToast('Статус заказа #' + orderId + ' изменен', 'success');
+    }
+
+    function viewOrder(orderId) {
+        var orders = JSON.parse(localStorage.getItem('admin_orders')) || [];
+        var o = null;
+        for (var i = 0; i < orders.length; i++) {
+            if (orders[i].id === orderId) { o = orders[i]; break; }
+        }
+        if (!o) return;
+        
+        var itemsText = 'Нет товаров';
+        if (o.items) {
+            var lines = [];
+            for (var j = 0; j < o.items.length; j++) {
+                var item = o.items[j];
+                lines.push(item.name + ' × ' + item.quantity + ' = ' + (item.price * item.quantity).toLocaleString() + ' ₽');
+            }
+            itemsText = lines.join('\n');
+        }
+        
+        var modal = document.getElementById('orderModal');
+        var body = document.getElementById('orderModalBody');
+        body.innerHTML = '<div style="font-size: 0.9rem; line-height: 1.8;"><p><strong>👤 Клиент:</strong> ' + (o.customerName || 'Гость') + '</p><p><strong>📞 Телефон:</strong> ' + (o.customerPhone || '—') + '</p><p><strong>📧 Email:</strong> ' + (o.customerEmail || '—') + '</p><p><strong>📍 Адрес:</strong> ' + (o.deliveryAddress || '—') + '</p><p><strong>💳 Оплата:</strong> ' + (o.paymentMethod || '—') + '</p><hr><p><strong>📦 Товары:</strong></p><pre style="background: #f5f5f5; padding: 0.5rem; border-radius: 4px; font-size: 0.85rem;">' + itemsText + '</pre><hr><p><strong>💰 Итого (наличные):</strong> ' + (o.totalCash || 0).toLocaleString() + ' ₽</p><p><strong>💰 Итого (рассрочка):</strong> ' + (o.totalInstallment || 0).toLocaleString() + ' ₽</p><p><strong>📅 Дата:</strong> ' + (o.createdAt ? new Date(o.createdAt).toLocaleString() : '') + '</p><p><strong>📌 Статус:</strong> <span class="status-badge status-' + (o.status || 'new') + '">' + getStatusText(o.status) + '</span></p></div>';
+        modal.classList.add('active');
+    }
+
+    function deleteOrder(orderId) {
+        if (!confirm('Удалить заказ #' + orderId + '?')) return;
+        var orders = JSON.parse(localStorage.getItem('admin_orders')) || [];
+        var newOrders = [];
+        for (var i = 0; i < orders.length; i++) {
+            if (orders[i].id !== orderId) newOrders.push(orders[i]);
+        }
+        localStorage.setItem('admin_orders', JSON.stringify(newOrders));
+        loadOrders();
+        loadDashboard();
+        showToast('Заказ #' + orderId + ' удален', 'info');
+    }
+
+    function closeModal(id) {
+        var modal = document.getElementById(id);
+        if (modal) {
+            modal.classList.remove('active');
+            // Если это динамическое модальное окно - удаляем его
+            if (id === 'messageModal' || id === 'deliveryModal' || id === 'notificationDetailModal') {
+                modal.remove();
+            }
+        }
+    }
+
+    // ---------- ТОВАРЫ ----------
+    function getAdminProducts() {
+        var catalogProducts = typeof products !== 'undefined' ? products : [];
+        var adminProducts = JSON.parse(localStorage.getItem('admin_products')) || [];
+        var productMap = {};
+        for (var i = 0; i < catalogProducts.length; i++) {
+            var p = catalogProducts[i];
+            productMap[p.id] = { ...p, _fromCatalog: true };
+        }
+        for (var j = 0; j < adminProducts.length; j++) {
+            var ap = adminProducts[j];
+            if (productMap[ap.id]) {
+                productMap[ap.id] = { ...productMap[ap.id], ...ap, _fromCatalog: true };
+            } else {
+                productMap[ap.id] = { ...ap, _fromCatalog: false };
+            }
+        }
+        var result = [];
+        for (var key in productMap) {
+            if (!productMap[key]._deleted) {
+                result.push(productMap[key]);
+            }
+        }
+        return result;
+    }
+
+    function saveAdminProducts(productsList) {
+        var adminProducts = [];
+        for (var i = 0; i < productsList.length; i++) {
+            var p = productsList[i];
+            if ((p._fromCatalog && p._modified) || !p._fromCatalog) {
+                adminProducts.push(p);
+            }
+        }
+        localStorage.setItem('admin_products', JSON.stringify(adminProducts));
+    }
+
+    function loadProducts() {
+        var productsList = getAdminProducts();
+        var table = document.getElementById('productsTable');
+        if (productsList.length === 0) {
+            table.innerHTML = '<tr><td colspan="7" class="empty-state">📭 Нет товаров</td></tr>';
+            return;
+        }
+        var html = '';
+        for (var i = 0; i < productsList.length; i++) {
+            var p = productsList[i];
+            var isFromCatalog = p._fromCatalog ? '<span style="color: #999; font-size: 0.65rem; display: block;">из каталога</span>' : '';
+            var stockText = p.stock !== undefined ? p.stock : (p.inStock ? '1+' : '0');
+            var statusClass = p.inStock ? 'status-completed' : 'status-new';
+            var statusText = p.inStock ? '✅ В наличии' : '❌ Нет';
+            html += '<tr><td>' + p.id + '</td><td><img src="' + (p.image || 'images/product-default.jpg') + '" alt="' + p.name + '" style="width: 45px; height: 45px; object-fit: cover; border-radius: 4px;" onerror="this.src=\'images/product-default.jpg\'"></td><td><strong>' + p.name + '</strong>' + isFromCatalog + '</td><td>' + getCategoryText(p.category) + '</td><td><div style="font-size: 0.8rem;"><div>💰 ' + (p.cashPrice || p.price).toLocaleString() + ' ₽</div><div style="color: #999;">💳 ' + p.price.toLocaleString() + ' ₽</div></div></td><td><div style="display: flex; flex-direction: column; gap: 0.2rem; align-items: center;"><span class="status-badge ' + statusClass + '">' + statusText + '</span><span style="font-size: 0.75rem; color: #666;">📦 ' + stockText + ' шт.</span></div></td><td class="action-buttons"><button class="btn btn--primary btn-sm" onclick="editProduct(' + p.id + ')">✏️</button><button class="btn btn--outline btn-sm" onclick="toggleProductStock(' + p.id + ')">📦</button><button class="btn btn--danger btn-sm" onclick="deleteProduct(' + p.id + ')">🗑️</button></td></tr>';
+        }
+        table.innerHTML = html;
+    }
+
+    function showAddProductForm() {
+        document.getElementById('addProductForm').style.display = 'block';
+        document.getElementById('addProductForm').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function hideAddProductForm() {
+        document.getElementById('addProductForm').style.display = 'none';
+        document.getElementById('productForm').reset();
+    }
+
+    function saveProduct(e) {
+        e.preventDefault();
+        var name = document.getElementById('productName').value.trim();
+        var category = document.getElementById('productCategory').value;
+        var price = parseInt(document.getElementById('productPrice').value);
+        var cashPrice = parseInt(document.getElementById('productCashPrice').value) || price;
+        var stock = parseInt(document.getElementById('productStock').value) || 0;
+        var image = document.getElementById('productImageUrl').value.trim() || 'images/product-default.jpg';
+        var description = document.getElementById('productDescription').value.trim();
+        
+        if (!name || !price || !description) {
+            showToast('Заполните все обязательные поля', 'error');
+            return;
+        }
+        
+        var productsList = getAdminProducts();
+        var maxId = 0;
+        for (var i = 0; i < productsList.length; i++) {
+            if (productsList[i].id > maxId) maxId = productsList[i].id;
+        }
+        
+        productsList.push({
+            id: maxId + 1,
+            name: name,
+            category: category,
+            price: price,
+            cashPrice: cashPrice,
+            stock: stock,
+            inStock: stock > 0,
+            image: image,
+            description: description,
+            _fromCatalog: false,
+            _modified: true,
+            specs: { block: "Стандартный", material: "ДСП", dimensions: "Стандартные", color: "По умолчанию" }
+        });
+        
+        saveAdminProducts(productsList);
+        hideAddProductForm();
+        loadProducts();
+        loadDashboard();
+        showToast('✅ Товар "' + name + '" добавлен!', 'success');
+    }
+
+    function editProduct(productId) {
+        var productsList = getAdminProducts();
+        var p = null;
+        for (var i = 0; i < productsList.length; i++) {
+            if (productsList[i].id === productId) { p = productsList[i]; break; }
+        }
+        if (!p) { showToast('Товар не найден', 'error'); return; }
+        
+        // Создаем модальное окно редактирования
+        var modal = document.createElement('div');
+        modal.className = 'modal-overlay';
+        modal.id = 'editProductModal';
+        modal.style.display = 'flex';
+        modal.innerHTML = 
+            '<div class="modal-content"><h3>✏️ Редактирование товара</h3>' +
+            '<form id="editProductForm">' +
+            '<div class="form-group"><label>Наименование</label><input type="text" id="editName" class="form-control" value="' + p.name + '"></div>' +
+            '<div class="grid-2">' +
+            '<div class="form-group"><label>Категория</label><select id="editCategory" class="form-control"><option value="sofas" ' + (p.category === 'sofas' ? 'selected' : '') + '>Диваны</option><option value="chairs" ' + (p.category === 'chairs' ? 'selected' : '') + '>Кресла</option></select></div>' +
+            '<div class="form-group"><label>Количество</label><input type="number" id="editStock" class="form-control" value="' + (p.stock !== undefined ? p.stock : (p.inStock ? 1 : 0)) + '" min="0"></div>' +
+            '<div class="form-group"><label>Цена (рассрочка)</label><input type="number" id="editPrice" class="form-control" value="' + p.price + '"></div>' +
+            '<div class="form-group"><label>Цена (наличные)</label><input type="number" id="editCashPrice" class="form-control" value="' + (p.cashPrice || p.price) + '"></div>' +
+            '</div>' +
+            '<div class="form-group"><label>URL изображения</label><input type="text" id="editImage" class="form-control" value="' + (p.image || '') + '"></div>' +
+            '<div class="form-group"><label>Описание</label><textarea id="editDescription" class="form-control" rows="2">' + (p.description || '') + '</textarea></div>' +
+            '<div class="modal-actions"><button type="submit" class="btn btn--primary btn-sm">💾 Сохранить</button><button type="button" class="btn btn--outline btn-sm" onclick="closeEditModal()">Отмена</button></div>' +
+            '</form></div>';
+        
+        document.body.appendChild(modal);
+        
+        document.getElementById('editProductForm').onsubmit = function(e) {
+            e.preventDefault();
+            var allProducts = getAdminProducts();
+            var idx = -1;
+            for (var i = 0; i < allProducts.length; i++) {
+                if (allProducts[i].id === productId) { idx = i; break; }
+            }
+            if (idx !== -1) {
+                allProducts[idx] = {
+                    ...allProducts[idx],
+                    name: document.getElementById('editName').value.trim(),
+                    category: document.getElementById('editCategory').value,
+                    stock: parseInt(document.getElementById('editStock').value) || 0,
+                    price: parseInt(document.getElementById('editPrice').value) || 0,
+                    cashPrice: parseInt(document.getElementById('editCashPrice').value) || 0,
+                    image: document.getElementById('editImage').value.trim() || 'images/product-default.jpg',
+                    description: document.getElementById('editDescription').value.trim(),
+                    inStock: parseInt(document.getElementById('editStock').value) > 0,
+                    _modified: true
+                };
+                saveAdminProducts(allProducts);
+            }
+            closeEditModal();
+            loadProducts();
+            showToast('✅ Товар обновлен!', 'success');
+        };
+    }
+
+    function closeEditModal() {
+        var modal = document.getElementById('editProductModal');
+        if (modal) modal.remove();
+    }
+
+    function toggleProductStock(productId) {
+        var productsList = getAdminProducts();
+        var p = null;
+        var idx = -1;
+        for (var i = 0; i < productsList.length; i++) {
+            if (productsList[i].id === productId) { p = productsList[i]; idx = i; break; }
+        }
+        if (!p) return;
+        
+        if (p._fromCatalog && !p._modified) {
+            productsList[idx] = { ...p, _modified: true };
+            p = productsList[idx];
+        }
+        
+        p.inStock = !p.inStock;
+        p.stock = p.inStock ? (p.stock || 1) : 0;
+        saveAdminProducts(productsList);
+        loadProducts();
+        showToast('📦 Товар теперь ' + (p.inStock ? 'в наличии' : 'недоступен'), 'info');
+    }
+
+    function deleteProduct(productId) {
+        if (!confirm('Удалить товар?')) return;
+        var productsList = getAdminProducts();
+        var p = null;
+        for (var i = 0; i < productsList.length; i++) {
+            if (productsList[i].id === productId) { p = productsList[i]; break; }
+        }
+        if (!p) return;
+        
+        if (p._fromCatalog) {
+            p._deleted = true;
+            p._modified = true;
+            p.inStock = false;
+            p.stock = 0;
+            saveAdminProducts(productsList);
+        } else {
+            var newList = [];
+            for (var j = 0; j < productsList.length; j++) {
+                if (productsList[j].id !== productId) newList.push(productsList[j]);
+            }
+            saveAdminProducts(newList);
+        }
+        loadProducts();
+        loadDashboard();
+        showToast('🗑️ Товар удален', 'info');
+    }
+
+    function syncProductsFromCatalog() {
+        var catalogProducts = typeof products !== 'undefined' ? products : [];
+        var adminProducts = JSON.parse(localStorage.getItem('admin_products')) || [];
+        
+        for (var i = 0; i < catalogProducts.length; i++) {
+            var cp = catalogProducts[i];
+            var exists = false;
+            var idx = -1;
+            for (var j = 0; j < adminProducts.length; j++) {
+                if (adminProducts[j].id === cp.id) {
+                    exists = true;
+                    idx = j;
+                    break;
+                }
+            }
+            if (!exists) {
+                adminProducts.push({ ...cp, _fromCatalog: true, _modified: false });
+            } else if (!adminProducts[idx]._modified) {
+                adminProducts[idx] = { ...cp, _fromCatalog: true, _modified: false };
+            }
+        }
+        
+        localStorage.setItem('admin_products', JSON.stringify(adminProducts));
+        loadProducts();
+        showToast('🔄 Товары синхронизированы!', 'success');
+    }
+
+    // ---------- АДМИНИСТРАТОРЫ ----------
+    function loadAdmins() {
+        var users = getUsers();
+        var admins = [];
+        for (var i = 0; i < users.length; i++) {
+            if (users[i].role === 'admin') admins.push(users[i]);
+        }
+        var container = document.getElementById('adminsList');
+        if (admins.length === 0) {
+            container.innerHTML = '<div class="empty-state">👑 Нет администраторов</div>';
+            return;
+        }
+        var html = '';
+        for (var j = 0; j < admins.length; j++) {
+            var a = admins[j];
+            var isLast = (admins.length <= 1);
+            html += '<div class="admin-user-card" style="display:flex;justify-content:space-between;align-items:center;padding:0.8rem 1rem;background:white;border-radius:var(--border-radius);margin-bottom:0.5rem;border:1px solid #eee;box-shadow:var(--box-shadow);">' +
+                '<div><strong>' + a.name + '</strong><span style="color:#666;font-size:0.85rem;margin-left:0.8rem;">📧 ' + a.email + '</span>' + (a.phone ? '<span style="color:#666;font-size:0.85rem;margin-left:0.8rem;">📱 ' + a.phone + '</span>' : '') + '<span style="color:#999;font-size:0.75rem;display:block;margin-top:0.2rem;">🗓️ ' + (a.registered ? new Date(a.registered).toLocaleDateString() : '') + '</span></div>' +
+                '<div>' + (isLast ? '<span style="color:#999;font-size:0.75rem;">(последний)</span>' : '<button class="btn btn--danger btn-sm" onclick="removeAdmin(' + a.id + ')">🗑️</button>') + '</div>' +
+                '</div>';
+        }
+        container.innerHTML = html;
+    }
+
+    function addNewAdmin() {
+        var name = document.getElementById('newAdminName').value.trim();
+        var email = document.getElementById('newAdminEmail').value.trim();
+        var phone = document.getElementById('newAdminPhone').value.trim();
+        var password = document.getElementById('newAdminPassword').value.trim();
+        
+        if (!name || !email || !password) {
+            showToast('Заполните все обязательные поля', 'error');
+            return;
+        }
+        if (password.length < 6) {
+            showToast('Пароль должен быть не менее 6 символов', 'error');
+            return;
+        }
+        
+        var users = getUsers();
+        for (var i = 0; i < users.length; i++) {
+            if (users[i].email === email) {
+                showToast('Пользователь с таким email уже существует', 'error');
+                return;
+            }
+        }
+        
+        users.push({
+            id: Date.now(),
+            name: name,
+            email: email,
+            password: password,
+            phone: phone || '',
+            address: '',
+            role: 'admin',
+            registered: new Date().toISOString()
+        });
+        saveUsers(users);
+        
+        document.getElementById('newAdminName').value = '';
+        document.getElementById('newAdminEmail').value = '';
+        document.getElementById('newAdminPhone').value = '';
+        document.getElementById('newAdminPassword').value = '';
+        
+        loadAdmins();
+        loadDashboard();
+        showToast('✅ Администратор "' + name + '" добавлен!', 'success');
+    }
+
+    function removeAdmin(id) {
+        var users = getUsers();
+        var admins = [];
+        for (var i = 0; i < users.length; i++) {
+            if (users[i].role === 'admin') admins.push(users[i]);
+        }
+        if (admins.length <= 1) {
+            showToast('❌ Нельзя удалить последнего администратора!', 'error');
+            return;
+        }
+        var admin = null;
+        for (var j = 0; j < users.length; j++) {
+            if (users[j].id === id) { admin = users[j]; break; }
+        }
+        if (!admin) return;
+        if (!confirm('Удалить администратора "' + admin.name + '"?')) return;
+        
+        var filtered = [];
+        for (var k = 0; k < users.length; k++) {
+            if (users[k].id !== id) filtered.push(users[k]);
+        }
+        saveUsers(filtered);
+        loadAdmins();
+        loadDashboard();
+        showToast('✅ Администратор "' + admin.name + '" удален', 'info');
+    }
+
+    // ---------- УВЕДОМЛЕНИЯ ----------
+    function loadNotifications() {
+        var orders = JSON.parse(localStorage.getItem('admin_orders')) || [];
+        var messages = JSON.parse(localStorage.getItem('site_messages')) || [];
+        var delivery = JSON.parse(localStorage.getItem('delivery_requests')) || [];
+        var quick = JSON.parse(localStorage.getItem('quick_orders')) || [];
+        
+        var newOrders = 0, unreadMessages = 0, newDelivery = 0, newQuick = 0;
+        for (var i = 0; i < orders.length; i++) { if (orders[i].status === 'new') newOrders++; }
+        for (var j = 0; j < messages.length; j++) { if (messages[j].status === 'unread') unreadMessages++; }
+        for (var k = 0; k < delivery.length; k++) { if (delivery[k].status === 'new') newDelivery++; }
+        for (var m = 0; m < quick.length; m++) { if (quick[m].status === 'new') newQuick++; }
+        
+        document.getElementById('notifNewOrders').textContent = newOrders;
+        document.getElementById('notifMessages').textContent = unreadMessages;
+        document.getElementById('notifDelivery').textContent = newDelivery;
+        document.getElementById('notifQuick').textContent = newQuick;
+        
+        var allNotifs = [];
+        for (var oi = 0; oi < orders.length; oi++) {
+            var o = orders[oi];
+            if (o.status === 'new') {
+                allNotifs.push({ id: 'o-' + o.id, title: '🆕 Новый заказ', message: 'Заказ #' + o.id + ' от ' + (o.customerName || 'Гость') + ' на ' + (o.totalCash || 0).toLocaleString() + ' ₽', time: o.createdAt });
+            }
+        }
+        for (var mi = 0; mi < messages.length; mi++) {
+            var msg = messages[mi];
+            if (msg.status === 'unread') {
+                allNotifs.push({ id: 'm-' + (msg.id || mi), title: '📩 Новое сообщение', message: 'От ' + msg.name + ': ' + (msg.message || '').substring(0, 50) + '...', time: msg.createdAt });
+            }
+        }
+        for (var di = 0; di < delivery.length; di++) {
+            var d = delivery[di];
+            if (d.status === 'new') {
+                allNotifs.push({ id: 'd-' + (d.id || di), title: '🚚 Запрос доставки', message: 'Расчет доставки по адресу: ' + (d.address || ''), time: d.createdAt });
+            }
+        }
+        for (var qi = 0; qi < quick.length; qi++) {
+            var q = quick[qi];
+            if (q.status === 'new') {
+                allNotifs.push({ id: 'q-' + (q.id || qi), title: '⚡ Быстрый заказ', message: (q.productName || 'Товар') + ' - ' + (q.phone || ''), time: q.createdAt });
+            }
+        }
+        
+        allNotifs.sort(function(a, b) { return new Date(b.time) - new Date(a.time); });
+        
+        var container = document.getElementById('notificationsList');
+        if (allNotifs.length === 0) {
+            container.innerHTML = '<div class="empty-state">🎉 Все уведомления прочитаны!</div>';
+            return;
+        }
+        var html = '';
+        for (var n = 0; n < allNotifs.length; n++) {
+            var notif = allNotifs[n];
+            html += '<div class="notification-item unread"><div style="flex:1;"><strong>' + notif.title + '</strong><p style="margin:0.2rem 0;font-size:0.85rem;">' + notif.message + '</p><small class="notif-time">' + new Date(notif.time).toLocaleString() + '</small></div><div class="notif-actions"><button class="btn btn--success btn-sm" onclick="markNotificationRead(\'' + notif.id + '\')">✓</button><button class="btn btn--danger btn-sm" onclick="deleteNotificationItem(\'' + notif.id + '\')">🗑️</button></div></div>';
+        }
+        container.innerHTML = html;
+    }
+
+    function refreshNotifications() { loadNotifications(); showToast('Обновлено', 'success'); }
+
+    function markNotificationRead(id) {
+        if (id.indexOf('o-') === 0) {
+            var orderId = parseInt(id.replace('o-', ''));
+            var orders = JSON.parse(localStorage.getItem('admin_orders')) || [];
+            for (var i = 0; i < orders.length; i++) {
+                if (orders[i].id === orderId) { orders[i].status = 'processing'; break; }
+            }
+            localStorage.setItem('admin_orders', JSON.stringify(orders));
+        }
+        if (id.indexOf('m-') === 0) {
+            var messages = JSON.parse(localStorage.getItem('site_messages')) || [];
+            var newMessages = [];
+            for (var j = 0; j < messages.length; j++) {
+                if (messages[j].id !== parseInt(id.replace('m-', ''))) {
+                    newMessages.push(messages[j]);
+                }
+            }
+            localStorage.setItem('site_messages', JSON.stringify(newMessages));
+        }
+        if (id.indexOf('d-') === 0) {
+            var delivery = JSON.parse(localStorage.getItem('delivery_requests')) || [];
+            var newDelivery = [];
+            for (var k = 0; k < delivery.length; k++) {
+                if (delivery[k].id !== parseInt(id.replace('d-', ''))) {
+                    newDelivery.push(delivery[k]);
+                }
+            }
+            localStorage.setItem('delivery_requests', JSON.stringify(newDelivery));
+        }
+        if (id.indexOf('q-') === 0) {
+            var quick = JSON.parse(localStorage.getItem('quick_orders')) || [];
+            var newQuick = [];
+            for (var m = 0; m < quick.length; m++) {
+                if (quick[m].id !== parseInt(id.replace('q-', ''))) {
+                    newQuick.push(quick[m]);
+                }
+            }
+            localStorage.setItem('quick_orders', JSON.stringify(newQuick));
+        }
+        loadNotifications();
+        loadDashboard();
+        updateBadges();
+        showToast('Отмечено как прочитанное', 'success');
+    }
+
+    function deleteNotificationItem(id) {
+        if (id.indexOf('o-') === 0) {
+            var orderId = parseInt(id.replace('o-', ''));
+            var orders = JSON.parse(localStorage.getItem('admin_orders')) || [];
+            var newOrders = [];
+            for (var i = 0; i < orders.length; i++) {
+                if (orders[i].id !== orderId) newOrders.push(orders[i]);
+            }
+            localStorage.setItem('admin_orders', JSON.stringify(newOrders));
+        }
+        if (id.indexOf('m-') === 0) {
+            var messages = JSON.parse(localStorage.getItem('site_messages')) || [];
+            var newMessages = [];
+            for (var j = 0; j < messages.length; j++) {
+                if (messages[j].id !== parseInt(id.replace('m-', ''))) {
+                    newMessages.push(messages[j]);
+                }
+            }
+            localStorage.setItem('site_messages', JSON.stringify(newMessages));
+        }
+        if (id.indexOf('d-') === 0) {
+            var delivery = JSON.parse(localStorage.getItem('delivery_requests')) || [];
+            var newDelivery = [];
+            for (var k = 0; k < delivery.length; k++) {
+                if (delivery[k].id !== parseInt(id.replace('d-', ''))) {
+                    newDelivery.push(delivery[k]);
+                }
+            }
+            localStorage.setItem('delivery_requests', JSON.stringify(newDelivery));
+        }
+        if (id.indexOf('q-') === 0) {
+            var quick = JSON.parse(localStorage.getItem('quick_orders')) || [];
+            var newQuick = [];
+            for (var m = 0; m < quick.length; m++) {
+                if (quick[m].id !== parseInt(id.replace('q-', ''))) {
+                    newQuick.push(quick[m]);
+                }
+            }
+            localStorage.setItem('quick_orders', JSON.stringify(newQuick));
+        }
+        loadNotifications();
+        loadDashboard();
+        updateBadges();
+        showToast('Удалено', 'info');
+    }
+
+    function markAllNotificationsRead() {
+        var orders = JSON.parse(localStorage.getItem('admin_orders')) || [];
+        for (var i = 0; i < orders.length; i++) {
+            if (orders[i].status === 'new') orders[i].status = 'processing';
+        }
+        localStorage.setItem('admin_orders', JSON.stringify(orders));
+        localStorage.setItem('site_messages', JSON.stringify([]));
+        localStorage.setItem('delivery_requests', JSON.stringify([]));
+        localStorage.setItem('quick_orders', JSON.stringify([]));
+        loadNotifications();
+        loadDashboard();
+        updateBadges();
+        showToast('Все прочитаны!', 'success');
+    }
+
+    function clearAllNotifications() {
+        if (!confirm('Удалить все уведомления?')) return;
+        localStorage.setItem('admin_notifications', JSON.stringify([]));
+        loadNotifications();
+        updateBadges();
+        showToast('Очищено', 'info');
+    }
+    
+        // ============================================================
+    // ЗАГРУЗКА СООБЩЕНИЙ
+    // ============================================================
+    function loadMessages() {
+        var messages = JSON.parse(localStorage.getItem('site_messages')) || [];
+        var table = document.getElementById('messagesTable');
+        
+        if (!table) return;
+        
+        if (messages.length === 0) {
+            table.innerHTML = '<tr><td colspan="7" class="empty-state">📭 Нет сообщений</td></tr>';
+            return;
+        }
+        
+        var html = '';
+        for (var i = 0; i < messages.length; i++) {
+            var msg = messages[i];
+            var statusColor = msg.status === 'unread' ? 'style="background: #fff3cd;"' : '';
+            var shortMessage = (msg.message || '').substring(0, 50) + (msg.message && msg.message.length > 50 ? '...' : '');
+            html += '<tr ' + statusColor + '>' +
+                '<td>' + (i + 1) + '</td>' +
+                '<td><strong>' + (msg.name || '—') + '</strong></td>' +
+                '<td>' + (msg.email || '—') + '</td>' +
+                '<td>' + (msg.phone || '—') + '</td>' +
+                '<td style="max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="' + (msg.message || '') + '">' + shortMessage + '</td>' +
+                '<td>' + (msg.createdAt ? new Date(msg.createdAt).toLocaleString() : '—') + '</td>' +
+                '<td class="action-buttons">' +
+                    '<button class="btn btn--primary btn-sm" onclick="viewMessage(' + i + ')">👁️</button>' +
+                    '<button class="btn btn--success btn-sm" onclick="markMessageRead(' + i + ')">✓</button>' +
+                    '<button class="btn btn--danger btn-sm" onclick="deleteMessage(' + i + ')">🗑️</button>' +
+                '</td>' +
+            '</tr>';
+        }
+        table.innerHTML = html;
+    }
+
+    // Просмотр сообщения
+    function viewMessage(index) {
+        var messages = JSON.parse(localStorage.getItem('site_messages')) || [];
+        var msg = messages[index];
+        if (!msg) return;
+        
+        // Закрываем предыдущее модальное окно
+        var existing = document.getElementById('messageModal');
+        if (existing) existing.remove();
+        
+        var modal = document.createElement('div');
+        modal.className = 'modal-overlay';
+        modal.id = 'messageModal';
+        modal.style.display = 'flex';
+        modal.innerHTML = 
+            '<div class="modal-content" style="max-width: 600px;">' +
+                '<h3>📩 Сообщение от ' + (msg.name || '—') + '</h3>' +
+                '<div style="margin-top: 1rem; line-height: 1.8;">' +
+                    '<p><strong>👤 Отправитель:</strong> ' + (msg.name || '—') + '</p>' +
+                    '<p><strong>📧 Email:</strong> ' + (msg.email || '—') + '</p>' +
+                    '<p><strong>📞 Телефон:</strong> ' + (msg.phone || '—') + '</p>' +
+                    '<hr>' +
+                    '<p><strong>📝 Сообщение:</strong></p>' +
+                    '<div style="background: #f5f5f5; padding: 1rem; border-radius: 4px; white-space: pre-wrap; word-break: break-word; max-height: 300px; overflow-y: auto;">' + 
+                        (msg.message || '—') + 
+                    '</div>' +
+                    '<hr>' +
+                    '<p><strong>📅 Дата:</strong> ' + (msg.createdAt ? new Date(msg.createdAt).toLocaleString() : '—') + '</p>' +
+                '</div>' +
+                '<div class="modal-actions">' +
+                    '<button class="btn btn--outline btn-sm" onclick="closeModal(\'messageModal\')">Закрыть</button>' +
+                    '<button class="btn btn--success btn-sm" onclick="markMessageReadAndClose(' + index + ')">✓ Прочитано</button>' +
+                '</div>' +
+            '</div>';
+        document.body.appendChild(modal);
+    }
+
+    function markMessageRead(index) {
+        var messages = JSON.parse(localStorage.getItem('site_messages')) || [];
+        if (messages[index]) {
+            messages[index].status = 'read';
+            localStorage.setItem('site_messages', JSON.stringify(messages));
+            loadMessages();
+            updateBadges();
+            showToast('Сообщение отмечено как прочитанное', 'success');
+        }
+    }
+
+    function markMessageReadAndClose(index) {
+        markMessageRead(index);
+        closeModal('messageModal');
+    }
+
+    function deleteMessage(index) {
+        if (!confirm('Удалить сообщение?')) return;
+        var messages = JSON.parse(localStorage.getItem('site_messages')) || [];
+        messages.splice(index, 1);
+        localStorage.setItem('site_messages', JSON.stringify(messages));
+        loadMessages();
+        updateBadges();
+        showToast('Сообщение удалено', 'info');
+    }
+
+    // ============================================================
+    // ЗАГРУЗКА ЗАПРОСОВ ДОСТАВКИ
+    // ============================================================
+    function loadDeliveryRequests() {
+        var requests = JSON.parse(localStorage.getItem('delivery_requests')) || [];
+        var table = document.getElementById('deliveryRequestsTable');
+        
+        if (!table) return;
+        
+        if (requests.length === 0) {
+            table.innerHTML = '<tr><td colspan="9" class="empty-state">🚚 Нет запросов на доставку</td></tr>';
+            return;
+        }
+        
+        var sizeMap = {
+            'small': 'Малогабаритная (до 2м)',
+            'medium': 'Стандартная (2-3м)',
+            'large': 'Крупногабаритная (более 3м)',
+            'corner': 'Угловой диван'
+        };
+        
+        var html = '';
+        for (var i = 0; i < requests.length; i++) {
+            var req = requests[i];
+            var statusColor = req.status === 'new' ? 'style="background: #d1ecf1;"' : '';
+            html += '<tr ' + statusColor + '>' +
+                '<td>' + (i + 1) + '</td>' +
+                '<td>' + (req.address || '—') + '</td>' +
+                '<td>' + (sizeMap[req.sofaSize] || req.sofaSize || '—') + '</td>' +
+                '<td>' + (req.floor || '—') + '</td>' +
+                '<td>' + (req.hasElevator ? '✅ Есть' : '❌ Нет') + '</td>' +
+                '<td>' + (req.phone || '—') + '</td>' +
+                '<td>' + (req.createdAt ? new Date(req.createdAt).toLocaleString() : '—') + '</td>' +
+                '<td class="action-buttons">' +
+                    '<button class="btn btn--primary btn-sm" onclick="viewDeliveryRequest(' + i + ')">👁️</button>' +
+                    '<button class="btn btn--success btn-sm" onclick="calculateDelivery(' + i + ')">💰</button>' +
+                    '<button class="btn btn--success btn-sm" onclick="markDeliveryRead(' + i + ')">✓</button>' +
+                    '<button class="btn btn--danger btn-sm" onclick="deleteDeliveryRequest(' + i + ')">🗑️</button>' +
+                '</td>' +
+            '</tr>';
+        }
+        table.innerHTML = html;
+    }
+
+    // Просмотр запроса доставки
+    function viewDeliveryRequest(index) {
+        var requests = JSON.parse(localStorage.getItem('delivery_requests')) || [];
+        var req = requests[index];
+        if (!req) return;
+        
+        // Закрываем предыдущее модальное окно
+        var existing = document.getElementById('deliveryModal');
+        if (existing) existing.remove();
+        
+        var sizeMap = {
+            'small': 'Малогабаритная (до 2м)',
+            'medium': 'Стандартная (2-3м)',
+            'large': 'Крупногабаритная (более 3м)',
+            'corner': 'Угловой диван'
+        };
+        
+        var modal = document.createElement('div');
+        modal.className = 'modal-overlay';
+        modal.id = 'deliveryModal';
+        modal.style.display = 'flex';
+        modal.innerHTML = 
+            '<div class="modal-content" style="max-width: 600px;">' +
+                '<h3>🚚 Запрос на расчет доставки</h3>' +
+                '<div style="margin-top: 1rem; line-height: 1.8;">' +
+                    '<p><strong>📍 Адрес доставки:</strong> ' + (req.address || '—') + '</p>' +
+                    '<p><strong>📏 Размер мебели:</strong> ' + (sizeMap[req.sofaSize] || req.sofaSize || '—') + '</p>' +
+                    '<p><strong>🏢 Этаж:</strong> ' + (req.floor || '—') + '</p>' +
+                    '<p><strong>🛗 Наличие лифта:</strong> ' + (req.hasElevator ? '✅ Есть' : '❌ Нет') + '</p>' +
+                    '<p><strong>📞 Телефон клиента:</strong> ' + (req.phone || '—') + '</p>' +
+                    '<hr>' +
+                    '<p><strong>📅 Дата запроса:</strong> ' + (req.createdAt ? new Date(req.createdAt).toLocaleString() : '—') + '</p>' +
+                    '<p><strong>📌 Статус:</strong> ' + (req.status === 'new' ? '🆕 Новый' : '✅ Обработан') + '</p>' +
+                '</div>' +
+                '<div class="modal-actions">' +
+                    '<button class="btn btn--outline btn-sm" onclick="closeModal(\'deliveryModal\')">Закрыть</button>' +
+                    '<button class="btn btn--success btn-sm" onclick="markDeliveryReadAndClose(' + index + ')">✓ Обработано</button>' +
+                '</div>' +
+            '</div>';
+        document.body.appendChild(modal);
+    }
+
+    function markDeliveryRead(index) {
+        var requests = JSON.parse(localStorage.getItem('delivery_requests')) || [];
+        if (requests[index]) {
+            requests[index].status = 'read';
+            localStorage.setItem('delivery_requests', JSON.stringify(requests));
+            loadDeliveryRequests();
+            updateBadges();
+            showToast('Запрос отмечен как обработанный', 'success');
+        }
+    }
+
+    function markDeliveryReadAndClose(index) {
+        markDeliveryRead(index);
+        closeModal('deliveryModal');
+    }
+
+    function deleteDeliveryRequest(index) {
+        if (!confirm('Удалить запрос?')) return;
+        var requests = JSON.parse(localStorage.getItem('delivery_requests')) || [];
+        requests.splice(index, 1);
+        localStorage.setItem('delivery_requests', JSON.stringify(requests));
+        loadDeliveryRequests();
+        updateBadges();
+        showToast('Запрос удален', 'info');
+    }
+
+    // ============================================================
+    // РАСЧЕТ СТОИМОСТИ ДОСТАВКИ
+    // ============================================================
+    function calculateDelivery(index) {
+        var requests = JSON.parse(localStorage.getItem('delivery_requests')) || [];
+        var req = requests[index];
+        if (!req) return;
+        
+        // Базовая стоимость
+        var basePrice = 500;
+        
+        // Коэффициенты
+        var sizeCoeff = {
+            'small': 1,
+            'medium': 1.2,
+            'corner': 1.5,
+            'large': 2
+        };
+        
+        var floorPrice = req.hasElevator ? 100 : 200;
+        var floorCoeff = parseInt(req.floor) || 1;
+        
+        // Расчет
+        var size = req.sofaSize || 'medium';
+        var sizeMultiplier = sizeCoeff[size] || 1.2;
+        var total = basePrice * sizeMultiplier + (floorCoeff - 1) * floorPrice;
+        
+        // Округляем до 50
+        total = Math.ceil(total / 50) * 50;
+        
+        // Форматируем адрес
+        var address = req.address || 'не указан';
+        if (address.length > 30) {
+            address = address.substring(0, 30) + '...';
+        }
+        
+        var sizeText = {
+            'small': 'малогабаритную',
+            'medium': 'стандартную',
+            'corner': 'угловую',
+            'large': 'крупногабаритную'
+        }[size] || 'стандартную';
+        
+        // Показываем результат
+        alert(
+            '🚚 РАСЧЕТ СТОИМОСТИ ДОСТАВКИ\n' +
+            '━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n' +
+            '📍 Адрес: ' + req.address + '\n' +
+            '📏 Размер: ' + sizeText + '\n' +
+            '🏢 Этаж: ' + req.floor + (req.hasElevator ? ' (с лифтом)' : ' (без лифта)') + '\n' +
+            '━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n' +
+            '💰 Стоимость доставки: ' + total.toLocaleString() + ' ₽\n' +
+            '━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n' +
+            '📞 Телефон клиента: ' + req.phone + '\n' +
+            '📅 Дата запроса: ' + (req.createdAt ? new Date(req.createdAt).toLocaleString() : '—')
+        );
+        
+        // Отмечаем как обработанный
+        if (req.status === 'new') {
+            req.status = 'read';
+            localStorage.setItem('delivery_requests', JSON.stringify(requests));
+            loadDeliveryRequests();
+            updateBadges();
+        }
+    }
+
+    // ---------- БЕЙДЖИ ----------
+    function updateBadges() {
+        var orders = JSON.parse(localStorage.getItem('admin_orders')) || [];
+        var messages = JSON.parse(localStorage.getItem('site_messages')) || [];
+        var delivery = JSON.parse(localStorage.getItem('delivery_requests')) || [];
+        var quick = JSON.parse(localStorage.getItem('quick_orders')) || [];
+        var total = 0;
+        for (var i = 0; i < orders.length; i++) { if (orders[i].status === 'new') total++; }
+        for (var j = 0; j < messages.length; j++) { if (messages[j].status === 'unread') total++; }
+        for (var k = 0; k < delivery.length; k++) { if (delivery[k].status === 'new') total++; }
+        for (var m = 0; m < quick.length; m++) { if (quick[m].status === 'new') total++; }
+        
+        var badges = document.querySelectorAll('.notification-badge');
+        for (var b = 0; b < badges.length; b++) {
+            if (total > 0) {
+                badges[b].textContent = total;
+                badges[b].style.display = 'flex';
+            } else {
+                badges[b].style.display = 'none';
+            }
+        }
+    }
+
+    // ---------- НАСТРОЙКИ ----------
+    function setupSettings() {
+        document.getElementById('settingsForm').onsubmit = function(e) {
+            e.preventDefault();
+            var sec = parseInt(document.getElementById('autoRefresh').value) || 15;
+            if (sec > 0) {
+                if (window.autoRefreshInterval) {
+                    clearInterval(window.autoRefreshInterval);
+                }
+                window.autoRefreshInterval = setInterval(function() {
+                    var active = document.querySelector('.tab-content.active');
+                    if (active) {
+                        var id = active.id;
+                        if (id === 'dashboard') loadDashboard();
+                        if (id === 'orders') loadOrders();
+                        if (id === 'products') loadProducts();
+                        if (id === 'admins') loadAdmins();
+                        if (id === 'notifications') loadNotifications();
+                    }
+                    updateBadges();
+                }, sec * 1000);
+            }
+            showToast('Настройки сохранены!', 'success');
+        };
+    }
+
+    // ---------- ВКЛАДКИ ----------
+    function setupTabs() {
+        var links = document.querySelectorAll('.admin-nav a[data-tab]');
+        for (var i = 0; i < links.length; i++) {
+            links[i].onclick = function(e) {
+                e.preventDefault();
+                var tabId = this.getAttribute('data-tab');
+                var allLinks = document.querySelectorAll('.admin-nav a[data-tab]');
+                for (var j = 0; j < allLinks.length; j++) {
+                    allLinks[j].classList.remove('active');
+                }
+                this.classList.add('active');
+                var allTabs = document.querySelectorAll('.tab-content');
+                for (var k = 0; k < allTabs.length; k++) {
+                    allTabs[k].classList.remove('active');
+                }
+                document.getElementById(tabId).classList.add('active');
+                if (tabId === 'products') loadProducts();
+                if (tabId === 'admins') loadAdmins();
+                if (tabId === 'notifications') loadNotifications();
+                if (tabId === 'messages') loadMessages();        // ДОБАВИТЬ
+                if (tabId === 'delivery-requests') loadDeliveryRequests();  // ДОБАВИТЬ
+            };
+        }
+    }
+
+    // ---------- ФИЛЬТРЫ ----------
+    function setupFilters() {
+        document.getElementById('orderStatusFilter').onchange = function() {
+            var status = this.value;
+            var rows = document.querySelectorAll('#ordersTable tr');
+            for (var i = 0; i < rows.length; i++) {
+                if (status === '') {
+                    rows[i].style.display = '';
+                    continue;
+                }
+                var badge = rows[i].querySelector('.status-badge');
+                if (badge) {
+                    var map = { 'Новый': 'new', 'В обработке': 'processing', 'Доставляется': 'delivering', 'Выполнен': 'completed' };
+                    rows[i].style.display = map[badge.textContent.trim()] === status ? '' : 'none';
+                }
+            }
+        };
+    }
+
+    // ---------- ВСПОМОГАТЕЛЬНЫЕ ----------
+    function getStatusText(status) {
+        var map = { 'new': 'Новый', 'processing': 'В обработке', 'delivering': 'Доставляется', 'completed': 'Выполнен' };
+        return map[status] || status;
+    }
+
+    function getCategoryText(cat) {
+        var map = { 'sofas': 'Диваны', 'chairs': 'Кресла' };
+        return map[cat] || cat;
+    }
+
+    function getUsers() {
+        try {
+            var data = localStorage.getItem('users');
+            if (data) {
+                var parsed = JSON.parse(data);
+                if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+            }
+        } catch (e) {}
+        var defaults = [
+            { id: 1, name: 'Администратор', email: 'admin@divain.ru', password: 'admin123', phone: '+7 999 999-99-99', address: '', role: 'admin', registered: new Date().toISOString() },
+            { id: 2, name: 'Пользователь', email: 'user@example.ru', password: 'user123', phone: '+7 888 888-88-88', address: '', role: 'user', registered: new Date().toISOString() }
+        ];
+        localStorage.setItem('users', JSON.stringify(defaults));
+        return defaults;
+    }
+
+    function saveUsers(users) {
+        localStorage.setItem('users', JSON.stringify(users));
+    }
+
+    function getCurrentUser() {
+        try {
+            var data = localStorage.getItem('currentUser') || sessionStorage.getItem('currentUser');
+            return data ? JSON.parse(data) : null;
+        } catch (e) { return null; }
+    }
+
+    function showToast(msg, type) {
+        type = type || 'success';
+        var existing = document.querySelector('.notification-toast');
+        if (existing) existing.remove();
+        var toast = document.createElement('div');
+        toast.className = 'notification-toast ' + type;
+        toast.textContent = msg;
+        document.body.appendChild(toast);
+        setTimeout(function() {
+            toast.style.animation = 'slideUp 0.3s ease reverse';
+            setTimeout(function() { toast.remove(); }, 300);
+        }, 3000);
+    }
+
+    function logout() {
+        localStorage.removeItem('currentUser');
+        sessionStorage.removeItem('currentUser');
+        window.location.href = 'login.html';
+    }
+
+    // ---------- ЗАКРЫТИЕ МОДАЛЬНЫХ ОКОН ----------
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            var modals = document.querySelectorAll('.modal-overlay.active');
+            for (var i = 0; i < modals.length; i++) {
+                modals[i].classList.remove('active');
+            }
+            var editModal = document.getElementById('editProductModal');
+            if (editModal) editModal.remove();
+        }
+    });
+
+    document.querySelectorAll('.modal-overlay').forEach(function(m) {
+        m.onclick = function(e) {
+            if (e.target === this) {
+                this.classList.remove('active');
+                var editModal = document.getElementById('editProductModal');
+                if (editModal) editModal.remove();
+            }
+        };
+    });
+
+    // ---------- ИНИЦИАЛИЗАЦИЯ ----------
+    document.addEventListener('DOMContentLoaded', function() {
+        loadAllData();
+        setupTabs();
+        setupFilters();
+        setupSettings();
+        updateBadges();
+        
+        // Автообновление
+        if (window.autoRefreshInterval) clearInterval(window.autoRefreshInterval);
+        window.autoRefreshInterval = setInterval(function() {
+            var active = document.querySelector('.tab-content.active');
+            if (active) {
+                var id = active.id;
+                if (id === 'dashboard') loadDashboard();
+                if (id === 'orders') loadOrders();
+                if (id === 'products') loadProducts();
+                if (id === 'admins') loadAdmins();
+                if (id === 'notifications') loadNotifications();
+            }
+            updateBadges();
+        }, 15000);
+    });
+
+    console.log('✅ Панель администратора загружена!');
     </script>
 </body>
 </html>
